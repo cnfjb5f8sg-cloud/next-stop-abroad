@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="bn" data-l="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Stop Abroad</title>
+<meta name="claude:search" content="A cinematic, scroll-driven study-abroad consultancy website prototype in Bangla and English for Australia, Canada, New Zealand and the UK. Visitors fly through a layered Sydney Harbour sky hero, explore a 3D clay-style world where an animated Shuvo walks across bridges to Australia, Canada, New Zealand or the UK, read country guides, meet animated career characters, check eligibility, estimate a budget, follow a 15-step journey and request a consultation. Bright sky, white and deep night-blue palette with wide display type. Also called an education agency or student consultancy landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Anek+Bangla:wght@400..800&family=Hind+Siliguri:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="hero3.css">
+<link rel="stylesheet" href="videos.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gSkin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f3c7a0"/><stop offset="1" stop-color="#c98d62"/></radialGradient>
+    <radialGradient id="gSkin2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9a27a"/><stop offset="1" stop-color="#9c6440"/></radialGradient>
+    <linearGradient id="gSail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9eef2"/></linearGradient>
+    <linearGradient id="gJet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e0"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Next Stop Abroad home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 24c6-1 13-5 20-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M27 9l5 1-2 4-2-1-1 3-2-1 1-3-3-1z" fill="currentColor"/></svg>
+    <span>Next Stop Abroad</span>
+  </a>
+  <nav class="links" id="links" aria-label="Main">
+    <div class="dd">
+      <button class="ddb" type="button" aria-expanded="false" aria-controls="dd-study"><span class="bn">কোর্স ও দেশ</span><span class="en">Courses & countries</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ddm" id="dd-study">
+        <a href="#destinations"><b><span class="bn">দেশের গাইড</span><span class="en">Country guide</span></b><small><span class="bn">চার দেশের শিক্ষা, ভিসা আর খরচ</span><span class="en">Study, visas and costs in four countries</span></small></a>
+        <a href="courses.html"><b><span class="bn">কোর্স ফাইন্ডার</span><span class="en">Course Finder</span></b><small><span class="bn">ফি আর ভর্তির শর্তসহ কোর্স</span><span class="en">Courses with fees and entry requirements</span></small></a>
+        <a href="#careers"><b><span class="bn">ক্যারিয়ার থেকে কোর্স</span><span class="en">Career first</span></b><small><span class="bn">আগে পেশা বাছো, তারপর কোর্স</span><span class="en">Pick a career, then the course</span></small></a>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="ddb" type="button" aria-expanded="false" aria-controls="dd-prep"><span class="bn">প্রস্তুতি</span><span class="en">Get ready</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ddm" id="dd-prep">
+        <a href="journey.html"><b><span class="bn">জার্নি প্ল্যানার</span><span class="en">Journey Planner</span></b><small><span class="bn">তারিখসহ ১০ ধাপের রোডম্যাপ</span><span class="en">A 10-phase roadmap with dates</span></small></a>
+        <a href="planner.html"><b><span class="bn">ইনটেক প্ল্যানার</span><span class="en">Intake Planner</span></b><small><span class="bn">ক্লাস শুরুর তারিখ থেকে পেছনে গুনে প্ল্যান</span><span class="en">A plan counted back from your start date</span></small></a>
+        <a href="readiness.html"><b><span class="bn">রেডিনেস হাব</span><span class="en">Readiness Hub</span></b><small><span class="bn">কোন কাগজ আছে, কী বাকি</span><span class="en">What you have and what is missing</span></small></a>
+        <a href="#tools"><b><span class="bn">প্রোফাইল চেক ও বাজেট</span><span class="en">Profile check & budget</span></b><small><span class="bn">যোগ্যতার ধারণা আর খরচের হিসাব</span><span class="en">Eligibility signal and cost estimate</span></small></a>
+        <a href="english.html"><b><span class="bn">ইংরেজি পরীক্ষার গাইড</span><span class="en">English test guide</span></b><small><span class="bn">IELTS, PTE, TOEFL: ধরন, উদাহরণ, স্কোর</span><span class="en">IELTS, PTE, TOEFL: types, examples, scores</span></small></a>
+        <a href="guides.html"><b><span class="bn">জরুরি গাইড</span><span class="en">Practical guides</span></b><small><span class="bn">পুলিশ ক্লিয়ারেন্স, প্রতারণা, টাকা, রিফিউজাল</span><span class="en">Police clearance, scams, money, refusals</span></small></a>
+        <a href="journey.html#road"><b><span class="bn">যাওয়ার আগের কাজ</span><span class="en">Pre-departure tasks</span></b><small><span class="bn">প্লেনে ওঠার আগে আর পৌঁছানোর পরে</span><span class="en">Before you fly and after you land</span></small></a>
+      </div>
+    </div>
+    <a class="nl" href="pr.html"><span class="bn">পড়ার পরে</span><span class="en">After study</span></a>
+    <a class="nl" href="#about"><span class="bn">আমার সম্পর্কে</span><span class="en">About</span></a>
+  </nav>
+  <div class="navr">
+    <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="bn">EN</span><span class="en">বাংলা</span></button>
+    <a class="btn solid sm" href="consult.html"><span class="bn">কনসালটেশন</span><span class="en">Book a call</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hx" id="hero">
+  <div class="hx-sky" aria-hidden="true"></div>
+  <div class="hx-globe" aria-hidden="true"><canvas id="globe" data-arcs="all"></canvas></div>
+  <div class="hx-word" aria-hidden="true">NEXT STOP ABROAD</div>
+  <button class="hx-tk" type="button" data-hc="ca" style="left:51%;top:12%;--ry:12deg;animation-delay:-1s" aria-label="Dhaka to Toronto: Canada guide"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="ca"></svg><b>DAC<i aria-hidden="true">✈</i>YYZ</b><small><span class="bn">কানাডা</span><span class="en">Canada</span></small></button><button class="hx-tk" type="button" data-hc="au" style="left:37%;top:36%;--ry:16deg;animation-delay:-5s" aria-label="Dhaka to Sydney: Australia guide"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="au"></svg><b>DAC<i aria-hidden="true">✈</i>SYD</b><small><span class="bn">অস্ট্রেলিয়া</span><span class="en">Australia</span></small></button><button class="hx-tk" type="button" data-hc="uk" style="left:73%;top:47%;--ry:-14deg;animation-delay:-3s" aria-label="Dhaka to London: UK guide"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="uk"></svg><b>DAC<i aria-hidden="true">✈</i>LHR</b><small><span class="bn">যুক্তরাজ্য</span><span class="en">United Kingdom</span></small></button>
+  <div class="hx-grid">
+    <div class="hx-copy">
+      <p class="hx-eye"><i aria-hidden="true"></i><span class="bn">সিডনি থেকে, বাংলাদেশি শিক্ষার্থীদের জন্য</span><span class="en">From Sydney, for Bangladeshi students</span></p>
+      <h1><span class="bn">বিদেশে পড়ার পথ,<br><em>সহজ করে।</em></span><span class="en">Studying abroad,<br><em>made simple.</em></span></h1>
+      <div class="hx-row">
+        <a class="bpill" href="consult.html"><span class="bn">কনসালটেশন বুক করো</span><span class="en">Book a consultation</span><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="hx-link" href="journey.html"><span class="bn">যাত্রা শুরু করি</span><span class="en">Start my journey</span></a>
+      </div>
+      <p class="hx-lead"><span class="bn">অস্ট্রেলিয়া, কানাডা, নিউজিল্যান্ড আর যুক্তরাজ্যে পড়তে যাওয়ার প্রতিটা ধাপ এক জায়গায়, সরকারি সূত্রের তথ্য আর সৎ পরামর্শ দিয়ে।</span><span class="en">Every step of studying in Australia, Canada, New Zealand or the UK in one place, with official-source information and honest advice.</span></p>
+    </div>
+    <div class="hx-who"><img src="assets/shuvo-3d.webp" alt="3D character of Sharowar Shuvo holding a globe and a tablet" width="1375" height="1144" fetchpriority="high"></div>
+    <div class="hx-side">
+      <div class="hx-glass hx-dest"><h2><span class="bn">৪টা গন্তব্য</span><span class="en">4 destinations</span></h2><div class="hx-flags"><button type="button" data-hc="au"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="au"></svg><span class="bn">অস্ট্রেলিয়া</span><span class="en">Australia</span></button><button type="button" data-hc="ca"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="ca"></svg><span class="bn">কানাডা</span><span class="en">Canada</span></button><button type="button" data-hc="nz"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="nz"></svg><span class="bn">নিউজিল্যান্ড</span><span class="en">New Zealand</span></button><button type="button" data-hc="uk"><svg viewBox="0 0 60 30" aria-hidden="true" data-f="uk"></svg><span class="bn">যুক্তরাজ্য</span><span class="en">United Kingdom</span></button></div></div>
+      <div class="hx-glass hx-stats"><div><b>80K+</b><span class="bn">সোশ্যাল মিডিয়া কমিউনিটি</span><span class="en">Social media community</span></div><div><b>500+</b><span class="bn">শিক্ষার্থী সহায়তা পেয়েছে</span><span class="en">Students supported</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST VIDEOS -->
+<section class="vids" id="videos" aria-labelledby="vTitle">
+  <span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span><span class="cloud c3" aria-hidden="true"></span><span class="cloud c4" aria-hidden="true"></span>
+  <svg class="plane" viewBox="0 0 220 110" aria-hidden="true"><defs><linearGradient id="vTrail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><path d="M0 104 Q70 92 120 62" stroke="url(#vTrail)" stroke-width="3" fill="none"/><g transform="translate(112 18) rotate(-22)"><path d="M0 22c0-6 8-9 20-9h56c10 0 18 4 18 9s-8 9-18 9H20C8 31 0 28 0 22z" fill="#f4f7fc"/><path d="M40 14 62-8h10L58 14zM40 30l22 22h10L58 30zM8 14 2 0h8l10 14z" fill="#dfe6f2"/><g fill="#7ea2d8"><circle cx="34" cy="20" r="2"/><circle cx="42" cy="20" r="2"/><circle cx="50" cy="20" r="2"/><circle cx="58" cy="20" r="2"/><circle cx="66" cy="20" r="2"/></g><path d="M80 16c5 0 10 2 12 6H80z" fill="#3b5a92"/></g></svg>
+  <div class="vhead">
+    <span class="vbadge"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg><span class="bn">আমার ইউটিউব চ্যানেল থেকে</span><span class="en">From my YouTube channel</span></span>
+    <h2 id="vTitle"><span class="bn">সর্বশেষ <em>ভিডিও</em></span><span class="en">Latest <em>videos</em></span></h2>
+    <p><span class="bn">বিদেশে পড়ার আপডেট, বাস্তব অভিজ্ঞতা আর কাজের পরামর্শ, বাংলাদেশি শিক্ষার্থীদের জন্য।</span><span class="en">Study abroad updates, real experiences and practical guidance for Bangladeshi students.</span></p>
+  </div>
+  <div class="vwrap">
+  <div class="vstage" id="vStage" role="group" aria-roledescription="carousel" aria-label="YouTube videos"></div>
+  <button class="varrow prev" id="vPrev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button class="varrow next" id="vNext" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="vdots" id="vDots"></div>
+  <div class="vall"><a id="vAll" href="https://www.youtube.com/@sharowarshuvo/videos" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#0d1b36"/><path d="M11 6l7 4-7 4z" fill="#ffc93c"/></svg><span class="bn">সব ভিডিও দেখো</span><span class="en">View all videos</span><span aria-hidden="true">→</span></a></div>
+</section>
+
+<!-- WHERE ARE YOU NOW -->
+<section class="start band" id="start">
+  <div class="wrap">
+    <div class="shead"><div>
+      <h2><span class="bn">তুমি এখন কোন পর্যায়ে?</span><span class="en">Where are you right now?</span></h2>
+      <p class="sub"><span class="bn">যেখানে আছো সেটা বেছে নাও, শুধু দরকারি জিনিসগুলোয় যাও।</span><span class="en">Pick where you are and go straight to what matters.</span></p>
+    </div></div>
+    <div class="g3">
+      <div class="scard"><span class="num">1</span><h3><span class="bn">খুঁজছি</span><span class="en">Exploring</span></h3><p><span class="bn">দেশ বা কোর্স এখনো ঠিক করিনি।</span><span class="en">Country or course not decided yet.</span></p>
+        <ul><li><a href="#cmp"><span class="bn">দেশ তুলনা</span><span class="en">Compare countries</span></a></li><li><a href="courses.html"><span class="bn">কোর্স খোঁজা</span><span class="en">Find a course</span></a></li><li><a href="#budget"><span class="bn">খরচের আন্দাজ</span><span class="en">Estimate costs</span></a></li></ul></div>
+      <div class="scard"><span class="num">2</span><h3><span class="bn">প্রস্তুতি নিচ্ছি</span><span class="en">Preparing</span></h3><p><span class="bn">ঠিক করেছি, এখন আবেদনের প্রস্তুতি।</span><span class="en">Decided, now getting the application ready.</span></p>
+        <ul><li><a href="planner.html"><span class="bn">ইনটেক প্ল্যান</span><span class="en">Intake plan</span></a></li><li><a href="readiness.html"><span class="bn">ডকুমেন্ট চেকলিস্ট</span><span class="en">Document checklist</span></a></li><li><a href="journey.html"><span class="bn">তারিখসহ রোডম্যাপ</span><span class="en">Roadmap with dates</span></a></li></ul></div>
+      <div class="scard"><span class="num">3</span><h3><span class="bn">অফার পেয়েছি</span><span class="en">Got an offer</span></h3><p><span class="bn">যাওয়ার প্রস্তুতি বা পড়ার পরের পথ।</span><span class="en">Getting ready to fly, or thinking past graduation.</span></p>
+        <ul><li><a href="journey.html#road"><span class="bn">যাওয়ার আগের কাজ</span><span class="en">Pre-departure checklist</span></a></li><li><a href="pr.html"><span class="bn">পড়ার পরে কাজ</span><span class="en">Work after study</span></a></li><li><a href="pr.html"><span class="bn">PR-এর সম্ভাব্য পথ</span><span class="en">Possible PR pathways</span></a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="kit band" id="kit">
+  <div class="wrap kit6">
+    <div class="shead"><div>
+      <h2><span class="bn">তোমার কাজের টুল</span><span class="en">Your planning tools</span></h2>
+      <p class="sub"><span class="bn">সব ফ্রি, সাইন-ইন ছাড়া, কোনো ডকুমেন্ট আপলোড নেই।</span><span class="en">All free, no sign-in, no document uploads.</span></p>
+    </div></div>
+    <div class="g4">
+      <a class="tcard" href="journey.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-6 6 2 9-4s5-6 7-8"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="6" r="1.6"/></svg></i><h3><span class="bn">জার্নি প্ল্যানার</span><span class="en">Journey Planner</span></h3><p><span class="bn">তারিখসহ ১০ ধাপের রোডম্যাপ।</span><span class="en">A 10-phase roadmap with dates.</span></p></a>
+      <a class="tcard" href="courses.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></i><h3><span class="bn">কোর্স ফাইন্ডার</span><span class="en">Course Finder</span></h3><p><span class="bn">ফি আর ভর্তির শর্তসহ কোর্স।</span><span class="en">Courses with fees and entry requirements.</span></p></a>
+      <a class="tcard" href="readiness.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></i><h3><span class="bn">রেডিনেস হাব</span><span class="en">Readiness Hub</span></h3><p><span class="bn">কোন কাগজ আছে, কী বাকি।</span><span class="en">What you have, what is missing.</span></p></a>
+      <a class="tcard" href="pr.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3><span class="bn">PR এক্সপ্লোরার</span><span class="en">PR Explorer</span></h3><p><span class="bn">পড়ার পরের সম্ভাব্য পথ।</span><span class="en">Possible pathways after study.</span></p></a>
+      <a class="tcard" href="planner.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><h3><span class="bn">ইনটেক প্ল্যানার</span><span class="en">Intake Planner</span></h3><p><span class="bn">ইনটেক, ডেডলাইন আর স্কলারশিপের তারিখ।</span><span class="en">Intakes, deadlines and scholarship dates.</span></p></a>
+      <a class="tcard" href="english.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.6"/></svg></i><h3><span class="bn">ইংরেজি পরীক্ষার গাইড</span><span class="en">English test guide</span></h3><p><span class="bn">IELTS, PTE, TOEFL: প্রশ্নের ধরন আর স্কোর।</span><span class="en">IELTS, PTE, TOEFL: question types and scores.</span></p></a>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY: the one shared 10-phase framework (same as the Journey Planner) -->
+<section class="journey2 band" id="journey">
+  <div class="wrap">
+    <div class="shead"><div>
+      <h2><span class="bn">বিদেশে পড়ার পুরো পথ: ১০টা পর্ব</span><span class="en">The whole journey in 10 phases</span></h2>
+      <p class="sub"><span class="bn">সাইটের সব টুল এই ১০ পর্ব ধরে সাজানো। প্রতিটা পর্বের পাশে সেই কাজের টুল; তারিখসহ নিজের রোডম্যাপ চাইলে জার্নি প্ল্যানার খোলো।</span><span class="en">Every tool on this site follows these 10 phases. Each phase links to the tool for it; open the Journey Planner for your own dated roadmap.</span></p>
+    </div><a class="more" href="journey.html"><span class="bn">আমার রোডম্যাপ বানাও</span><span class="en">Build my roadmap</span> <span aria-hidden="true">→</span></a></div>
+    <ol class="phases">
+      <li class="ph"><span class="phn"><span class="bn">১</span><span class="en">1</span></span><b><span class="bn">ভবিষ্যৎ খুঁজে দেখা</span><span class="en">Discover your future</span></b><p><span class="bn">দেশ, পড়ার লেভেল, খরচ আর ক্যারিয়ারের সাধারণ ছবি।</span><span class="en">Destinations, study levels, costs and the general career picture.</span></p><a href="pr.html"><span class="bn">PR এক্সপ্লোরার</span><span class="en">PR Explorer</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">২</span><span class="en">2</span></span><b><span class="bn">কোর্স ও প্রতিষ্ঠান বাছাই</span><span class="en">Course and institution</span></b><p><span class="bn">কোর্স, ক্যাম্পাস, ইনটেক, ফি আর স্কলারশিপ।</span><span class="en">Courses, campuses, intakes, fees and scholarships.</span></p><a href="courses.html"><span class="bn">কোর্স ফাইন্ডার</span><span class="en">Course Finder</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৩</span><span class="en">3</span></span><b><span class="bn">ইংরেজির প্রস্তুতি</span><span class="en">English preparation</span></b><p><span class="bn">কোন টেস্ট, কত স্কোর, কবে বুক করবে।</span><span class="en">Which test, what score and when to book.</span></p><a href="english.html"><span class="bn">ইংরেজি পরীক্ষার গাইড</span><span class="en">English test guide</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৪</span><span class="en">4</span></span><b><span class="bn">একাডেমিক ও ব্যক্তিগত কাগজ</span><span class="en">Academic and personal documents</span></b><p><span class="bn">সনদ, অনুবাদ, গ্যাপ, SOP আর রেফারেন্স।</span><span class="en">Certificates, translations, gaps, SOPs and references.</span></p><a href="readiness.html"><span class="bn">রেডিনেস হাব</span><span class="en">Readiness Hub</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৫</span><span class="en">5</span></span><b><span class="bn">আর্থিক প্রস্তুতি</span><span class="en">Financial preparation</span></b><p><span class="bn">সরকারের চাওয়া টাকার প্রমাণ আর তোমার আসল খরচ, আলাদা করে।</span><span class="en">Official funds evidence and your real costs, kept apart.</span></p><a href="courses.html#cost"><span class="bn">খরচের হিসাব</span><span class="en">Cost calculator</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৬</span><span class="en">6</span></span><b><span class="bn">প্রতিষ্ঠানে আবেদন</span><span class="en">Institution application</span></b><p><span class="bn">চূড়ান্ত কোর্স, আবেদন, অফার আর শর্ত।</span><span class="en">Final choice, application, offer and conditions.</span></p><a href="planner.html"><span class="bn">ইনটেক প্ল্যানার</span><span class="en">Intake Planner</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৭</span><span class="en">7</span></span><b><span class="bn">ভর্তি নিশ্চিত ও ভিসার প্রস্তুতি</span><span class="en">Enrolment and visa preparation</span></b><p><span class="bn">দেশভেদে আলাদা কাগজ: CoE, CAS, LOA, Offer of Place।</span><span class="en">Country-specific papers: CoE, CAS, LOA, Offer of Place.</span></p><a href="#guide"><span class="bn">দেশের গাইড</span><span class="en">Country guide</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৮</span><span class="en">8</span></span><b><span class="bn">ভিসার আবেদন ও সিদ্ধান্ত</span><span class="en">Visa application and decision</span></b><p><span class="bn">আবেদন, বায়োমেট্রিক, মেডিকেল, অফিশিয়াল আপডেট আর শর্ত।</span><span class="en">Application, biometrics, medicals, official updates and conditions.</span></p><a href="planner.html#visa"><span class="bn">ভিসার প্রসেসিং সময়</span><span class="en">Visa processing times</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">৯</span><span class="en">9</span></span><b><span class="bn">যাওয়ার আগে</span><span class="en">Before you fly</span></b><p><span class="bn">টিকিট, থাকা, বিমা, ব্যাগ আর জরুরি নম্বর।</span><span class="en">Tickets, housing, insurance, packing and emergency contacts.</span></p><a href="journey.html#road"><span class="bn">যাওয়ার আগের কাজ</span><span class="en">Pre-departure tasks</span> <span aria-hidden="true">→</span></a></li>
+      <li class="ph"><span class="phn"><span class="bn">১০</span><span class="en">10</span></span><b><span class="bn">পৌঁছে থিতু হওয়া</span><span class="en">Arrival and settling in</span></b><p><span class="bn">প্রথম সপ্তাহ আর প্রথম মাসের কাজ।</span><span class="en">Your first week and first month.</span></p><a href="journey.html#road"><span class="bn">পৌঁছানোর পরের কাজ</span><span class="en">First-week tasks</span> <span aria-hidden="true">→</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="dest band" id="destinations">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2><span class="bn">চারটা দেশ</span><span class="en">Four destinations</span></h2>
+        <p class="sub"><span class="bn">একটা দেশ বেছে নাও, নিচে তার শিক্ষা কাঠামো, ভর্তির ধাপ আর খরচের গাইড খুলবে।</span><span class="en">Pick a country to open its education system, entry steps and costs below.</span></p>
+      </div>
+      <a class="more" href="#cmp"><span class="bn">সব দেশ তুলনা করো</span><span class="en">Compare all countries</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ctry" id="ctryBtns" role="group" aria-label="Destinations"></div>
+  </div>
+</section>
+
+<!-- COUNTRY GUIDE -->
+<section class="guide band" id="guide">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <p class="kick dark" id="gKick"></p>
+        <h2 id="gTitle"></h2>
+        <p class="sub" id="gIntro"></p>
+      </div>
+      <div class="gland" id="gLand" aria-hidden="true"></div>
+    </div>
+    <div class="tabs scroll" role="tablist" id="gTabs"></div>
+    <div class="gbody" id="gBody" role="tabpanel"></div>
+    <p class="note"><span class="bn">শিক্ষা ও ভিসা সংক্রান্ত তথ্য সাধারণ ধারণার জন্য। ভর্তি, ভিসা, কাজ ও পরিবারের তথ্য ২১ ডিসেম্বর ২০২৬-এ সরকারি সাইট থেকে মেলানো; কিছু তথ্য প্রতিষ্ঠান বা প্রদেশভেদে আলাদা, আর ভাড়ার পরিসর আনুমানিক; সেগুলো আলাদা চিহ্নে দেখানো। নিয়ম প্রায়ই বদলায়, আবেদনের আগে সরকারি সাইটে আবার দেখে নাও। Next Stop Abroad registered migration agent নয়।</span><span class="en">Education and visa information here is general. Entry, visa, work and family facts were checked against official sites on 21 December 2026; some facts vary by institution or province, and rent ranges are estimates; these are marked separately. Rules change often, so check the official site again before applying. Next Stop Abroad is not a registered migration agent.</span></p>
+  </div>
+</section>
+
+<!-- CAREER UNIVERSE -->
+<section class="careers band" id="careers">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">উল্টো দিক থেকে শুরু</span><span class="en">Start from the end</span></p>
+    <h2><span class="bn">আগে ক্যারিয়ার বাছো, তারপর কোর্স</span><span class="en">Choose the career first. Then the course.</span></h2>
+    <p class="sub"><span class="bn">একটা পেশায় চাপ দাও — কোন যোগ্যতা লাগে, কোন দেশে পড়া যায়, সব দেখাবে।</span><span class="en">Tap a profession to see the qualifications it takes and where you can study for it.</span></p>
+    <div class="cgrid" id="cgrid"></div>
+    <div class="cdetail" id="cdetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools band" id="tools">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">কনসালটেশনের আগেই নিজে দেখে নাও</span><span class="en">See for yourself before a consultation</span></p>
+    <h2><span class="bn">তোমার প্রোফাইল আর বাজেট</span><span class="en">Your profile and your budget</span></h2>
+    <div class="tgrid">
+      <form class="panel" id="check" novalidate>
+        <h3><span class="bn">যোগ্যতা যাচাই</span><span class="en">Eligibility check</span></h3>
+        <div class="fgrid">
+          <label for="ecCountry"><span class="bn">দেশ</span><span class="en">Country</span>
+            <select id="ecCountry"><option value="au">Australia</option><option value="ca">Canada</option><option value="nz">New Zealand</option><option value="uk">United Kingdom</option></select></label>
+          <label for="ecLevel"><span class="bn">স্টাডি লেভেল</span><span class="en">Study level</span>
+            <select id="ecLevel"><option value="dip">Diploma / VET</option><option value="bach" selected>Bachelor</option><option value="mast">Master's</option></select></label>
+          <label for="ecAcad"><span class="bn">সর্বশেষ রেজাল্ট (%)</span><span class="en">Latest result (%)</span>
+            <input id="ecAcad" type="number" inputmode="decimal" min="0" max="100" value="68"></label>
+          <label for="ecEng"><span class="bn">IELTS ওভারঅল</span><span class="en">IELTS overall</span>
+            <input id="ecEng" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="6.0"></label>
+          <label for="ecLow"><span class="bn">সবচেয়ে কম ব্যান্ড</span><span class="en">Lowest band</span>
+            <input id="ecLow" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="5.5"></label>
+          <label for="ecGap"><span class="bn">স্টাডি গ্যাপ (বছর)</span><span class="en">Study gap (years)</span>
+            <input id="ecGap" type="number" inputmode="numeric" min="0" max="20" value="2"></label>
+        </div>
+        <div class="result" id="ecOut" aria-live="polite"></div>
+        <p class="tiny"><span class="bn">নমুনা নিয়ম — কোনো নির্দিষ্ট কোর্সের অফিশিয়াল রিকোয়ারমেন্ট নয়। এটা ভর্তি বা ভিসার সম্ভাবনা বলে না।</span><span class="en">Sample rules, not any course's official requirements. This is not an admission or visa probability.</span></p>
+      </form>
+
+      <form class="panel" id="budget" novalidate>
+        <h3><span class="bn">বাজেট ক্যালকুলেটর</span><span class="en">Budget calculator</span></h3>
+        <label for="bCountry" class="inline"><span class="bn">দেশ</span><span class="en">Country</span>
+          <select id="bCountry"><option value="au">Australia · AUD</option><option value="ca">Canada · CAD</option><option value="nz">New Zealand · NZD</option><option value="uk">United Kingdom · GBP</option></select></label>
+        <div id="bRows" class="brows"></div>
+        <div class="btotal">
+          <div><small><span class="bn">প্রথম বছরের আনুমানিক খরচ</span><span class="en">Estimated first-year cost</span></small><b id="bSum">0</b></div>
+          <div><small><span class="bn">টাকায়</span><span class="en">In taka</span></small><b id="bBdt">0</b></div>
+        </div>
+        <label for="bRate" class="inline"><span class="bn">রেট: ১ ইউনিট = ৳</span><span class="en">Rate: 1 unit = ৳</span><input id="bRate" type="number" inputmode="decimal" min="1" step="0.5"></label>
+        <p class="tiny"><span class="bn">ভিসা ফি আর জীবনযাত্রার শুরুর অঙ্ক সরকারি সূত্র থেকে (২১ ডিসেম্বর ২০২৬; যুক্তরাজ্যে লন্ডনের ৯ মাস, কানাডায় বায়োমেট্রিকসহ)। টিউশন, স্বাস্থ্য বিমা, টিকিট আর অন্যান্য আনুমানিক; নিজের অফার লেটার আর টিকিটের দাম বসাও। এটা ভিসার আর্থিক শর্তের হিসাব নয়। রেট নিজে আপডেট করো।</span><span class="en">Starting visa fees and living costs come from official sources (21 December 2026; UK uses 9 months in London, Canada includes biometrics). Tuition, health cover, flights and other are estimates; enter your own offer letter and fare. This is not a visa financial-requirement calculation. Update the exchange rate yourself.</span></p>
+      </form>
+    </div>
+
+    <div class="compare">
+      <h3><span class="bn">এক নজরে চার দেশ</span><span class="en">Four countries at a glance</span></h3>
+      <div class="scroll"><table class="cmp" id="cmp"></table></div>
+      <p class="note" style="margin-top:14px"><span class="bn">সব সংখ্যা ২১–২২ ডিসেম্বর ২০২৬-এ সরকারি সাইট থেকে মেলানো (দেশের গাইডে প্রতিটার সূত্র আছে)। ফি আর নিয়ম বদলায়; আবেদনের আগে আবার দেখে নাও।</span><span class="en">All figures were checked against official sites on 21–22 December 2026 (each has its source in the country guide). Fees and rules change; check again before applying.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq band" id="faq">
+  <div class="wrap fwrap">
+    <div>
+      <p class="kick dark"><span class="bn">সবচেয়ে বেশি যা জিজ্ঞেস করে</span><span class="en">What students ask most</span></p>
+      <h2><span class="bn">প্রশ্ন ও উত্তর</span><span class="en">Questions and answers</span></h2>
+      <p class="sub"><span class="bn">উত্তর সাধারণ ধারণার জন্য। নিজের অবস্থার জন্য কনসালটেশন বুক করো।</span><span class="en">General answers only. Book a consultation for your own situation.</span></p>
+    </div>
+    <div class="faqlist" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about band" id="about">
+  <div class="wrap agrid">
+    <div class="aphoto">
+      <button class="flip" id="flip" type="button" aria-pressed="false" aria-label="Switch between the real photo and the 3D character">
+        <span class="face f-real"><img src="assets/shuvo-photo.webp" alt="Sharowar Shuvo in a brown double-breasted suit, holding a tablet, with a globe above his hand" width="1322" height="1190" loading="lazy"></span>
+        <span class="face f-toon"><img src="assets/shuvo-3d.webp" alt="3D cartoon character of Sharowar Shuvo" width="1375" height="1144" loading="lazy"></span>
+      </button>
+      <p class="fliphint"><span class="bn">ছবিতে চাপ দাও — চরিত্রের পেছনের আসল মানুষ</span><span class="en">Tap the picture — the real person behind the character</span></p>
+      <p class="sig" aria-hidden="true">Sharowar Shuvo</p>
+      <div class="floaty" aria-hidden="true"><i class="fc1"></i><i class="fc2"></i><i class="fc3"></i></div>
+    </div>
+    <div class="acopy">
+      <p class="kick dark"><span class="bn">Next Stop Abroad-এর প্রতিষ্ঠাতা</span><span class="en">Founder of Next Stop Abroad</span></p>
+      <h2 class="aname">Sharowar Shuvo</h2>
+      <p class="role">Education Consultant · Career Mentor · International Education Content Creator</p>
+      <p><span class="bn">সিডনি, অস্ট্রেলিয়াভিত্তিক Sharowar Shuvo একজন এডুকেশন কনসালট্যান্ট, ক্যারিয়ার মেন্টর ও কনটেন্ট ক্রিয়েটর। নিজে আন্তর্জাতিক শিক্ষার্থী হিসেবে বিদেশে পড়ার অনিশ্চয়তা, চ্যালেঞ্জ আর স্বপ্নগুলো কাছ থেকে দেখেছেন। সোশ্যাল মিডিয়ায় ৮০,০০০-এর বেশি মানুষের কমিউনিটি আর ৫০০-এর বেশি শিক্ষার্থীকে সহায়তার অভিজ্ঞতা নিয়ে তিনি স্বচ্ছতা, ব্যক্তিগত গাইডেন্স আর বাস্তবসম্মত পরিকল্পনার ওপর একটা প্ল্যাটফর্ম গড়ে তুলেছেন।</span><span class="en">Based in Sydney, Australia, Sharowar Shuvo is an education consultant, career mentor and content creator who helps students make informed decisions about studying abroad. Having been an international student himself, he knows the uncertainty, the challenges and the hopes behind the move. With a community of more than 80,000 followers and experience supporting more than 500 students, he has built a platform on transparency, personal guidance and practical planning.</span></p>
+      <p><span class="bn">Next Stop Abroad-এর মাধ্যমে তিনি শিক্ষার্থীদের অস্ট্রেলিয়া, নিউজিল্যান্ড, কানাডা ও যুক্তরাজ্যে সঠিক একাডেমিক পথ খুঁজতে আর আত্মবিশ্বাস নিয়ে প্রস্তুত হতে সাহায্য করেন। প্রয়োজনে এডুকেশন প্রোভাইডার ও অনুমোদিত ইমিগ্রেশন পেশাদারদের সাথে যুক্ত করে দেন।</span><span class="en">Through Next Stop Abroad he helps students explore Australia, New Zealand, Canada and the United Kingdom, find a suitable academic pathway and prepare with confidence, working alongside education providers and authorised immigration professionals.</span></p>
+      <div class="stats" id="stats">
+        <div><b data-to="80" data-suf="K+">0</b><span class="bn">সোশ্যাল মিডিয়া কমিউনিটি</span><span class="en">Social media community</span></div>
+        <div><b data-to="500" data-suf="+">0</b><span class="bn">শিক্ষার্থী সহায়তা পেয়েছে</span><span class="en">Students supported</span></div>
+        <div><b data-to="4" data-suf="">0</b><span class="bn">স্টাডি ডেস্টিনেশন</span><span class="en">Study destinations</span></div>
+      </div>
+      <blockquote><span class="bn">তোমার ভবিষ্যৎ শুধু একটা অ্যাপ্লিকেশনের চেয়ে বেশি কিছু পাওয়ার যোগ্য। তার দরকার একটা পরিকল্পনা।</span><span class="en">Your future deserves more than an application. It deserves a plan.</span></blockquote>
+      <div class="row">
+        <a class="btn solid" href="consult.html"><span class="bn">কনসালটেশন বুক করো</span><span class="en">Book a consultation</span></a>
+        <a class="btn ghost" href="#destinations"><span class="bn">দেশগুলো দেখো</span><span class="en">Explore study destinations</span></a>
+        <a class="btn ghost" href="#social"><span class="bn">সোশ্যাল মিডিয়া</span><span class="en">Connect on social media</span></a>
+      </div>
+      <p class="tiny"><span class="bn">Sharowar Shuvo রেজিস্টার্ড মাইগ্রেশন এজেন্ট নন। ব্যক্তিগত ইমিগ্রেশন পরামর্শ যথাযথভাবে অনুমোদিত পেশাদাররা দেন।</span><span class="en">Sharowar Shuvo is not a registered migration agent. Personalised immigration advice is given by appropriately authorised immigration professionals.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services band" id="services">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">যা যা করি</span><span class="en">What we do</span></p>
+    <h2><span class="bn">কাউন্সেলিং থেকে প্রি-ডিপারচার পর্যন্ত</span><span class="en">From counselling to pre-departure</span></h2>
+    <div class="sgrid" id="sgrid"></div>
+    <p class="tiny"><span class="bn">⁎ চিহ্নিত সেবাগুলো অনুমোদিত পেশাদারদের মাধ্যমে দেওয়া হয়।</span><span class="en">⁎ Marked services are delivered through authorised professionals.</span></p>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book band" id="book">
+  <div class="wrap bgrid">
+    <div class="bcopy">
+      <h2><span class="bn">পরের স্টপ ঠিক করতে কথা বলি?</span><span class="en">Shall we plan your next stop?</span></h2>
+      <p><span class="bn">ফর্মটা পূরণ করলে তোমার তথ্যসহ একটা WhatsApp মেসেজ তৈরি হবে।</span><span class="en">Fill in the form and a WhatsApp message with your details is prepared for you.</span></p>
+      <a class="wa" href="https://wa.me/61451869353" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z" fill="currentColor"/></svg>+61 451 869 353</a>
+      <p class="tiny">nextstopabroadedu.com</p>
+    </div>
+    <div class="panel bookcta">
+      <h3><span class="bn">৫টা ছোট ধাপ, প্রায় ৩ মিনিট</span><span class="en">Five short steps, about 3 minutes</span></h3>
+      <p><span class="bn">তোমার পরিচয়, পড়াশোনা, ইংরেজি, পরিকল্পনা আর পছন্দের সময়। কোনো ডকুমেন্ট বা ব্যাংকের তথ্য লাগবে না।</span><span class="en">About you, your studies, English, plans and a preferred time. No documents or bank details needed.</span></p>
+      <a class="btn solid" href="consult.html"><span class="bn">কনসালটেশন ফর্ম খোলো</span><span class="en">Open the consultation form</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="social">
+  <div class="wrap fgrid2">
+    <div>
+      <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 24c6-1 13-5 20-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M27 9l5 1-2 4-2-1-1 3-2-1 1-3-3-1z" fill="currentColor"/></svg><span>Next Stop Abroad</span></a>
+      <p><span class="bn">সিডনি, অস্ট্রেলিয়া · বাংলাদেশি ও আন্তর্জাতিক শিক্ষার্থীদের জন্য</span><span class="en">Sydney, Australia · For Bangladeshi and international students</span></p>
+    </div>
+    <div>
+      <h4><span class="bn">সোশ্যাল মিডিয়া</span><span class="en">Social media</span></h4>
+      <p class="soc"><span>YouTube</span><span>Facebook</span><span>Instagram</span></p>
+      <p class="tiny"><span class="bn">আসল প্রোফাইল লিংক যোগ হবে।</span><span class="en">Verified profile links to be added.</span></p>
+    </div>
+    <div>
+      <h4><span class="bn">যোগাযোগ</span><span class="en">Contact</span></h4>
+      <p>WhatsApp +61 451 869 353<br>nextstopabroadedu.com</p>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p><span class="bn">Next Stop Abroad কোনো ভর্তি, ভিসা, চাকরি বা স্থায়ী বসবাসের নিশ্চয়তা দেয় না। এই সাইটের তথ্য সাধারণ শিক্ষামূলক; ভিসা ও ইমিগ্রেশন বিষয়ে অফিশিয়াল সোর্স ও অনুমোদিত পেশাদারের পরামর্শ নিন।</span><span class="en">Next Stop Abroad does not guarantee admission, visas, employment or permanent residence. Information here is general and educational; for visa and immigration matters consult official sources and authorised professionals.</span></p>
+    <p>© 2026 Next Stop Abroad · <span class="bn">প্রোটোটাইপ v1</span><span class="en">Prototype v1</span></p>
+  </div>
+</footer>
+
+<a class="buddy" href="#check" id="buddy" aria-label="Start a free profile check">
+  <span class="bub" id="bub"><span class="bn">প্রোফাইল চেক করবে?</span><span class="en">Check your profile?</span></span>
+  <span class="av"><img src="assets/shuvo-3d.webp" alt="" width="1375" height="1144"></span>
+</a>
+
+<script src="data.js"></script>
+<script src="info.js"></script>
+<script src="app.js"></script>
+<script src="hero3.js"></script>
+<script src="videos-data.js"></script>
+<script src="videos.js"></script>
+<script src="globe-dots.js"></script>
+<script src="globe.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+node_modules/
+# Never commit student documents or private data
+student-docs/
+uploads/
+private/
+next-stop-abroad-website.zip

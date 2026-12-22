@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn" data-l="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Finder · Next Stop Abroad</title>
+<meta name="claude:search" content="Course and University Finder for Bangladeshi and international students, in Bangla and English. Filter verified courses in Australia, Canada, New Zealand and the UK by country, level, subject, intake, budget and IELTS score; open course details, compare up to four courses and print them as a PDF, answer a short questionnaire for an explained match, browse a university directory, estimate study costs in AUD, NZD, GBP, CAD and BDT with a manual exchange rate, keep a shortlist on the device and prepare a consultation message. Every fee and date links to the official course page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Anek+Bangla:wght@400..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="pr.css">
+<link rel="stylesheet" href="courses.css">
+<link rel="stylesheet" href="clean.css">
+</head>
+<body class="planner-page courses-page">
+
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="Next Stop Abroad home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 24c6-1 13-5 20-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M27 9l5 1-2 4-2-1-1 3-2-1 1-3-3-1z" fill="currentColor"/></svg>
+    <span>Next Stop Abroad</span>
+  </a>
+  <nav class="links" id="links" aria-label="Main">
+    <div class="dd cur">
+      <button class="ddb" type="button" aria-expanded="false" aria-controls="dd-study"><span class="bn">কোর্স ও দেশ</span><span class="en">Courses & countries</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ddm" id="dd-study">
+        <a href="index.html#destinations"><b><span class="bn">দেশের গাইড</span><span class="en">Country guide</span></b><small><span class="bn">চার দেশের শিক্ষা, ভিসা আর খরচ</span><span class="en">Study, visas and costs in four countries</span></small></a>
+        <a href="courses.html" aria-current="page"><b><span class="bn">কোর্স ফাইন্ডার</span><span class="en">Course Finder</span></b><small><span class="bn">ফি আর ভর্তির শর্তসহ কোর্স</span><span class="en">Courses with fees and entry requirements</span></small></a>
+        <a href="index.html#careers"><b><span class="bn">ক্যারিয়ার থেকে কোর্স</span><span class="en">Career first</span></b><small><span class="bn">আগে পেশা বাছো, তারপর কোর্স</span><span class="en">Pick a career, then the course</span></small></a>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="ddb" type="button" aria-expanded="false" aria-controls="dd-prep"><span class="bn">প্রস্তুতি</span><span class="en">Get ready</span><svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ddm" id="dd-prep">
+        <a href="journey.html"><b><span class="bn">জার্নি প্ল্যানার</span><span class="en">Journey Planner</span></b><small><span class="bn">তারিখসহ ১০ ধাপের রোডম্যাপ</span><span class="en">A 10-phase roadmap with dates</span></small></a>
+        <a href="planner.html"><b><span class="bn">ইনটেক প্ল্যানার</span><span class="en">Intake Planner</span></b><small><span class="bn">ক্লাস শুরুর তারিখ থেকে পেছনে গুনে প্ল্যান</span><span class="en">A plan counted back from your start date</span></small></a>
+        <a href="readiness.html"><b><span class="bn">রেডিনেস হাব</span><span class="en">Readiness Hub</span></b><small><span class="bn">কোন কাগজ আছে, কী বাকি</span><span class="en">What you have and what is missing</span></small></a>
+        <a href="index.html#tools"><b><span class="bn">প্রোফাইল চেক ও বাজেট</span><span class="en">Profile check & budget</span></b><small><span class="bn">যোগ্যতার ধারণা আর খরচের হিসাব</span><span class="en">Eligibility signal and cost estimate</span></small></a>
+        <a href="english.html"><b><span class="bn">ইংরেজি পরীক্ষার গাইড</span><span class="en">English test guide</span></b><small><span class="bn">IELTS, PTE, TOEFL: ধরন, উদাহরণ, স্কোর</span><span class="en">IELTS, PTE, TOEFL: types, examples, scores</span></small></a>
+        <a href="guides.html"><b><span class="bn">জরুরি গাইড</span><span class="en">Practical guides</span></b><small><span class="bn">পুলিশ ক্লিয়ারেন্স, প্রতারণা, টাকা, রিফিউজাল</span><span class="en">Police clearance, scams, money, refusals</span></small></a>
+        <a href="journey.html#road"><b><span class="bn">যাওয়ার আগের কাজ</span><span class="en">Pre-departure tasks</span></b><small><span class="bn">প্লেনে ওঠার আগে আর পৌঁছানোর পরে</span><span class="en">Before you fly and after you land</span></small></a>
+      </div>
+    </div>
+    <a class="nl" href="pr.html"><span class="bn">পড়ার পরে</span><span class="en">After study</span></a>
+    <a class="nl" href="index.html#about"><span class="bn">আমার সম্পর্কে</span><span class="en">About</span></a>
+  </nav>
+  <div class="navr">
+    <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="bn">EN</span><span class="en">বাংলা</span></button>
+    <a class="btn solid sm" href="consult.html"><span class="bn">কনসালটেশন</span><span class="en">Book a call</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="phero">
+  <div class="phero-in">
+    <div class="phero-copy">
+      <p class="kick dark"><span class="bn">কোর্স ও ইউনিভার্সিটি ফাইন্ডার</span><span class="en">Course & University Finder</span></p>
+      <h1><span class="bn">তোমার জন্য<br><em>ঠিক কোর্সটা</em><br>খুঁজে নাও</span><span class="en">Find Your<br><em>Perfect</em><br>Course</span></h1>
+      <p class="sub"><span class="bn">ইউনিভার্সিটি দেখো, কোর্স পাশাপাশি তুলনা করো, আর আত্মবিশ্বাস নিয়ে ভবিষ্যতের পরিকল্পনা করো।</span><span class="en">Explore universities, compare courses and plan your future with confidence.</span></p>
+      <div class="row">
+        <a class="btn solid" href="#find"><span class="bn">কোর্স খুঁজি</span><span class="en">Search courses</span></a>
+        <a class="btn ghost" href="#match"><span class="bn">আমার প্রোফাইলের সাথে মেলাই</span><span class="en">Match my profile</span></a>
+      </div>
+      <p class="trust"><span class="bn">প্রতিটা ফি আর তারিখ অফিশিয়াল কোর্স পেজ থেকে নেওয়া, লিংক আর যাচাইয়ের তারিখসহ। কোনো র‍্যাংকিং বা বানানো তথ্য নেই।</span><span class="en">Every fee and date comes from the official course page, with a link and the date it was checked. No rankings, nothing made up.</span></p>
+    </div>
+    <div class="phero-art" aria-hidden="true">
+      <div class="desk-glow"></div>
+      <div class="cfloat">
+        <span class="cf1"><b>AUD</b><i>2027</i></span>
+        <span class="cf2"><b>IELTS</b><i>6.5</i></span>
+        <span class="cf3"><b>MSc</b><i>Sep</i></span>
+      </div>
+      <img class="pchar" src="assets/shuvo-3d.webp" alt="" width="1375" height="1144">
+    </div>
+  </div>
+</section>
+
+<div class="psub" id="psub">
+  <div class="psub-in">
+    <nav class="psub-links scroll" aria-label="Finder sections">
+      <a href="#find"><span class="bn">কোর্স খোঁজো</span><span class="en">Find courses</span></a>
+      <a href="#match"><span class="bn">ম্যাচ চেক</span><span class="en">Match check</span></a>
+      <a href="#cmp"><span class="bn">তুলনা</span><span class="en">Compare</span></a>
+      <a href="#unis"><span class="bn">ইউনিভার্সিটি</span><span class="en">Universities</span></a>
+      <a href="#cost"><span class="bn">খরচের হিসাব</span><span class="en">Cost calculator</span></a>
+      <a href="#short"><span class="bn">শর্টলিস্ট</span><span class="en">Shortlist</span></a>
+      <a href="#verify"><span class="bn">কীভাবে যাচাই করি</span><span class="en">How we verify</span></a>
+    </nav>
+  </div>
+</div>
+
+<section class="band psec" id="find">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">১ · কোর্স খোঁজো</span><span class="en">1 · Find courses</span></p>
+    <h2><span class="bn">ফিল্টার দিয়ে কোর্স বাছো</span><span class="en">Filter verified courses</span></h2>
+    <p class="sub"><span class="bn">এখানে শুধু সেই কোর্সগুলো আছে যেগুলোর পেজ আমরা নিজে পড়ে যাচাই করেছি। তালিকা ছোট, কিন্তু প্রতিটা তথ্যের পেছনে অফিশিয়াল লিংক আছে। নতুন কোর্স যাচাই হলে যোগ হবে।</span><span class="en">Only courses whose official pages we have read and checked are listed. The list is short, but every value has an official link behind it. More courses are added as they are verified.</span></p>
+    <form class="cfilters" id="cFilters" role="search" novalidate>
+      <label class="cq"><span class="bn">খোঁজো</span><span class="en">Search</span><input id="fQ" type="search" autocomplete="off" placeholder="Data science, nursing, UOW…"></label>
+      <label><span class="bn">দেশ</span><span class="en">Country</span><select id="fC"></select></label>
+      <label><span class="bn">লেভেল</span><span class="en">Level</span><select id="fL"></select></label>
+      <label><span class="bn">বিষয়</span><span class="en">Subject</span><select id="fS"></select></label>
+      <label><span class="bn">ইনটেক মাস</span><span class="en">Intake month</span><select id="fM"></select></label>
+      <label><span class="bn">আমার IELTS (মোট)</span><span class="en">My IELTS (overall)</span><select id="fE"></select></label>
+      <label><span class="bn">বছরে সর্বোচ্চ টিউশন</span><span class="en">Max tuition a year</span><select id="fB" disabled></select></label>
+      <label><span class="bn">সাজাও</span><span class="en">Sort by</span><select id="fO"></select></label>
+    </form>
+    <p class="bhint" id="bHint"></p>
+    <div class="achips" id="aChips" aria-live="polite"></div>
+    <p class="dcount" id="cCount" aria-live="polite"></p>
+    <div class="cgrid" id="cGrid"></div>
+  </div>
+</section>
+
+<section class="band psec soft" id="match">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">২ · ম্যাচ চেক</span><span class="en">2 · Match check</span></p>
+    <h2><span class="bn">কোন কোর্সগুলো তোমার সাথে মেলে?</span><span class="en">Which courses fit you?</span></h2>
+    <p class="sub"><span class="bn">৫টা প্রশ্নের উত্তর দাও। প্রতিটা কোর্সের পাশে লেখা থাকবে কেন এই ফল এল। উত্তর কোথাও পাঠানো বা সেভ হয় না; পেজ বন্ধ করলে মুছে যায়।</span><span class="en">Answer 5 questions. Each course shows why it got its result. Your answers are not sent or saved anywhere; they disappear when you close the page.</span></p>
+    <div class="mwrap">
+      <form class="mform panel" id="mForm" novalidate>
+        <label><span class="bn">সর্বোচ্চ শেষ করা পড়াশোনা</span><span class="en">Highest completed study</span><select id="mLvl"></select></label>
+        <label><span class="bn">IELTS Academic মোট স্কোর</span><span class="en">IELTS Academic overall</span><select id="mIelts"></select></label>
+        <label><span class="bn">সবচেয়ে কম অংশের স্কোর</span><span class="en">Lowest band score</span><select id="mBand"></select></label>
+        <label><span class="bn">পছন্দের দেশ</span><span class="en">Preferred country</span><select id="mC"></select></label>
+        <label><span class="bn">বছরে টিউশনের বাজেট (টাকা)</span><span class="en">Tuition budget a year (BDT)</span><input id="mBudget" type="number" inputmode="numeric" min="0" step="10000" placeholder="2500000"></label>
+        <p class="tiny"><span class="bn">টাকার বাজেট মেলাতে নিচের "খরচের হিসাব" অংশে নিজের দেখা বিনিময় হার বসাও। হার না থাকলে বাজেট "যাচাই হয়নি" দেখাবে।</span><span class="en">To compare a BDT budget, enter the exchange rate you checked in the cost calculator below. Without a rate the budget shows as "not checked".</span></p>
+        <div class="row"><button class="btn solid" type="submit"><span class="bn">ফল দেখাও</span><span class="en">Show results</span></button><button class="btn ghost" type="reset" id="mReset"><span class="bn">মুছে ফেলো</span><span class="en">Clear</span></button></div>
+      </form>
+      <div class="mout" id="mOut" aria-live="polite"></div>
+    </div>
+    <details class="legend">
+      <summary><span class="bn">চারটা ফলের মানে</span><span class="en">What the four results mean</span></summary>
+      <dl id="mLegend"></dl>
+    </details>
+  </div>
+</section>
+
+<section class="band psec" id="cmp">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">৩ · তুলনা</span><span class="en">3 · Compare</span></p>
+    <h2><span class="bn">সর্বোচ্চ ৪টা কোর্স পাশাপাশি</span><span class="en">Up to 4 courses side by side</span></h2>
+    <p class="sub"><span class="bn">কার্ডের "তুলনা" চাপলে এখানে যোগ হয়। বিভিন্ন মুদ্রার ফি একসাথে যোগ বা র‍্যাংক করা হয় না।</span><span class="en">Press "Compare" on a card to add it here. Fees in different currencies are never added up or ranked.</span></p>
+    <div id="cmpBox"></div>
+  </div>
+</section>
+
+<section class="band psec soft" id="unis">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">৪ · ইউনিভার্সিটি ডিরেক্টরি</span><span class="en">4 · University directory</span></p>
+    <h2><span class="bn">প্রতিষ্ঠান, ক্যাম্পাস আর ইনটেক</span><span class="en">Institutions, campuses and intakes</span></h2>
+    <p class="sub"><span class="bn">ইনটেক প্ল্যানারের যাচাই করা প্রতিষ্ঠানগুলো। যাদের কোর্স এখনো যাচাই হয়নি তাদের পাশে "কোর্স যাচাই চলছে" লেখা।</span><span class="en">The verified institutions from the Intake Planner. Where no course has been verified yet, it says "course checks in progress".</span></p>
+    <div class="dirbar">
+      <div class="segs" id="uC" role="group" aria-label="Country"></div>
+      <label class="inline dsearch"><span class="bn">খোঁজো</span><span class="en">Search</span><input id="uQ" type="search" autocomplete="off" placeholder="Auckland, Seneca…"></label>
+    </div>
+    <p class="dcount" id="uCount" aria-live="polite"></p>
+    <div class="ugrid" id="uGrid"></div>
+  </div>
+</section>
+
+<section class="band psec" id="cost">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">৫ · খরচের হিসাব</span><span class="en">5 · Cost calculator</span></p>
+    <h2><span class="bn">ভিসার জন্য কত টাকা দেখাতে হবে, আর আসল খরচ কত</span><span class="en">What to show for the visa, and what you will actually spend</span></h2>
+    <p class="sub"><span class="bn">দুটো আলাদা হিসাব: সরকারের চাওয়া "দেখানোর টাকা" আর তোমার আনুমানিক "খরচ"। ডিপোজিট দুইবার গোনা হয় না। বিনিময় হার তুমি নিজে বসাবে, তারিখসহ।</span><span class="en">Two separate sums: the "funds to show" a government asks for, and your estimated "spending". A deposit is never counted twice. You enter the exchange rate yourself, with the date.</span></p>
+    <div class="calcwrap">
+      <form class="cform costf" id="kForm" novalidate>
+        <label class="wide"><span class="bn">কোর্স</span><span class="en">Course</span><select id="kCourse"></select></label>
+        <label><span class="bn">দেশ</span><span class="en">Country</span><select id="kC"></select></label>
+        <label id="kCityL"><span class="bn">শহর (UK)</span><span class="en">City (UK)</span><select id="kCity"></select></label>
+        <label><span class="bn">বছরে টিউশন</span><span class="en">Tuition a year</span><input id="kTui" type="number" inputmode="decimal" min="0" step="100"></label>
+        <label><span class="bn">কোর্সের দৈর্ঘ্য (বছর)</span><span class="en">Course length (years)</span><input id="kYrs" type="number" inputmode="decimal" min="0.5" max="6" step="0.5" value="2"></label>
+        <label><span class="bn">বছরে থাকা-খাওয়ার আনুমানিক খরচ</span><span class="en">Your estimated living cost a year</span><input id="kLive" type="number" inputmode="decimal" min="0" step="100"></label>
+        <label><span class="bn">স্বাস্থ্য বীমা, ভিসা ফি, বিমান (মোট)</span><span class="en">Health cover, visa fee, flights (total)</span><input id="kOne" type="number" inputmode="decimal" min="0" step="50"></label>
+        <label><span class="bn">ইতিমধ্যে দেওয়া টিউশন ডিপোজিট</span><span class="en">Tuition deposit already paid</span><input id="kDep" type="number" inputmode="decimal" min="0" step="100" value="0"></label>
+        <label><span class="bn">স্কলারশিপ (বছরে)</span><span class="en">Scholarship (a year)</span><input id="kSch" type="number" inputmode="decimal" min="0" step="100" value="0"></label>
+        <fieldset class="wide rate">
+          <legend><span class="bn">বিনিময় হার (নিজে দেখে বসাও)</span><span class="en">Exchange rate (enter what you checked)</span></legend>
+          <label><span class="bn">১ <b id="kCur1">AUD</b> = কত টাকা</span><span class="en">1 <b id="kCur2">AUD</b> = BDT</span><input id="kRate" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label><span class="bn">কবে দেখেছ</span><span class="en">Checked on</span><input id="kRateAt" type="date"></label>
+          <label class="ck"><input id="kRateSave" type="checkbox"><span><span class="bn">হারটা শুধু এই ডিভাইসে মনে রাখো</span><span class="en">Remember the rate on this device only</span></span></label>
+        </fieldset>
+      </form>
+      <div class="cout kout" id="kOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band psec soft" id="short">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">৬ · শর্টলিস্ট</span><span class="en">6 · Shortlist</span></p>
+    <h2><span class="bn">তোমার সেভ করা কোর্স</span><span class="en">Your saved courses</span></h2>
+    <p class="sub"><span class="bn">শুধু এই ব্রাউজারে থাকে, আমাদের কাছে আসে না। চাইলে নিচে থেকে পরামর্শের জন্য WhatsApp মেসেজ তৈরি করতে পারো।</span><span class="en">Kept in this browser only; it does not reach us. You can prepare a WhatsApp message for a consultation below if you want.</span></p>
+    <div id="sList"></div>
+    <form class="panel bookc" id="bForm" novalidate>
+      <h3 class="h3"><span class="bn">কনসালটেশন চাও?</span><span class="en">Want a consultation?</span></h3>
+      <p><span class="bn">কনসালটেশন ফর্মে বেছে নেওয়া কোর্সগুলো আগে থেকেই বসানো থাকবে; ফর্মটা এখান থেকে কিছু পাঠায় না।</span><span class="en">The consultation form opens with your chosen courses already filled in; nothing is sent from here.</span></p>
+      <label class="ck" for="bList"><input id="bList" type="checkbox" checked><span><span class="bn">শর্টলিস্টের কোর্সগুলোও যোগ করো</span><span class="en">Also include my shortlisted courses</span></span></label>
+      <button class="btn solid" type="submit"><span class="bn">কনসালটেশন ফর্মে যাও</span><span class="en">Continue to the consultation form</span> <span aria-hidden="true">→</span></button>
+      <div class="bkout" id="bOut" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band psec" id="verify">
+  <div class="wrap">
+    <p class="kick dark"><span class="bn">৭ · কীভাবে যাচাই করি</span><span class="en">7 · How we verify</span></p>
+    <h2><span class="bn">কোনো কোর্স এখানে আসার আগে</span><span class="en">Before a course appears here</span></h2>
+    <ol class="vsteps" id="vSteps"></ol>
+    <div class="facts" id="vFacts"></div>
+    <div id="vPend"></div>
+    <div class="disclaimer" role="note">
+      <b><span class="bn">জরুরি কথা</span><span class="en">Important</span></b>
+      <p><span class="bn">ফি, ইনটেক আর ভর্তির শর্ত প্রতিষ্ঠান যেকোনো সময় বদলাতে পারে; আবেদনের আগে অফিশিয়াল পেজ দেখে নাও। এই পেজ কোনো ভর্তি, স্কলারশিপ বা ভিসার নিশ্চয়তা দেয় না। Next Stop Abroad শিক্ষা পরামর্শ দেয়; Sharowar Shuvo registered migration agent বা licensed immigration adviser নন।</span><span class="en">Fees, intakes and entry requirements can change at any time; check the official page before you apply. This page does not guarantee admission, a scholarship or a visa. Next Stop Abroad gives education guidance; Sharowar Shuvo is not a registered migration agent or licensed immigration adviser.</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="vmodal" id="dModal" aria-labelledby="dName">
+  <div class="vm-in">
+    <header class="vm-head">
+      <span class="vflag" id="dFlag" aria-hidden="true"></span>
+      <div><p class="vm-code" id="dInst"></p><h2 id="dName"></h2><p class="vm-tags" id="dTags"></p></div>
+      <button type="button" class="vm-x" id="dClose" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </header>
+    <div class="vm-grid" id="dGrid"></div>
+    <div id="dMore"></div>
+    <div class="vm-act" id="dAct"></div>
+    <p class="ok" id="dSrc"></p>
+  </div>
+</dialog>
+
+<footer class="foot" id="social">
+  <div class="wrap fgrid2">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 24c6-1 13-5 20-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M27 9l5 1-2 4-2-1-1 3-2-1 1-3-3-1z" fill="currentColor"/></svg><span>Next Stop Abroad</span></a>
+      <p><span class="bn">সিডনি, অস্ট্রেলিয়া · বাংলাদেশি ও আন্তর্জাতিক শিক্ষার্থীদের জন্য</span><span class="en">Sydney, Australia · For Bangladeshi and international students</span></p>
+    </div>
+    <div>
+      <h4><span class="bn">সরকারি তথ্য যাচাই</span><span class="en">Official figures checked</span></h4>
+      <p id="asof"></p>
+    </div>
+    <div>
+      <h4><span class="bn">যোগাযোগ</span><span class="en">Contact</span></h4>
+      <p>WhatsApp +61 451 869 353<br>nextstopabroadedu.com</p>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p><span class="bn">Next Stop Abroad সাধারণ শিক্ষামূলক তথ্য আর একাডেমিক প্রস্তুতিতে সাহায্য করে। ভর্তি, ভিসা, চাকরি বা স্থায়ী বসবাসের কোনো নিশ্চয়তা দেওয়া হয় না। Sharowar Shuvo registered migration agent বা licensed immigration adviser নন; ব্যক্তিগত ইমিগ্রেশন পরামর্শের জন্য অনুমোদিত পেশাদারের কাছে যাও।</span><span class="en">Next Stop Abroad provides general educational information and academic preparation guidance. Admission, visas, employment and permanent residency are not guaranteed. Sharowar Shuvo is not a registered migration agent or licensed immigration adviser; seek personalised immigration advice from an authorised professional.</span></p>
+    <p>© 2026 Next Stop Abroad · <span class="bn">প্রোটোটাইপ</span><span class="en">Prototype</span></p>
+  </div>
+</footer>
+
+<script src="scenes.js"></script>
+<script src="courses-data.js"></script>
+<script src="planner-dir.js"></script>
+<script src="courses.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="nav.js"></script>
+</body>
+</html>
