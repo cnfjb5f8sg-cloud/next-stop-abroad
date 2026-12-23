@@ -165,7 +165,7 @@
   function done(id, dup) {
     form.hidden = true; $('#cProg').hidden = true;
     const d = $('#cDone'); d.hidden = false;
-    d.innerHTML = `<div class="okicon" aria-hidden="true">✓</div><h2>${t(dup ? ['আমরা তোমার অনুরোধ আগেই পেয়েছি', 'We already have your enquiry'] : ['তোমার অনুরোধ সংরক্ষণ হয়েছে', 'Your enquiry has been saved'])}</h2><p>${t(['রেফারেন্স নম্বর:', 'Reference number:'])} <b class="refid">${esc(id)}</b></p><p>${t(['শিগগিরই WhatsApp বা ইমেইলে যোগাযোগ করা হবে। এর মধ্যে চাইলে জার্নি প্ল্যানারে নিজের রোডম্যাপ দেখে নাও।', 'We will contact you soon on WhatsApp or email. Meanwhile, you can build your roadmap in the Journey Planner.'])}</p><p><a class="btn ghost" href="journey.html">${t(['জার্নি প্ল্যানার', 'Journey Planner'])} →</a></p>`;
+    d.innerHTML = `<div class="okicon" aria-hidden="true">✓</div><h2>${t(dup ? ['আমরা তোমার অনুরোধ আগেই পেয়েছি', 'We already have your enquiry'] : ['তোমার অনুরোধ সংরক্ষণ হয়েছে', 'Your enquiry has been saved'])}</h2><p>${t(['রেফারেন্স নম্বর:', 'Reference number:'])} <b class="refid">${esc(id)}</b></p><p>${t(['শিগগিরই WhatsApp বা ইমেইলে যোগাযোগ করা হবে। এর মধ্যে চাইলে জার্নি প্ল্যানারে নিজের রোডম্যাপ দেখে নাও।', 'We will contact you soon on WhatsApp or email. Meanwhile, you can build your roadmap in the Journey Planner.'])}</p><p class="donebtns">${CFG.booking ? `<button type="button" class="btn solid" data-book>${t(['এখনই সময় বেছে নাও', 'Pick a time now'])} →</button>` : ''}<a class="btn ghost" href="journey.html">${t(['জার্নি প্ল্যানার', 'Journey Planner'])} →</a></p>`;
     d.focus();
   }
   function waFallback(p) {

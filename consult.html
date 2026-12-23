@@ -5,6 +5,20 @@
 <script>if(location.protocol==="http:"&&/(^|\.)nextstopabroadedu\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a consultation · Next Stop Abroad</title>
+<link rel="canonical" href="https://nextstopabroadedu.com/consult.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Next Stop Abroad">
+<meta property="og:title" content="Book a consultation · Next Stop Abroad">
+<meta property="og:description" content="Book a free study-abroad consultation with Next Stop Abroad: a short five-step form about you, your studies, English test, plans and a preferred time. No documents needed.">
+<meta property="og:url" content="https://nextstopabroadedu.com/consult.html">
+<meta property="og:image" content="https://nextstopabroadedu.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d2550">
 <meta name="description" content="Book a free study-abroad consultation with Next Stop Abroad: a short five-step form about you, your studies, English test, plans and a preferred time. No documents needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +58,7 @@
     </div>
     <a class="nl" href="pr.html"><span class="bn">পড়ার পরে</span><span class="en">After study</span></a>
     <a class="nl" href="index.html#about"><span class="bn">আমার সম্পর্কে</span><span class="en">About</span></a>
+    <a class="nl mcta" href="consult.html"><span class="bn">কনসালটেশন বুক করো</span><span class="en">Book a consultation</span></a>
   </nav>
   <div class="navr">
     <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="bn">EN</span><span class="en">বাংলা</span></button>
@@ -63,6 +78,11 @@
         <li><span class="bn">তোমার উত্তর দেখে আমরা WhatsApp বা ইমেইলে যোগাযোগ করব।</span><span class="en">We reply on WhatsApp or email based on your answers.</span></li>
         <li><span class="bn">কোনো ভর্তি, ভিসা বা PR-এর নিশ্চয়তা দেওয়া হয় না।</span><span class="en">No admission, visa or PR is guaranteed.</span></li>
       </ul>
+      <div class="bookcard" id="bookCard" hidden>
+        <b><span class="bn">সরাসরি সময় বেছে নিতে চাও?</span><span class="en">Prefer to pick a time now?</span></b>
+        <p><span class="bn">ফর্ম পূরণের আগে বা পরে, ক্যালেন্ডার থেকে নিজের সুবিধামতো সময় বুক করতে পারো।</span><span class="en">Before or after the form, you can book a time that suits you from the calendar.</span></p>
+        <button type="button" class="btn solid" data-book><span class="bn">সময় বুক করো</span><span class="en">Book a time</span> <span aria-hidden="true">→</span></button>
+      </div>
     </div>
     <div class="cform-wrap">
       <ol class="cprog" id="cProg" aria-label="Form steps"></ol>
@@ -93,17 +113,29 @@
     </div>
     <div>
       <h4><span class="bn">যোগাযোগ</span><span class="en">Contact</span></h4>
-      <p>WhatsApp +61 451 869 353<br>nextstopabroadedu.com</p>
+      <p class="fcontact"><a href="https://wa.me/61451869353" target="_blank" rel="noopener">WhatsApp +61 451 869 353</a><br><a href="https://www.youtube.com/@sharowarshuvo" target="_blank" rel="noopener">YouTube: @sharowarshuvo</a><br><a href="https://www.facebook.com/share/1FZzD1n6jg/" target="_blank" rel="noopener">Facebook</a><br>nextstopabroadedu.com</p>
     </div>
   </div>
   <div class="wrap legal">
     <p><span class="bn">Next Stop Abroad সাধারণ শিক্ষামূলক তথ্য আর একাডেমিক প্রস্তুতিতে সাহায্য করে। ভর্তি, ভিসা, চাকরি বা স্থায়ী বসবাসের কোনো নিশ্চয়তা দেওয়া হয় না। Sharowar Shuvo registered migration agent বা licensed immigration adviser নন; ব্যক্তিগত ইমিগ্রেশন পরামর্শের জন্য অনুমোদিত পেশাদারের কাছে যাও।</span><span class="en">Next Stop Abroad provides general educational information and academic preparation guidance. Admission, visas, employment and permanent residency are not guaranteed. Sharowar Shuvo is not a registered migration agent or licensed immigration adviser; seek personalised immigration advice from an authorised professional.</span></p>
-    <p>© 2026 Next Stop Abroad · <span class="bn">প্রোটোটাইপ</span><span class="en">Prototype</span></p>
+    <p>© 2026 Next Stop Abroad</p>
   </div>
 </footer>
 
+<div class="bkm" id="bookModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <div class="bkm-box">
+    <div class="bkm-top">
+      <b id="bookTitle"><span class="bn">সময় বুক করো</span><span class="en">Book a time</span></b>
+      <a class="bkm-new" id="bookNew" href="#" target="_blank" rel="noopener"><span class="bn">নতুন ট্যাবে খোলো</span><span class="en">Open in a new tab</span> ↗</a>
+      <button type="button" class="bkm-x" id="bookClose" aria-label="Close">✕</button>
+    </div>
+    <p class="bkm-load" id="bookLoad"><span class="bn">ক্যালেন্ডার খুলছে…</span><span class="en">Loading the calendar…</span></p>
+    <iframe id="bookFrame" title="Booking calendar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</div>
 <script src="consult-config.js"></script>
 <script src="consult.js"></script>
+<script src="booking.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

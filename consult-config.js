@@ -5,5 +5,7 @@
 window.NSA_CONSULT = {
   endpoint: 'https://script.google.com/macros/s/AKfycbyKM1thIM8c3EJY7MfNWbFPLgy8ATW5y9FjQWAKRm6O10vXHMRyjInNpo8EnGQEnr3Y/exec',
   consentVersion: '2026-12-22',
-  whatsapp: '61451869353'
+  whatsapp: '61451869353',
+  // Setmore booking page (opens in a window on the consultation page; loads only when a student asks for it)
+  booking: 'https://shaglobalconsultancy.setmore.com/sha'
 };

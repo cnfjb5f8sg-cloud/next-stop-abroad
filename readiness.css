@@ -208,7 +208,7 @@
 .ehc-t{flex:1;display:flex;flex-direction:column;gap:2px}
 .ehc-t b{font-size:16.5px}
 .ehc-t small{color:var(--mute);font-size:14px;line-height:1.45}
-.ehc-go{font-weight:800;color:#0f8f87;white-space:nowrap}
+.ehc-go{font-weight:800;color:#0b6f68;white-space:nowrap}
 @media(max-width:600px){.ehcall{flex-wrap:wrap}.ehc-go{width:100%}}
 
 .libhint{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:14.5px}

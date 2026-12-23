@@ -12,7 +12,7 @@ body{background:#fff;color:var(--ink)}
 h1,h2,h3,h4{font-family:var(--fd);color:var(--navy);letter-spacing:-.015em}
 html[data-l=bn] h1,html[data-l=bn] h2,html[data-l=bn] h3,html[data-l=bn] h4{font-family:"Anek Bangla","Manrope",sans-serif;letter-spacing:0}
 h2{font-size:clamp(26px,3.2vw,40px);font-weight:800}
-.kick,.kick.dark{color:var(--acc)}
+.kick,.kick.dark{color:var(--accInk)}
 .sub{color:var(--mute)}
 .band{padding-block:clamp(48px,6vw,88px)}
 

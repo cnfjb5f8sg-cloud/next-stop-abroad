@@ -218,6 +218,8 @@ const flip = $('#flip');
 flip.addEventListener('click', () => flip.setAttribute('aria-pressed', flip.getAttribute('aria-pressed') !== 'true'));
 const statEls = $$('#stats b');
 const finish = () => statEls.forEach(b => b.textContent = b.dataset.to + b.dataset.suf);
+// numbers are written in the HTML; reset to 0 only when the counter will animate into view
+if (!RM.matches && $('#stats').getBoundingClientRect().top > innerHeight) statEls.forEach(b => b.textContent = '0' + b.dataset.suf);
 const statObs = new IntersectionObserver(es => {
   if (!es[0].isIntersecting) return; statObs.disconnect();
   if (RM.matches) return finish();

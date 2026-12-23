@@ -213,7 +213,7 @@ html[data-l=bn] .lbl{text-transform:none;letter-spacing:0}
 .dt.conc td,.dt.conc th{text-align:center;white-space:nowrap}
 .dt.mx td{text-align:center}
 .dot{color:var(--teal);font-size:16px}.nodot{color:#c9d4e2}
-.dt .red{color:var(--red)}.dt .teal{color:var(--teal)}
+.dt .red{color:#b8350f}.dt .teal{color:#0b6f68}
 .pts{display:grid;gap:8px}
 .bkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bsteps{margin:0 0 10px;padding-inline-start:22px;display:grid;gap:8px}

@@ -13,7 +13,7 @@ html[data-l=bn] h1,html[data-l=bn] h2,html[data-l=bn] h3,html[data-l=bn] h4{font
 h2{font-size:clamp(28px,3.4vw,40px)}
 h3{font-size:20px;font-weight:700}
 .band{padding-block:clamp(52px,6.5vw,92px)}
-.kick,.kick.dark{color:var(--acc);font-size:14px}
+.kick,.kick.dark{color:#b8350f;font-size:14px}
 .sub{color:var(--mute);font-size:17px}
 .wrap{max-width:1200px}
 
@@ -119,7 +119,7 @@ html[data-l=bn] .hero2 h1{line-height:1.12}
 .cbtn .flag{width:36px;height:18px;border-radius:3px;box-shadow:0 0 0 1px var(--line);margin-bottom:14px}
 .cbtn b{font-family:"Anek Bangla","Manrope",sans-serif;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
 html[data-l=en] .cbtn b{font-family:"Manrope",sans-serif;font-weight:800;font-size:19px}
-.cbtn small{color:var(--mute);font-size:14px;margin-top:2px}
+.cbtn small{color:#5d6b7a;opacity:1;font-size:14px;margin-top:2px}
 .cbtn .go{margin-top:14px;color:var(--acc);font-weight:700;font-size:15px}
 
 /* country guide */

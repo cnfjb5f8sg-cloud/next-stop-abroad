@@ -480,3 +480,12 @@ html[data-l=bn] blockquote{font-family:"Anek Bangla",sans-serif}
 
 .links .nl[aria-current=page],.dd.cur .ddb{color:var(--acc)}
 .ddm a[aria-current=page] b{color:var(--acc)}
+
+/* audit 2026-12-23: consultation button inside the phone menu, footer contact links */
+.links a.mcta{display:none}
+@media(max-width:1020px){
+  .links a.mcta{display:flex!important;justify-content:center;align-items:center;width:100%;margin-top:14px;padding:14px 18px!important;border:0!important;border-radius:999px!important;background:var(--acc)!important;color:#fff!important;font-weight:700}
+  .links a.mcta:hover{background:var(--accInk,#b8350f)!important}
+}
+.fcontact a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fcontact a:hover{color:var(--acc)}
