@@ -1,4 +1,4 @@
-/* Consultation form: 5 steps + review, sent to the Google Apps Script web app in consult-config.js.
+/* Consultation form: 3 short steps, sent to the Google Apps Script web app in consult-config.js.
    Privacy: answers live only in this page's memory until the student submits; nothing is put in the URL,
    stored on the device or sent anywhere else. Success is shown only after the server confirms the save. */
 (() => {
@@ -12,7 +12,7 @@
   $('#lang')?.addEventListener('click', () => setLang(root.dataset.l === 'bn' ? 'en' : 'bn'));
   const links = $('#links'), burger = $('#burger');
   burger?.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-  const asof = $('#asof'); if (asof) asof.innerHTML = t(['ফর্মের শর্ত: ২২ ডিসেম্বর ২০২৬', 'Form terms: 22 December 2026']);
+  const asof = $('#asof'); if (asof) asof.innerHTML = t(['ফর্মের শর্ত: ২৮ ডিসেম্বর ২০২৬', 'Form terms: 28 December 2026']);
 
   /* ---------- questions ---------- */
   const O = (v, bn, en) => ({ v, l: [bn, en] });
@@ -22,50 +22,34 @@
     { k: 'you', l: ['তোমার পরিচয়', 'About you'], f: [
       { n: 'fullName', type: 'text', l: ['পুরো নাম', 'Full name'], req: 1, ac: 'name', max: 100 },
       { n: 'whatsapp', type: 'tel', l: ['WhatsApp নম্বর (দেশের কোডসহ)', 'WhatsApp number (with country code)'], req: 1, ac: 'tel', ph: '+8801XXXXXXXXX', hint: ['যেমন +8801712345678', 'For example +8801712345678'] },
-      { n: 'email', type: 'email', l: ['ইমেইল', 'Email'], req: 1, ac: 'email' },
-      { n: 'residence', type: 'select', l: ['এখন কোন দেশে থাকো', 'Current country of residence'], req: 1, o: [O('Bangladesh', 'বাংলাদেশ', 'Bangladesh'), O('Australia', 'অস্ট্রেলিয়া', 'Australia'), O('Canada', 'কানাডা', 'Canada'), O('New Zealand', 'নিউজিল্যান্ড', 'New Zealand'), O('United Kingdom', 'যুক্তরাজ্য', 'United Kingdom'), O('Other', 'অন্য দেশ', 'Other')] },
-      { n: 'visa', type: 'text', l: ['এখনকার ভিসার ধরন', 'Current visa type'], when: a => a.residence && a.residence !== 'Bangladesh', max: 80 },
-      { n: 'visaExpiry', type: 'date', l: ['ভিসার মেয়াদ শেষের তারিখ', 'Visa expiry date'], when: a => a.residence && a.residence !== 'Bangladesh' }
+      { n: 'email', type: 'email', l: ['ইমেইল (ঐচ্ছিক)', 'Email (optional)'], ac: 'email' },
+      { n: 'residence', type: 'select', l: ['এখন কোন দেশে থাকো', 'Where do you live now?'], o: [O('Bangladesh', 'বাংলাদেশ', 'Bangladesh'), O('Australia', 'অস্ট্রেলিয়া', 'Australia'), O('Canada', 'কানাডা', 'Canada'), O('New Zealand', 'নিউজিল্যান্ড', 'New Zealand'), O('United Kingdom', 'যুক্তরাজ্য', 'United Kingdom'), O('Other', 'অন্য দেশ', 'Other')] }
     ] },
-    { k: 'study', l: ['পড়াশোনা', 'Your studies'], f: [
-      { n: 'qualification', type: 'select', l: ['সর্বোচ্চ শিক্ষাগত যোগ্যতা', 'Highest qualification'], req: 1, o: [O('SSC / O Level', 'SSC / O Level', 'SSC / O Level'), O('HSC / A Level', 'HSC / A Level', 'HSC / A Level'), O('Diploma', 'ডিপ্লোমা', 'Diploma'), O("Bachelor's", 'স্নাতক', "Bachelor's"), O("Master's", 'স্নাতকোত্তর', "Master's"), O('PhD', 'PhD', 'PhD'), O('Other', 'অন্য', 'Other')] },
-      { n: 'gpa', type: 'text', l: ['GPA / CGPA', 'GPA / CGPA'], req: 1, mode: 'decimal', ph: '3.50', half: 1 },
-      { n: 'scale', type: 'select', l: ['কত-র মধ্যে', 'Out of'], req: 1, half: 1, o: [O('4', '৪', '4'), O('5', '৫', '5'), O('10', '১০', '10'), O('100', '১০০ (%)', '100 (%)'), O('Other', 'অন্য', 'Other')] },
-      { n: 'passingYear', type: 'number', l: ['পাসের বছর', 'Passing year'], req: 1, mode: 'numeric', min: 1980, max: thisYear + 2 },
-      { n: 'background', type: 'text', l: ['বিষয় বা বিভাগ', 'Subject or group'], req: 1, ph: ['যেমন: বিজ্ঞান, BBA, CSE', 'e.g. Science, BBA, CSE'], max: 120 }
+    { k: 'plan', l: ['পড়াশোনার পরিকল্পনা', 'Your study plan'], f: [
+      { n: 'destination', type: 'select', l: ['কোন দেশে পড়তে চাও', 'Where do you want to study?'], req: 1, half: 1, o: [O('Australia', 'অস্ট্রেলিয়া', 'Australia'), O('Canada', 'কানাডা', 'Canada'), O('New Zealand', 'নিউজিল্যান্ড', 'New Zealand'), O('United Kingdom', 'যুক্তরাজ্য', 'United Kingdom'), O('Not sure yet', 'এখনো ঠিক করিনি', 'Not sure yet')] },
+      { n: 'level', type: 'select', l: ['কোন লেভেলে', 'Study level'], req: 1, half: 1, o: [O('Diploma', 'ডিপ্লোমা', 'Diploma'), O("Bachelor's", 'ব্যাচেলর', "Bachelor's"), O("Master's", 'মাস্টার্স', "Master's"), O('PhD', 'পিএইচডি', 'PhD'), O('Not sure yet', 'এখনো ঠিক করিনি', 'Not sure yet')] },
+      { n: 'subject', type: 'text', l: ['পছন্দের বিষয় বা কোর্স', 'Subject or course'], max: 100, half: 1, ph: ['যেমন: IT, Nursing', 'e.g. IT, Nursing'] },
+      { n: 'intake', type: 'select', l: ['কোন ইনটেকে যেতে চাও', 'Target intake'], half: 1, o: intakeOpts },
+      { n: 'qualification', type: 'select', l: ['সর্বশেষ পাস করা ডিগ্রি', 'Last qualification'], half: 1, o: [O('SSC / O Level', 'SSC / O Level', 'SSC / O Level'), O('HSC / A Level', 'HSC / A Level', 'HSC / A Level'), O('Diploma', 'ডিপ্লোমা', 'Diploma'), O("Bachelor's", 'ব্যাচেলর', "Bachelor's"), O("Master's", 'মাস্টার্স', "Master's"), O('Other', 'অন্য', 'Other')] },
+      { n: 'result', type: 'text', l: ['রেজাল্ট (GPA বা CGPA)', 'Result (GPA or CGPA)'], max: 40, half: 1, ph: ['যেমন 4.50 / 5', 'e.g. 3.40 / 4'] },
+      { n: 'engStatus', type: 'radio', l: ['IELTS / PTE-এর অবস্থা', 'IELTS / PTE status'], o: [O('Not taken yet', 'এখনো দিইনি', 'Not taken yet'), O('Booked', 'বুক করেছি', 'Booked'), O('Taken', 'দিয়েছি', 'Taken')] },
+      { n: 'engScore', type: 'text', l: ['স্কোর', 'Score'], max: 40, ph: ['যেমন IELTS 6.5', 'e.g. IELTS 6.5'], when: a => a.engStatus === 'Taken' }
     ] },
-    { k: 'eng', l: ['ইংরেজি', 'English'], f: [
-      { n: 'engStatus', type: 'radio', l: ['IELTS / PTE / TOEFL-এর অবস্থা', 'IELTS / PTE / TOEFL status'], req: 1, o: [O('Not taken yet', 'এখনো দিইনি', 'Not taken yet'), O('Booked', 'বুক করেছি', 'Booked'), O('Taken', 'দিয়েছি', 'Taken'), O('Not sure what I need', 'কী লাগবে জানি না', 'Not sure what I need')] },
-      { n: 'engTest', type: 'select', l: ['কোন পরীক্ষা', 'Which test'], req: 1, when: a => a.engStatus === 'Taken' || a.engStatus === 'Booked', o: [O('IELTS Academic', 'IELTS Academic', 'IELTS Academic'), O('IELTS for UKVI', 'IELTS for UKVI', 'IELTS for UKVI'), O('PTE Academic', 'PTE Academic', 'PTE Academic'), O('TOEFL iBT', 'TOEFL iBT', 'TOEFL iBT'), O('Other', 'অন্য', 'Other')] },
-      { n: 'engOverall', type: 'text', l: ['ওভারঅল স্কোর', 'Overall score'], req: 1, mode: 'decimal', half: 1, when: a => a.engStatus === 'Taken' },
-      { n: 'engLowest', type: 'text', l: ['সবচেয়ে কম অংশের স্কোর', 'Lowest section score'], mode: 'decimal', half: 1, when: a => a.engStatus === 'Taken' },
-      { n: 'engDate', type: 'date', l: ['পরীক্ষার তারিখ', 'Test date'], when: a => a.engStatus === 'Booked' }
-    ] },
-    { k: 'plan', l: ['পরিকল্পনা', 'Your plans'], f: [
-      { n: 'destination', type: 'select', l: ['পছন্দের দেশ', 'Preferred destination'], req: 1, o: [O('Australia', 'অস্ট্রেলিয়া', 'Australia'), O('Canada', 'কানাডা', 'Canada'), O('New Zealand', 'নিউজিল্যান্ড', 'New Zealand'), O('United Kingdom', 'যুক্তরাজ্য', 'United Kingdom'), O('Not sure yet', 'এখনো ঠিক করিনি', 'Not sure yet')] },
-      { n: 'level', type: 'select', l: ['কোন লেভেলে পড়তে চাও', 'Intended study level'], req: 1, o: [O('Foundation / Diploma', 'ফাউন্ডেশন / ডিপ্লোমা', 'Foundation / Diploma'), O("Bachelor's", 'স্নাতক', "Bachelor's"), O("Master's", 'স্নাতকোত্তর', "Master's"), O('PhD', 'PhD', 'PhD'), O('Not sure yet', 'এখনো ঠিক করিনি', 'Not sure yet')] },
-      { n: 'subject', type: 'text', l: ['পছন্দের বিষয়', 'Preferred subject'], req: 1, max: 100, ph: ['যেমন: Data Science, Nursing', 'e.g. Data Science, Nursing'] },
-      { n: 'intake', type: 'select', l: ['কোন ইনটেকে যেতে চাও', 'Target intake'], req: 1, o: intakeOpts },
-      { n: 'budget', type: 'text', l: ['আনুমানিক বাজেট (প্রথম বছর)', 'Estimated budget (first year)'], req: 1, mode: 'numeric', half: 1, ph: '3000000' },
-      { n: 'currency', type: 'select', l: ['মুদ্রা', 'Currency'], req: 1, half: 1, o: ['BDT', 'AUD', 'CAD', 'NZD', 'GBP', 'USD'].map(c => O(c, c, c)) },
-      { n: 'readiness', type: 'radio', l: ['টাকার প্রস্তুতি', 'Financial readiness'], req: 1, o: [O('Funds are ready', 'টাকা প্রস্তুত', 'Funds are ready'), O('Arranging funds', 'ব্যবস্থা করছি', 'Arranging funds'), O('Need guidance', 'পরামর্শ দরকার', 'Need guidance')] },
-      { n: 'refusal', type: 'radio', l: ['আগে কখনো ভিসা রিফিউজ হয়েছে? (ঐচ্ছিক)', 'Any previous visa refusal? (optional)'], o: [O('No', 'না', 'No'), O('Yes', 'হ্যাঁ', 'Yes'), O('Prefer not to say', 'বলতে চাই না', 'Prefer not to say')] },
-      { n: 'refusalDetails', type: 'text', l: ['কোন দেশ আর কোন বছর (ঐচ্ছিক)', 'Which country and year (optional)'], max: 150, when: a => a.refusal === 'Yes' }
-    ] },
-    { k: 'time', l: ['সময় ও সম্মতি', 'Time and consent'], f: [
-      { n: 'prefDate', type: 'date', l: ['পছন্দের তারিখ (ঐচ্ছিক)', 'Preferred date (optional)'], half: 1 },
-      { n: 'prefWindow', type: 'select', l: ['পছন্দের সময়', 'Preferred time'], req: 1, half: 1, o: [O('Morning (9am–12pm)', 'সকাল (৯টা–১২টা)', 'Morning (9am–12pm)'), O('Afternoon (12pm–5pm)', 'দুপুর (১২টা–৫টা)', 'Afternoon (12pm–5pm)'), O('Evening (5pm–9pm)', 'সন্ধ্যা (৫টা–৯টা)', 'Evening (5pm–9pm)'), O('Any time', 'যেকোনো সময়', 'Any time')] },
+    { k: 'last', l: ['শেষ ধাপ', 'Last step'], f: [
+      { n: 'budget', type: 'select', l: ['আনুমানিক বাজেট (প্রথম বছর)', 'Rough budget (first year)'], half: 1, o: [O('Under 20 lakh BDT', '২০ লাখ টাকার কম', 'Under 20 lakh BDT'), O('20 to 30 lakh BDT', '২০ থেকে ৩০ লাখ টাকা', '20 to 30 lakh BDT'), O('30 to 50 lakh BDT', '৩০ থেকে ৫০ লাখ টাকা', '30 to 50 lakh BDT'), O('Over 50 lakh BDT', '৫০ লাখ টাকার বেশি', 'Over 50 lakh BDT'), O('Not sure yet', 'এখনো জানি না', 'Not sure yet')] },
+      { n: 'prefWindow', type: 'select', l: ['কথা বলার পছন্দের সময়', 'Best time to talk'], half: 1, o: [O('Morning (9am to 12pm)', 'সকাল (৯টা থেকে ১২টা)', 'Morning (9am to 12pm)'), O('Afternoon (12pm to 5pm)', 'দুপুর (১২টা থেকে ৫টা)', 'Afternoon (12pm to 5pm)'), O('Evening (5pm to 9pm)', 'সন্ধ্যা (৫টা থেকে ৯টা)', 'Evening (5pm to 9pm)'), O('Any time', 'যেকোনো সময়', 'Any time')] },
+      { n: 'refusal', type: 'radio', l: ['আগে কখনো ভিসা রিফিউজ হয়েছে?', 'Any previous visa refusal?'], o: [O('No', 'না', 'No'), O('Yes', 'হ্যাঁ', 'Yes'), O('Prefer not to say', 'বলতে চাই না', 'Prefer not to say')] },
       { n: 'message', type: 'textarea', l: ['আর কিছু জানাতে চাও? (ঐচ্ছিক)', 'Anything else? (optional)'], max: 1000 },
       { n: 'consent', type: 'consent', req: 1 }
     ] }
   ];
-  const CONSENT = ['আমি সম্মতি দিচ্ছি যে Next Stop Abroad (সিডনি, অস্ট্রেলিয়া; Sharowar Shuvo পরিচালিত) এই উত্তরগুলো আমার কনসালটেশন অনুরোধের জন্য সংরক্ষণ করবে আর WhatsApp বা ইমেইলে আমার সাথে যোগাযোগ করবে। তথ্য একটা ব্যক্তিগত Google Sheets ফাইলে রাখা হয়, শুধু Next Stop Abroad দেখতে পায়, আর বিক্রি বা অন্য কাউকে দেওয়া হয় না। মুছে ফেলতে চাইলে WhatsApp বা ইমেইলে জানালেই হবে।', 'I agree that Next Stop Abroad (Sydney, Australia; run by Sharowar Shuvo) may store these answers for my consultation request and contact me by WhatsApp or email. The details are kept in a private Google Sheets file that only Next Stop Abroad can see, and are never sold or shared. I can ask for them to be deleted by WhatsApp or email.'];
+  const CONSENT = ['আমি সম্মতি দিচ্ছি যে Next Stop Abroad (সিডনি, অস্ট্রেলিয়া; Sharowar Shuvo পরিচালিত) এই উত্তরগুলো আমার কনসালটেশনের জন্য সংরক্ষণ করবে আর WhatsApp বা ইমেইলে আমার সাথে যোগাযোগ করবে। তথ্য Next Stop Abroad-এর প্রাইভেট Google Sheets ফাইলে রাখা হয়, শুধু Next Stop Abroad দেখতে পায়, আর বিক্রি বা অন্য কাউকে দেওয়া হয় না। মুছে ফেলতে চাইলে WhatsApp বা ইমেইলে জানালেই হবে।', 'I agree that Next Stop Abroad (Sydney, Australia; run by Sharowar Shuvo) may keep these answers for my consultation and contact me by WhatsApp or email. The details are kept in a private Google Sheets file that only Next Stop Abroad can see, and are never sold or shared. I can ask for them to be deleted by WhatsApp or email.'];
 
   /* ---------- state ---------- */
-  const A = { residence: 'Bangladesh', currency: 'BDT', timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka' };
+  const A = { residence: 'Bangladesh', timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka' };
   let step = 0, sending = false, startedAt = Date.now();
   let submissionKey = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g, '');
-  const REVIEW = STEPS.length;
+  const LAST = STEPS.length - 1;
   // Prefill from the Journey Planner / Readiness Hub handoff (only after the student consented there; read once, then removed).
   try { const h = JSON.parse(sessionStorage.getItem('nsa-book-handoff') || 'null'); sessionStorage.removeItem('nsa-book-handoff'); if (h && h.v === 1) { if (h.country) A.destination = ({ Australia: 'Australia', Canada: 'Canada', 'New Zealand': 'New Zealand', 'United Kingdom': 'United Kingdom' })[h.country] || A.destination; if (h.msg) A.message = String(h.msg).slice(0, 900); A._handoff = true; } } catch (e) {}
 
@@ -79,9 +63,6 @@
     if (f.n === 'fullName' && s.length < 2) return ['পুরো নাম লেখো।', 'Please enter your full name.'];
     if (f.n === 'whatsapp' && !(/^\+\d[\d\s-]{6,20}$/.test(s) && s.replace(/\D/g, '').length >= 8 && s.replace(/\D/g, '').length <= 15)) return ['দেশের কোডসহ নম্বর দাও, যেমন +8801712345678।', 'Include the country code, for example +8801712345678.'];
     if (f.n === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return ['সঠিক ইমেইল দাও।', 'Please enter a valid email.'];
-    if ((f.n === 'gpa' || f.n === 'engOverall' || f.n === 'engLowest') && !/^\d{1,3}(\.\d{1,2})?$/.test(s)) return ['শুধু সংখ্যা, যেমন 3.50 বা 6.5।', 'Numbers only, for example 3.50 or 6.5.'];
-    if (f.n === 'passingYear' && !(Number(s) >= 1980 && Number(s) <= thisYear + 2)) return [`১৯৮০ থেকে ${thisYear + 2}-এর মধ্যে একটা বছর।`, `A year between 1980 and ${thisYear + 2}.`];
-    if (f.n === 'budget' && !/^\d{1,12}$/.test(s.replace(/[,\s]/g, ''))) return ['শুধু সংখ্যা, কমা ছাড়া চলবে।', 'Numbers only.'];
     return null;
   };
 
@@ -102,16 +83,10 @@
   const label = (f, v) => { if (f.o) { const o = f.o.find(x => x.v === v); return o ? tx(o.l) : v; } return v; };
   function render() {
     if (!$('#cStep')) return;
-    $('#cProg').innerHTML = STEPS.concat([{ l: ['দেখে নাও', 'Review'] }]).map((s, i) => `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"${i === step ? ' aria-current="step"' : ''}><span>${i + 1}</span><b>${t(s.l)}</b></li>`).join('');
-    if (step < REVIEW) {
-      const s = STEPS[step];
-      $('#cStep').innerHTML = `<h2 tabindex="-1" id="cH">${t(['ধাপ ' + '১২৩৪৫'[step] + ' / ৫: ', 'Step ' + (step + 1) + ' of 5: '])}${t(s.l)}</h2>${A._handoff && step === 0 ? `<p class="handoff">${t(['তোমার Journey Planner বা Readiness Hub থেকে কিছু তথ্য বসানো হয়েছে; বদলাতে পারো। এখনো কিছু পাঠানো হয়নি।', 'Some details from your Journey Planner or Readiness Hub were filled in; you can change them. Nothing has been sent yet.'])}</p>` : ''}<div class="fgrid2c">${s.f.filter(visible).map(control).join('')}</div>`;
-      $('#cNext').innerHTML = t(['পরের ধাপ', 'Next']) + ' <span aria-hidden="true">→</span>';
-    } else {
-      $('#cStep').innerHTML = `<h2 tabindex="-1" id="cH">${t(['শেষবার দেখে নাও', 'Check your answers'])}</h2><div class="review">${STEPS.map((s, i) => `<section><header><h3>${t(s.l)}</h3><button type="button" class="linkbtn" data-edit="${i}">${t(['বদলাও', 'Edit'])}</button></header><dl>${s.f.filter(f => visible(f) && f.type !== 'consent' && String(A[f.n] ?? '').trim()).map(f => `<div><dt>${t(f.l)}</dt><dd>${esc(label(f, A[f.n]))}</dd></div>`).join('')}</dl></section>`).join('')}</div>
-        ${CFG.endpoint ? '' : `<p class="notlive">${t(['অনলাইনে পাঠানো এখনো চালু হয়নি, তাই "জমা দাও" চাপলে কিছু সংরক্ষণ হবে না। চাইলে নিচের বাটনে WhatsApp-এ পাঠানোর জন্য মেসেজ তৈরি হবে; সেটা তুমি নিজে পাঠাবে।', 'Online sending is not connected yet, so nothing will be saved. The button below prepares a WhatsApp message instead, which you send yourself.'])}</p>`}`;
-      $('#cNext').innerHTML = CFG.endpoint ? t(['জমা দাও', 'Submit enquiry']) : t(['WhatsApp মেসেজ তৈরি করো', 'Prepare WhatsApp message']);
-    }
+    $('#cProg').innerHTML = STEPS.map((s, i) => `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"${i === step ? ' aria-current="step"' : ''}><span>${i + 1}</span><b>${t(s.l)}</b></li>`).join('');
+    const s = STEPS[step], last = step === LAST;
+    $('#cStep').innerHTML = `<h2 tabindex="-1" id="cH">${t(['ধাপ ' + '১২৩'[step] + ' / ৩: ', 'Step ' + (step + 1) + ' of 3: '])}${t(s.l)}</h2>${A._handoff && step === 0 ? `<p class="handoff">${t(['তোমার Journey Planner বা Readiness Hub থেকে কিছু তথ্য বসানো হয়েছে; বদলাতে পারো। এখনো কিছু পাঠানো হয়নি।', 'Some details from your Journey Planner or Readiness Hub were filled in; you can change them. Nothing has been sent yet.'])}</p>` : ''}<div class="fgrid2c">${s.f.filter(visible).map(control).join('')}</div>${last && !CFG.endpoint ? `<p class="notlive">${t(['অনলাইনে পাঠানো এখনো চালু হয়নি, তাই "জমা দাও" চাপলে কিছু সংরক্ষণ হবে না। চাইলে নিচের বাটনে WhatsApp-এ পাঠানোর জন্য মেসেজ তৈরি হবে; সেটা তুমি নিজে পাঠাবে।', 'Online sending is not connected yet, so nothing will be saved. The button below prepares a WhatsApp message instead, which you send yourself.'])}</p>` : ''}`;
+    $('#cNext').innerHTML = !last ? t(['পরের ধাপ', 'Next']) + ' <span aria-hidden="true">→</span>' : CFG.endpoint ? t(['জমা দাও', 'Submit']) : t(['WhatsApp মেসেজ তৈরি করো', 'Prepare WhatsApp message']);
     $('#cBack').hidden = step === 0;
     $('#cErr').hidden = true;
   }
@@ -119,7 +94,7 @@
   /* ---------- events ---------- */
   const form = $('#cForm');
   form.addEventListener('input', e => { const n = e.target.dataset.n; if (!n) return; A[n] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; });
-  form.addEventListener('change', e => { const n = e.target.dataset.n; if (!n) return; A[n] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (['residence', 'engStatus', 'refusal'].includes(n)) { const keep = e.target.id || ''; render(); const el = keep ? document.getElementById(keep) : form.querySelector(`[name="${n}"]:checked`); el?.focus(); } });
+  form.addEventListener('change', e => { const n = e.target.dataset.n; if (!n) return; A[n] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (['engStatus'].includes(n)) { const keep = e.target.id || ''; render(); const el = keep ? document.getElementById(keep) : form.querySelector(`[name="${n}"]:checked`); el?.focus(); } });
   $('#cBack').addEventListener('click', () => { step = Math.max(0, step - 1); render(); $('#cH')?.focus(); });
   $('#cStep').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) { step = +b.dataset.edit; render(); $('#cH')?.focus(); } });
 
@@ -138,12 +113,13 @@
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (step < REVIEW) { if (!checkStep()) return; step++; render(); $('#cH')?.focus(); return; }
+    if (!checkStep()) return;
+    if (step < LAST) { step++; render(); $('#cH')?.focus(); return; }
     if (sending) return;
     const payload = { ...A };
     delete payload._handoff;
     for (const s of STEPS) for (const f of s.f) if (!visible(f)) payload[f.n] = '';
-    Object.assign(payload, { budget: String(A.budget || '').replace(/[,\s]/g, ''), website: $('#cHp').value, elapsedMs: Date.now() - startedAt, submissionKey, consentVersion: CFG.consentVersion || '', lang: root.dataset.l });
+    Object.assign(payload, { website: $('#cHp').value, elapsedMs: Date.now() - startedAt, submissionKey, consentVersion: CFG.consentVersion || '', lang: root.dataset.l });
     if (!CFG.endpoint) { waFallback(payload); return; }
     sending = true; const btn = $('#cNext'); btn.disabled = true; btn.innerHTML = t(['পাঠানো হচ্ছে…', 'Sending…']);
     let res = null;
@@ -153,8 +129,11 @@
     } catch (err) { res = null; }
     sending = false; btn.disabled = false;
     if (res && res.ok && res.id) { done(res.id, !!res.duplicate); return; }
+    // Until the sheet's script is updated it still expects the old long form; send the answers by WhatsApp instead of losing them.
+    if (res && res.code === 'invalid' && Array.isArray(res.fields) && res.fields.some(f => ['gpa', 'scale', 'passingYear', 'background', 'currency', 'readiness'].includes(f))) { waFallback(payload, true); return; }
+    if (res && res.code === 'invalid' && Array.isArray(res.fields)) { const i = STEPS.findIndex(st => st.f.some(f => res.fields.includes(f.n))); if (i >= 0 && i !== step) { step = i; render(); } checkStep(); }
     const msg = !res ? ['সার্ভারের সাথে যোগাযোগ হয়নি, তাই তোমার অনুরোধ সংরক্ষণ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করো, বা WhatsApp-এ লেখো।', 'We could not reach the server, so your enquiry was not saved. Check your connection and try again, or message us on WhatsApp.']
-      : res.code === 'invalid' ? ['কিছু উত্তর ঠিক নেই বলে সংরক্ষণ হয়নি। "বদলাও" চেপে দেখে নাও।', 'Some answers need fixing, so nothing was saved. Use “Edit” to check them.']
+      : res.code === 'invalid' ? ['কিছু উত্তর ঠিক নেই বলে সংরক্ষণ হয়নি। লাল চিহ্নিত ঘরগুলো দেখে আবার জমা দাও।', 'Some answers need fixing, so nothing was saved. Check the highlighted answers and submit again.']
       : res.code === 'too_fast' ? ['একটু সময় নিয়ে আবার "জমা দাও" চাপো।', 'Please wait a moment and press Submit again.']
       : res.code === 'busy' || res.code === 'limit' ? [res.code === 'limit' ? 'আজ তোমার অনুরোধ আমরা আগেই পেয়েছি; শিগগির যোগাযোগ করব।' : 'এই মুহূর্তে অনেক অনুরোধ আসছে; কয়েক মিনিট পরে আবার চেষ্টা করো।', res.message || '']
       : ['সংরক্ষণ হয়নি। আবার চেষ্টা করো, বা WhatsApp-এ লেখো।', 'Your enquiry was not saved. Please try again or message us on WhatsApp.'];
@@ -168,10 +147,11 @@
     d.innerHTML = `<div class="okicon" aria-hidden="true">✓</div><h2>${t(dup ? ['আমরা তোমার অনুরোধ আগেই পেয়েছি', 'We already have your enquiry'] : ['তোমার অনুরোধ সংরক্ষণ হয়েছে', 'Your enquiry has been saved'])}</h2><p>${t(['রেফারেন্স নম্বর:', 'Reference number:'])} <b class="refid">${esc(id)}</b></p><p>${t(['শিগগিরই WhatsApp বা ইমেইলে যোগাযোগ করা হবে। এর মধ্যে চাইলে জার্নি প্ল্যানারে নিজের রোডম্যাপ দেখে নাও।', 'We will contact you soon on WhatsApp or email. Meanwhile, you can build your roadmap in the Journey Planner.'])}</p><p class="donebtns">${CFG.booking ? `<button type="button" class="btn solid" data-book>${t(['এখনই সময় বেছে নাও', 'Pick a time now'])} →</button>` : ''}<a class="btn ghost" href="journey.html">${t(['জার্নি প্ল্যানার', 'Journey Planner'])} →</a></p>`;
     d.focus();
   }
-  function waFallback(p) {
-    const lines = [`Hi Next Stop Abroad, I'd like a consultation.`, `Name: ${p.fullName}`, `WhatsApp: ${p.whatsapp}`, `Email: ${p.email}`, `Lives in: ${p.residence}`, `Qualification: ${p.qualification}, ${p.gpa}/${p.scale}, ${p.passingYear}, ${p.background}`, `English: ${p.engStatus}${p.engTest ? ' · ' + p.engTest : ''}${p.engOverall ? ' · ' + p.engOverall : ''}`, `Plan: ${p.destination} · ${p.level} · ${p.subject} · intake ${p.intake}`, `Budget: ${p.budget} ${p.currency} · ${p.readiness}`, `Preferred time: ${p.prefDate || 'any date'} · ${p.prefWindow}`];
+  function waFallback(p, serverOld) {
+    const lines = [`Hi Next Stop Abroad, I'd like a consultation.`, `Name: ${p.fullName}`, `WhatsApp: ${p.whatsapp}`, p.email ? `Email: ${p.email}` : '', p.residence ? `Lives in: ${p.residence}` : '', `Plan: ${p.destination} · ${p.level}${p.subject ? ' · ' + p.subject : ''}${p.intake ? ' · intake ' + p.intake : ''}`, p.qualification ? `Last qualification: ${p.qualification}${p.result ? ' · ' + p.result : ''}` : '', p.engStatus ? `English: ${p.engStatus}${p.engScore ? ' · ' + p.engScore : ''}` : '', p.budget ? `Budget: ${p.budget}` : '', p.refusal ? `Visa refusal: ${p.refusal}` : '', p.prefWindow ? `Best time: ${p.prefWindow}` : ''].filter(Boolean);
     if (p.message) lines.push(`Note: ${p.message}`);
     const a = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (serverOld) { $('#cErr').innerHTML = `${t(['অনলাইনে জমা এই মুহূর্তে চালু নেই, তাই তোমার উত্তর এখনো সংরক্ষণ হয়নি। নিচের বাটনে তোমার সব উত্তরসহ WhatsApp মেসেজ তৈরি আছে: WhatsApp খুলে Send চাপলেই আমরা পেয়ে যাব।', 'Online sending is not available right now, so your answers have not been saved yet. A WhatsApp message with all your answers is ready below: open WhatsApp and press Send and we will receive it.'])} <a href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}" target="_blank" rel="noopener">${t(['WhatsApp খোলো', 'Open WhatsApp'])} →</a>`; $('#cErr').hidden = false; $('#cErr').focus?.(); return; }
     $('#cErr').innerHTML = `${t(['মেসেজ তৈরি হয়েছে, কিন্তু এখনো পাঠানো হয়নি: WhatsApp খুলে Send চাপতে হবে।', 'The message is ready but not sent yet: open WhatsApp and press Send.'])} <a href="${a}" target="_blank" rel="noopener">${t(['WhatsApp খোলো', 'Open WhatsApp'])} →</a>`;
     $('#cErr').hidden = false;
   }
