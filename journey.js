@@ -18,6 +18,8 @@ const MON = [['জানুয়ারি', 'January'], ['ফেব্রুয
 const mName = i => Array.isArray(MON[i]) ? MON[i] : [String(MON[i]), String(MON[i])];
 const fd = d => d ? t([`${bd(d.getDate())} ${mName(d.getMonth())[0]} ${bd(d.getFullYear())}`, `${d.getDate()} ${mName(d.getMonth())[1]} ${d.getFullYear()}`]) : '';
 const fIso = s => s ? fd(E.fromIso(s)) : '';
+const monthLabelBn = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return `${mName(m - 1)[0]} ${bd(y)}`; };
+const monthLabelEn = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return `${mName(m - 1)[1]} ${y}`; };
 const monthLabel = ym => { const [y, m] = ym.split('-').map(Number); return t([`${mName(m - 1)[0]} ${bd(y)}`, `${mName(m - 1)[1]} ${y}`]); };
 const KEY = 'nsa-journey';
 const LEAD = Object.fromEntries(Object.entries(P.plan || {}).map(([k, v]) => [k, v.visa]));
@@ -138,8 +140,8 @@ $('#goSetup').addEventListener('click', e => { e.preventDefault(); go('#setup');
 
 /* ---------- dashboard ---------- */
 const STAT = { todo: ['শুরু হয়নি', 'Not started'], doing: ['চলছে', 'In progress'], done: ['শেষ', 'Completed'], na: ['প্রযোজ্য নয়', 'Not applicable'], confirm: ['নিশ্চিত করতে হবে', 'Needs confirmation'] };
-const KIND = { suggested: ['পরামর্শ', 'Suggested'], student: ['তোমার তারিখ', 'Your date'], official: ['অফিশিয়াল', 'Official'] };
-const kindTag = k => k ? `<b class="tg ${k === 'suggested' ? 'sug' : k === 'student' ? 'stu' : 'off'}">${t(KIND[k])}</b>` : '';
+const KIND = { suggested: ['পরামর্শ', 'Suggested'], student: ['তোমার তারিখ', 'Your date'], official: ['অফিশিয়াল', 'Official'] , compressed: ['সময় কম, তাই এগিয়ে আনা প্রস্তাবিত তারিখ', 'Suggested date, brought forward because time is short'] };
+const kindTag = k => k ? `<b class="tg ${k === 'suggested' || k === 'compressed' ? 'sug' : k === 'student' ? 'stu' : 'off'}">${t(KIND[k])}</b>` : '';
 function shortlist() { try { return JSON.parse(store.get('nsa-crs-saved') || '[]').map(id => FIN.courses.find(c => c.id === id)).filter(Boolean); } catch (e) { return []; } }
 function readiness() {
   if (!R) return null;
@@ -150,6 +152,27 @@ function readiness() {
     return R.summarise(R.buildTasks(a).tasks, d.st || {});
   } catch (e) { return null; }
 }
+// Short-runway help: what to do today, this week, later; what needs confirming; and an honest timing warning.
+const MODE = {
+  accelerated: ['সময় স্বাভাবিকের চেয়ে কম। প্রস্তাবিত তারিখগুলো বাকি সময়ের মধ্যে এগিয়ে আনা হয়েছে।', 'You have less time than usual. Suggested dates have been brought forward into the time left.'],
+  late: ['সময় খুব কম। নিচে আজ আর এই সপ্তাহের কাজ আগে রাখা হয়েছে।', 'Time is very short. Today’s and this week’s tasks are listed first below.'],
+  passed: ['এই ইনটেক শুরু হয়ে গেছে বা শুরুর তারিখ পেরিয়ে গেছে। নতুন ইনটেক বাছলে পরিকল্পনা নতুন করে হবে।', 'This intake has started or its start date has passed. Choose a new intake to plan again.'],
+  offer: ['তুমি অফার পেয়েছ, তাই আগের ধাপের কাজগুলো আলাদা রাখা হয়েছে।', 'You have an offer, so earlier-stage tasks are kept aside.'],
+  visa: ['ভিসার আবেদন হয়ে গেছে। এখন সিদ্ধান্ত আর যাওয়ার প্রস্তুতির কাজ।', 'Your visa is lodged. Now it is the decision and getting ready to travel.'],
+  departing: ['ভিসা হয়ে গেছে। যাওয়ার আগের কাজগুলো সামনে রাখা হয়েছে।', 'Visa granted. Pre-departure tasks come first.'],
+  arrived: ['পৌঁছে গেছ। পৌঁছানোর পরের কাজগুলো সামনে রাখা হয়েছে।', 'You have arrived. Arrival tasks come first.']
+};
+function focusPanel(pl) {
+  if (!pl.mode || pl.mode === 'standard') return '';
+  const f = pl.focus || { today: [], week: [], later: [], confirm: [], earlier: [] };
+  const li = x => `<li><button type="button" class="linkbtn" data-open="${x.id}">${t(x.title)}</button>${x.due ? ` <span>${fd(x.due)}</span>` : ''}</li>`;
+  const col = (title, list, max) => `<div class="jfcol"><h3>${t(title)} <small>${t([bd(list.length), String(list.length)])}</small></h3>${list.length ? `<ul>${list.slice(0, max).map(li).join('')}</ul>${list.length > max ? `<p class="tiny">${t([`আরও ${bd(list.length - max)}টা নিচের তালিকায়`, `${list.length - max} more in the list below`])}</p>` : ''}` : `<p class="tiny">${t(['কিছু নেই', 'Nothing here'])}</p>`}</div>`;
+  const warn = pl.unrealistic ? `<p class="jwarn">${t([`বাকি সময় (${pl.weeksLeft > 0 ? bd(pl.weeksLeft) + ' সপ্তাহ' : 'শেষ'}) ভিসা প্রক্রিয়ার সাধারণ সময়ের (${bd(pl.V)} সপ্তাহ) চেয়ে কম। ${monthLabelBn(pl.altFrom)} বা তার পরের ইনটেক বিবেচনা করো; কোর্সটা কোন কোন মাসে শুরু হয় তা প্রতিষ্ঠানের পেজে দেখো।`, `The time left (${pl.weeksLeft > 0 ? pl.weeksLeft + ' week' + (pl.weeksLeft === 1 ? '' : 's') : 'none'}) is shorter than the usual visa processing lead time (${pl.V} weeks). Consider an intake from ${monthLabelEn(pl.altFrom)} onwards; check which months your course starts on the institution’s page.`])} <button type="button" class="linkbtn" data-edit="1">${t(['ইনটেক বদলাও', 'Change intake'])}</button></p>` : '';
+  const closed = (pl.closedDeadlines || []).length ? `<p class="jwarn">${t(['একটা অফিশিয়াল আবেদনের শেষ তারিখ পেরিয়ে গেছে। প্রতিষ্ঠানের কাছে নিশ্চিত করো এখনো আবেদন নেয় কিনা।', 'An official application deadline has passed. Check with the institution whether it still accepts applications.'])}</p>` : '';
+  return `<section class="jfocus" aria-label="${L() ? 'What to do now' : 'এখন কী করবে'}"><p class="jmode">${t(MODE[pl.mode])}</p>${warn}${closed}
+    ${pl.mode === 'passed' ? '' : `<div class="jfgrid">${col(['আজকেই দেখো', 'Needs attention today'], f.today, 5)}${col(['এই সপ্তাহে', 'This week'], f.week, 5)}${col(['পরে করলেও চলবে', 'Can wait'], f.later, 3)}${col(['নিশ্চিত করতে হবে', 'Needs confirmation'], f.confirm, 3)}</div>`}
+    ${f.earlier.length ? `<p class="tiny">${t([`তুমি যে ধাপ পার করেছ বলেছ, তার ${bd(f.earlier.length)}টা খোলা কাজ নিচের তালিকায় আলাদা রাখা আছে; শুধু একবার মিলিয়ে নিও।`, `${f.earlier.length} open task${f.earlier.length === 1 ? '' : 's'} from stages you said you have passed are kept aside in the list below; just check them once.`])}</p>` : ''}</section>`;
+}
 function renderDash(pl) {
   const W = $('#dashWrap');
   if (!built) { W.innerHTML = `<p class="kick dark">${t(['২ · ড্যাশবোর্ড', '2 · Dashboard'])}</p><h2 id="dashTitle" tabindex="-1">${t(['তোমার ড্যাশবোর্ড', 'Your dashboard'])}</h2><div class="empty">${t(['উপরের প্রশ্নগুলোর উত্তর দিয়ে "আমার রোডম্যাপ বানাও" চাপো। চাইলে কোনো উত্তর না দিয়েও শুরু করতে পারো।', 'Answer the questions above and press "Build my roadmap". You can also start without answering anything.'])}</div>`; return; }
@@ -158,6 +181,7 @@ function renderDash(pl) {
   const ring = pr.pct == null ? `<div class="jring none"><b>—</b></div>` : `<div class="jring" style="--p:${pr.pct}"><b>${t([bd(pr.pct) + '%', pr.pct + '%'])}</b></div>`;
   W.innerHTML = `<p class="kick dark">${t(['২ · ড্যাশবোর্ড', '2 · Dashboard'])}</p>
     <h2 id="dashTitle" tabindex="-1">${dest ? t([`তোমার ${dest.name[0]} যাত্রা`, `Your journey to ${dest.name[1]}`]) : t(['তোমার যাত্রা', 'Your journey'])}</h2>
+    ${focusPanel(pl)}
     <div class="jdash">
       <article class="jc jc-next">
         <small>${t(['এখন সবচেয়ে জরুরি কাজ', 'Recommended next action'])}</small>
@@ -167,7 +191,7 @@ function renderDash(pl) {
       </article>
       <article class="jc jc-prog">${ring}<div><small>${t(['প্রস্তুতি', 'Preparation'])}</small><p class="big">${t([`${bd(pr.done)} / ${bd(pr.total)} কাজ শেষ`, `${pr.done} of ${pr.total} tasks done`])}</p><p class="tiny">${t(['শুধু প্রযোজ্য কাজ গোনা হয়। এটা প্রস্তুতি, ভর্তি বা ভিসার সম্ভাবনা নয়।', 'Applicable tasks only. This is preparation, not admission or visa chances.'])}</p></div></article>
       <article class="jc jc-dest">${dest && window.NSA_SCENE ? `<svg class="jscene" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${window.NSA_SCENE[prof.dest]}</svg>` : ''}<div><small>${t(['গন্তব্য', 'Destination'])}</small><p class="big">${dest ? t(dest.name) : t(['এখনো ঠিক হয়নি', 'Not decided yet'])}</p>${dest ? `<p class="tiny">${t(dest.visa)}</p>` : `<p class="tiny">${t(['দেশ বাছলে দেশভিত্তিক কাজ যোগ হবে।', 'Pick a country to add country-specific tasks.'])}</p>`}<button type="button" class="linkbtn" data-edit="1">${t(['বদলাও', 'Change'])}</button></div></article>
-      <article class="jc jc-intake"><small>${t(['লক্ষ্য ইনটেক', 'Target intake'])}</small>${pl.intake ? `<p class="big">${prof.intake ? monthLabel(prof.intake) : fd(pl.intake)}</p><p class="tiny">${pl.weeksLeft > 0 ? t([`প্রায় ${bd(pl.weeksLeft)} সপ্তাহ বাকি`, `About ${pl.weeksLeft} weeks to go`]) : t(['ইনটেক শুরু হয়ে গেছে', 'The intake has started'])} · ${pl.intakeKind === 'official' ? t(['প্রতিষ্ঠানের যাচাই করা শুরুর তারিখ', 'institution’s verified start date']) : t(['মাসের ১ তারিখ ধরে হিসাব', 'counted from the 1st of the month'])}</p>` : `<p class="big">${t(['ঠিক হয়নি', 'Not set'])}</p><p class="tiny">${t(['ইনটেক বাছলে তারিখগুলো দেখাবে।', 'Choose an intake to see dates.'])}</p>`}<button type="button" class="linkbtn" data-edit="1">${t(['ইনটেক বদলাও', 'Change intake'])}</button></article>
+      <article class="jc jc-intake"><small>${t(['লক্ষ্য ইনটেক', 'Target intake'])}</small>${pl.intake ? `<p class="big">${prof.intake ? monthLabel(prof.intake) : fd(pl.intake)}</p><p class="tiny">${pl.weeksLeft > 0 ? t([`প্রায় ${bd(pl.weeksLeft)} সপ্তাহ বাকি`, `About ${pl.weeksLeft} week${pl.weeksLeft === 1 ? '' : 's'} to go`]) : t(['ইনটেক শুরু হয়ে গেছে', 'The intake has started'])} · ${pl.intakeKind === 'official' ? t(['প্রতিষ্ঠানের যাচাই করা শুরুর তারিখ', 'institution’s verified start date']) : t(['মাসের ১ তারিখ ধরে হিসাব', 'counted from the 1st of the month'])}</p>` : `<p class="big">${t(['ঠিক হয়নি', 'Not set'])}</p><p class="tiny">${t(['ইনটেক বাছলে তারিখগুলো দেখাবে।', 'Choose an intake to see dates.'])}</p>`}<button type="button" class="linkbtn" data-edit="1">${t(['ইনটেক বদলাও', 'Change intake'])}</button></article>
       <article class="jc jc-stage"><small>${t(['এখনকার ধাপ', 'Current phase'])}</small>${pl.current ? `<p class="big">${t([bd(pl.current.n), String(pl.current.n)])} · ${t(pl.current.name)}</p>` : `<p class="big">${t(['সব ধাপ শেষ', 'All phases done'])}</p>`}<p class="tiny">${t([`শেষ ${bd(pr.done)} · বাকি ${bd(pr.total - pr.done)} · সময় পেরোনো ${bd(pl.overdue.length)}`, `Done ${pr.done} · Open ${pr.total - pr.done} · Overdue ${pl.overdue.length}`])}</p></article>
       <article class="jc jc-dl"><small>${t(['সামনের তারিখ', 'Upcoming dates'])}</small>${pl.deadlines.length ? `<ul>${pl.deadlines.map(x => `<li><button type="button" class="linkbtn" data-open="${x.id}">${t(x.title)}</button><span>${fd(x.due)} ${kindTag(x.dueKind)}</span></li>`).join('')}</ul>` : `<p class="tiny">${pl.intake ? t(['সামনে কোনো খোলা কাজের তারিখ নেই।', 'No open task dates ahead.']) : t(['ইনটেক বাছলে তারিখ দেখাবে।', 'Choose an intake to see dates.'])}</p>`}</article>
       <article class="jc jc-short"><small>${t(['সেভ করা কোর্স', 'Saved courses'])}</small>${sl.length ? `<ul>${sl.slice(0, 4).map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.inst)}</span></li>`).join('')}</ul>` : `<p class="tiny">${t(['এখনো কিছু সেভ করোনি।', 'Nothing saved yet.'])}</p>`}<a class="linkbtn" href="courses.html">${t(['কোর্স ফাইন্ডার', 'Course Finder'])} →</a></article>

@@ -170,22 +170,62 @@ showCareer('dev');
 const rules = { dip: { a: 50, e: 5.5, l: 5.0, gap: 5 }, bach: { a: 60, e: 6.0, l: 5.5, gap: 2 }, mast: { a: 55, e: 6.5, l: 6.0, gap: 5 } };
 const levels = { meets: ['#1f9d55', ['প্রকাশিত সাধারণ রিকোয়ারমেন্ট পূরণ হচ্ছে বলে মনে হয়', 'Appears to meet typical published requirements']], info: ['#d99a00', ['আরও তথ্য দরকার', 'Additional information required']], path: ['#2d7ff9', ['বিকল্প পথ থাকতে পারে', 'An alternative pathway may be available']], no: ['#c0392b', ['প্রকাশিত রিকোয়ারমেন্ট পূরণ হচ্ছে না বলে মনে হয়', 'Does not appear to meet published requirements']] };
 const rank = { meets: 0, info: 1, path: 2, no: 3 };
+// Inline error under a field; returns the check result.
+const fieldErr = (id, r) => { const e = $('#er-' + id), i = $('#' + id); if (e) e.innerHTML = r && !r.ok ? t(r.err) : ''; if (i) i.setAttribute('aria-invalid', r && !r.ok ? 'true' : 'false'); return r; };
+const blank = id => $('#' + id).value.trim() === '';
 function check() {
-  const lv = $('#ecLevel').value, r = rules[lv];
-  const a = +$('#ecAcad').value, e = +$('#ecEng').value, lo = +$('#ecLow').value, g = +$('#ecGap').value;
-  const out = []; let worst = 'meets';
-  const bump = (k, msg) => { out.push(msg); if (rank[k] > rank[worst]) worst = k; };
-  if (a < r.a - 10) bump('no', ['রেজাল্ট সাধারণ ন্যূনতমের অনেক নিচে — নিচের লেভেল থেকে শুরু করা ভালো হতে পারে।', 'Your result is well below the usual minimum — starting one level lower may suit you.']);
-  else if (a < r.a) bump('path', ['রেজাল্ট সাধারণ ন্যূনতমের একটু নিচে — Foundation, Diploma বা Pre-Masters পথ দেখা যায়।', 'Your result is a little below the usual minimum — look at Foundation, Diploma or Pre-Masters routes.']);
-  else out.push(['একাডেমিক রেজাল্ট সাধারণ ন্যূনতমের সমান বা বেশি।', 'Your academic result meets or beats the usual minimum.']);
-  if (e < r.e - 1) bump('no', ['IELTS অনেক কম — আগে স্কোর বাড়ানো দরকার।', 'IELTS is well below — the score needs to rise first.']);
-  else if (e < r.e || lo < r.l) bump('path', ['IELTS সামান্য কম — প্যাকেজড ইংরেজি কোর্স (ELICOS/pre-sessional) পথ থাকতে পারে।', 'IELTS is slightly short — a packaged English course (ELICOS or pre-sessional) may help.']);
-  else out.push(['IELTS ওভারঅল আর সর্বনিম্ন ব্যান্ড দুটোই ঠিক আছে।', 'IELTS overall and lowest band both look fine.']);
-  if (g > r.gap) bump('info', ['স্টাডি গ্যাপের ব্যাখ্যা আর কাজের প্রমাণ লাগবে।', 'You will need to explain the study gap with evidence such as work records.']);
+  const V = window.NSV, lv = $('#ecLevel').value, r = rules[lv], scale = $('#ecScale').value, test = $('#ecTest').value;
+  const isIelts = test === 'ielts', isPte = test === 'pte', scored = isIelts || isPte;
+  // the score boxes only make sense for a test with a result
+  $('#ecEng').disabled = $('#ecLow').disabled = !scored;
+  $('#ecEngBn').textContent = isPte ? 'PTE ওভারঅল (১০–৯০)' : isIelts ? 'IELTS ওভারঅল (০–৯)' : 'ওভারঅল স্কোর';
+  $('#ecEngEn').textContent = isPte ? 'PTE overall (10–90)' : isIelts ? 'IELTS overall (0–9)' : 'Overall score';
+  $('#ecAcad').disabled = !scale || scale === 'other';
+  // validate only what the student has touched, so empty boxes do not shout
+  const acad = scale && scale !== 'other' && !blank('ecAcad') ? V.academic(scale, $('#ecAcad').value) : null;
+  fieldErr('ecAcad', acad);
+  const eng = scored && !blank('ecEng') ? (isIelts ? V.ielts({ overall: $('#ecEng').value, lowest: $('#ecLow').value }) : V.pte({ overall: $('#ecEng').value, lowest: $('#ecLow').value })) : null;
+  // show the error on the box it belongs to
+  const lowErr = eng && !eng.ok && /lowest|lowest band|section/i.test(eng.err[1]);
+  fieldErr('ecEng', eng && !lowErr ? eng : null); fieldErr('ecLow', lowErr ? eng : null);
+  const gap = !blank('ecGap') ? V.wholeNumber($('#ecGap').value, 0, 30, ['স্টাডি গ্যাপ', 'Study gap']) : null;
+  fieldErr('ecGap', gap);
+
+  const missing = [];
+  if (!scale) missing.push(['রেজাল্টের ধরন', 'how your result is graded']);
+  else if (scale !== 'other' && blank('ecAcad')) missing.push(['রেজাল্ট', 'your result']);
+  if (!test) missing.push(['ইংরেজি টেস্ট', 'your English test']);
+  else if (scored && blank('ecEng')) missing.push(['ওভারঅল স্কোর', 'the overall score']);
+  const invalid = [acad, eng, gap].some(x => x && !x.ok);
+  if (invalid) { $('#ecOut').innerHTML = `<div class="verdict"><span class="dot" style="background:#c0392b"></span>${t(['লাল চিহ্নিত ঘরগুলো ঠিক করো', 'Fix the highlighted answers'])}</div><p class="tiny">${t(['ভুল তথ্যে কোনো ফল দেখানো হয় না।', 'No result is shown while an answer is invalid.'])}</p>`; return; }
+  if (missing.length) { $('#ecOut').innerHTML = `<div class="verdict"><span class="dot" style="background:#9aa7b8"></span>${t(['ফল দেখতে বাকি ঘরগুলো পূরণ করো', 'Fill in the rest to see a result'])}</div><p class="tiny">${t(['বাকি: ' + missing.map(m => m[0]).join(', '), 'Still needed: ' + missing.map(m => m[1]).join(', ')])}</p>`; return; }
+
+  const rows = []; let worst = 'meets';
+  const bump = k => { if (rank[k] > rank[worst]) worst = k; };
+  // 1. academic
+  if (scale === 'other' || acad.value.manual) { bump('info'); rows.push([['একাডেমিক', 'Academic'], 'info', ['এই ধরনের রেজাল্ট প্রতিটা প্রতিষ্ঠান নিজের নিয়মে মেলায়। কোনো সাধারণ সূত্রে শতাংশে বদলানো ঠিক না, তাই ব্যক্তিগতভাবে যাচাই দরকার।', 'Each institution compares this kind of result its own way. It should not be turned into a percentage with a general formula, so it needs an individual check.']]); }
+  else if (acad.value.value < r.a - 10) { bump('no'); rows.push([['একাডেমিক', 'Academic'], 'no', ['রেজাল্ট সাধারণ ন্যূনতমের অনেক নিচে। নিচের লেভেল থেকে শুরু করা ভালো হতে পারে।', 'Your result is well below the usual minimum. Starting one level lower may suit you.']]); }
+  else if (acad.value.value < r.a) { bump('path'); rows.push([['একাডেমিক', 'Academic'], 'path', ['রেজাল্ট সাধারণ ন্যূনতমের একটু নিচে। Foundation, Diploma বা Pre-Masters পথ দেখা যায়।', 'Your result is a little below the usual minimum. Look at Foundation, Diploma or Pre-Masters routes.']]); }
+  else rows.push([['একাডেমিক', 'Academic'], 'meets', ['একাডেমিক রেজাল্ট নমুনা ন্যূনতমের সমান বা বেশি।', 'Your academic result meets or beats the sample minimum.']]);
+  // 2. English
+  if (test === 'none') { bump('info'); rows.push([['ইংরেজি', 'English'], 'info', ['এখনো টেস্ট দাওনি। কোর্সের শর্ত দেখে টেস্টের তারিখ ঠিক করো।', 'No test yet. Check the course requirement and plan a test date.']]); }
+  else if (test === 'booked' || test === 'waiting') { bump('info'); rows.push([['ইংরেজি', 'English'], 'info', ['রেজাল্ট এলে আবার দেখো।', 'Check again once your result is out.']]); }
+  else if (isPte) { bump('info'); rows.push([['ইংরেজি', 'English'], 'info', ['PTE-এর নমুনা নিয়ম রাখিনি, কারণ প্রতিটা কোর্স নিজের PTE স্কোর ঠিক করে। কোর্স ফাইন্ডারে কোর্সের শর্তের সাথে মেলাও।', 'There is no sample PTE rule here because each course sets its own PTE score. Compare it with the course requirement in the Course Finder.']]); }
+  else {
+    const e = eng.value.overall, lo = eng.value.lowest;
+    if (e < r.e - 1) { bump('no'); rows.push([['ইংরেজি', 'English'], 'no', ['IELTS অনেক কম। আগে স্কোর বাড়ানো দরকার।', 'IELTS is well below. The score needs to rise first.']]); }
+    else if (e < r.e || (lo != null && lo < r.l)) { bump('path'); rows.push([['ইংরেজি', 'English'], 'path', ['IELTS সামান্য কম। প্যাকেজড ইংরেজি কোর্স (ELICOS বা pre-sessional) পথ থাকতে পারে।', 'IELTS is slightly short. A packaged English course (ELICOS or pre-sessional) may help.']]); }
+    else if (lo == null) { bump('info'); rows.push([['ইংরেজি', 'English'], 'info', ['ওভারঅল ঠিক আছে। সবচেয়ে কম অংশের স্কোর দিলে পুরোটা দেখা যাবে।', 'The overall looks fine. Add your lowest section score for a full check.']]); }
+    else rows.push([['ইংরেজি', 'English'], 'meets', ['IELTS ওভারঅল আর সবচেয়ে কম ব্যান্ড দুটোই নমুনা শর্তে ঠিক আছে।', 'IELTS overall and lowest band both meet the sample rule.']]);
+  }
+  // 3. study gap: flagged for review, never counted against the student automatically
+  if (gap && gap.ok && gap.value > r.gap) rows.push([['স্টাডি গ্যাপ', 'Study gap'], 'info', ['গ্যাপ নিজে সমস্যা নয়। কী করেছ তার ব্যাখ্যা আর কাজের প্রমাণ রাখো; ব্যক্তিগতভাবে দেখে নেওয়া ভালো।', 'A gap is not a problem in itself. Keep an explanation and evidence such as work records; it is worth an individual review.']]);
   const [col, label] = levels[worst];
-  $('#ecOut').innerHTML = `<div class="verdict"><span class="dot" style="background:${col}"></span>${t(label)}</div><ul>${out.map(m => `<li>${t(m)}</li>`).join('')}</ul>`;
+  const IC = { meets: '✓', path: '→', info: '?', no: '✗' };
+  $('#ecOut').innerHTML = `<div class="verdict"><span class="dot" style="background:${col}"></span>${t(label)}</div><ul class="ecrows">${rows.map(x => `<li><b>${IC[x[1]]} ${t(x[0])}:</b> ${t(x[2])}</li>`).join('')}</ul>`;
 }
 $('#check').addEventListener('input', check);
+$('#check').addEventListener('change', check);
 $('#check').addEventListener('submit', e => e.preventDefault());
 check();
 
@@ -198,7 +238,13 @@ function calc() {
   for (const [k] of D.budget.rows) { const v = +$('#b_' + k).value; $('#o_' + k).textContent = (k === 'schol' && v ? '− ' : '') + c.cur + ' ' + fmt(v); sum += k === 'schol' ? -v : v; }
   sum = Math.max(0, sum);
   $('#bSum').textContent = c.cur + ' ' + fmt(sum);
-  $('#bBdt').textContent = '৳ ' + Math.round(sum * (+bRate.value || 0)).toLocaleString('en-IN');
+  // never show ৳0 for a missing or wrong rate
+  const rr = fieldErr('bRate', window.NSV.rate(bRate.value, c.cur));
+  if (!rr.ok) { $('#bBdt').innerHTML = t(['রেট দাও', 'Enter a rate']); $('#bScen').innerHTML = ''; return; }
+  const f = window.NSV.bdt(window.NSV.toBdt(sum, rr.value));
+  $('#bBdt').innerHTML = t([f.bn.split(' (')[0], f.en.split(' (')[0]]) + (f.short ? `<small class="bshort">${t([f.short.bn, f.short.en])}</small>` : '');
+  const sc = window.NSV.scenarios(sum, rr.value);
+  $('#bScen').innerHTML = `<small>${t(['টাকার দাম কমলে:', 'If the taka weakens:'])}</small> ${sc.slice(1).map(x => { const g = window.NSV.bdt(x.bdt); return `<span>${t([`+${window.NSV.bn(x.pct)}% রেটে ${g.short ? g.short.bn : g.bn}`, `+${x.pct}% rate: ${g.short ? g.short.en : g.en}`])}</span>`; }).join(' · ')}`;
 }
 function setBudget(k) { bCountry.value = k; const b = D.budget[k]; for (const [r] of D.budget.rows) $('#b_' + r).value = b[r]; bRate.value = b.rate; calc(); }
 bCountry.addEventListener('change', () => setBudget(bCountry.value));

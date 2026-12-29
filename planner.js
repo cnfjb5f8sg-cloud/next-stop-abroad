@@ -42,7 +42,7 @@ $('#pcards').addEventListener('click', onPick);
 $('#psegs').addEventListener('click', onPick);
 
 function setCountry(k, jump) {
-  cur = k; store.set('nsa-country', k);
+  cur = k; rateBad = null; store.set('nsa-country', k);
   for (const b of $$('[data-c]', $('#pcards'))) b.setAttribute('aria-pressed', b.dataset.c === k);
   for (const b of $$('[data-c]', $('#psegs'))) b.setAttribute('aria-pressed', b.dataset.c === k);
   renderIntake(); renderSteps(); renderMoney(); renderVisa(); renderCal(); heroCal(true);
@@ -118,18 +118,27 @@ $('#gloss').innerHTML = P.glossary.map(g => `<div><dt>${g[0]}</dt><dd>${t(g[1])}
 /* ---------- 4. money ---------- */
 const rateKey = () => 'nsa-rate-' + C[cur].cur;
 function rate() { const v = parseFloat(store.get(rateKey())); return v > 0 ? v : P.sampleRate[C[cur].cur]; }
+let rateBad = null; // the wrong value a student typed, kept on screen with an error instead of being swapped silently
 function renderMoney() {
-  const c = C[cur], r = rate(), ts = store.get(rateKey() + '-at');
+  const c = C[cur], ts = store.get(rateKey() + '-at');
+  const r = rateBad ? 0 : rate();
   $('#rateLabel').innerHTML = t([`১ ${c.cur} = কত টাকা`, `1 ${c.cur} in taka`]);
-  $('#rateIn').value = r;
+  if (!rateBad) $('#rateIn').value = r;
+  let er = $('#er-rateIn'); if (!er) { er = document.createElement('small'); er.className = 'ferr'; er.id = 'er-rateIn'; er.setAttribute('role', 'alert'); $('#rateIn').setAttribute('aria-describedby', 'er-rateIn'); $('#rateIn').closest('label').after(er); }
+  er.innerHTML = rateBad ? t(rateBad.err) : ''; $('#rateIn').setAttribute('aria-invalid', rateBad ? 'true' : 'false');
   $('#rateNote').innerHTML = ts ? t([`তোমার বসানো রেট · ${dPair(new Date(+ts))[0]}`, `Your rate · ${dPair(new Date(+ts))[1]}`]) : t(['নমুনা রেট, আজকের রেট বসাও।', 'A sample rate. Enter today’s rate.']);
-  const li = x => `<li><div><b>${t(x.l)}</b><span>${t(x.t)}</span></div><div class="mr">${x.v ? `<em>≈ ৳ ${money(x.v * r)}</em>` : ''}${x.ok ? '<span class="okdot" title="Verified">✓</span>' : ''}${x.pend ? pendChip() : ''}</div></li>`;
+  const li = x => `<li><div><b>${t(x.l)}</b><span>${t(x.t)}</span></div><div class="mr">${x.v && r > 0 ? `<em>≈ ৳ ${money(x.v * r)}</em>` : ''}${x.ok ? '<span class="okdot" title="Verified">✓</span>' : ''}${x.pend ? pendChip() : ''}</div></li>`;
   $('#mAct').innerHTML = P.money[cur].filter(x => x.a).map(li).join('');
   $('#mEv').innerHTML = P.money[cur].filter(x => x.e).map(li).join('');
   const ms = { au: [P.SRC.au500], ca: [P.SRC.caFin], nz: [P.SRC.nzFps, P.SRC.nzFunds], uk: [P.SRC.ukMain, P.SRC.ukMoney, P.SRC.ukIhs] }[cur];
   $('#mSrc').innerHTML = okLine(ms) + ` · ${t(['✓ চিহ্নিত অঙ্ক সরকারি পেজ থেকে; টাকার হিসাব তোমার বসানো রেটে।', '✓ figures come from the official pages; taka amounts use your rate.'])}`;
 }
-$('#rateIn').addEventListener('change', e => { const v = parseFloat(e.target.value); if (v > 0) { store.set(rateKey(), v); store.set(rateKey() + '-at', Date.now()); } renderMoney(); });
+$('#rateIn').addEventListener('change', e => {
+  const chk = window.NSV ? NSV.rate(e.target.value, C[cur].cur) : { ok: parseFloat(e.target.value) > 0, value: parseFloat(e.target.value) };
+  if (chk.ok) { rateBad = null; store.set(rateKey(), chk.value); store.set(rateKey() + '-at', Date.now()); }
+  else rateBad = chk;
+  renderMoney();
+});
 
 /* ---------- 5. visa ---------- */
 function renderVisa() {

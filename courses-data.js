@@ -2,7 +2,7 @@
 // Every published value below was read on the official course page linked in its record on 21 December 2026.
 // Rules: no course, fee, ranking or date is invented. A null field means the page did not publish it for
 // international students when checked, and the site shows "confirm on the official page" instead.
-// Records with status 'pending' are kept for the review workflow and are never shown to students.
+// Unverified records are kept privately, never in this public file.
 window.NSP = window.NSP || {};
 (() => {
 const S = (n, u) => [n, u];
@@ -143,20 +143,6 @@ const courses = [
     note: B('আন্তর্জাতিক ফি প্রতি বছর বাড়তে পারে, তবে মূল্যস্ফীতির হারের চেয়ে ৫%-এর বেশি নয় (পেজ অনুযায়ী)', 'International fees may rise each year, by no more than 5% above inflation (per the page)'),
     src: [S('Coventry – Data Science MSc', 'https://www.coventry.ac.uk/course-structure/pg/ees/data-science-msc/'), S('Coventry – Apply as an international student', 'https://www.coventry.ac.uk/international-students-hub/apply/')],
     checked: '2026-12-21'
-  },
-  // Review queue: kept out of the student-facing list until every key field is confirmed.
-  {
-    id: 'uc-mads', status: 'pending', c: 'nz', inst: 'University of Canterbury', short: 'Canterbury',
-    name: 'Master of Applied Data Science', lvl: 'pg', subj: ['data'],
-    reason: B('পেজে শুধু ২০২৬ সালের ফি, আন্তর্জাতিক ফি স্পষ্ট নয়', 'The page shows 2026 fees only and the international fee is unclear'),
-    src: [S('Canterbury – Master of Applied Data Science', 'https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-applied-data-science')],
-    checked: '2026-12-21'
-  },
-  {
-    id: 'uel-mbd', status: 'pending', c: 'uk', inst: 'University of East London', short: 'UEL',
-    name: 'Course page could not be read', lvl: 'pg', subj: ['data'],
-    reason: B('সাইটটা স্বয়ংক্রিয় যাচাই আটকে দেয়; হাতে খুলে দেখতে হবে', 'The site blocks automated checks; it needs a manual review'),
-    src: [S('UEL – Courses', 'https://www.uel.ac.uk/')], checked: '2026-12-21'
   }
 ];
 

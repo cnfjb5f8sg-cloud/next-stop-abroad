@@ -199,3 +199,12 @@ b.late{color:light-dark(#8a4b00,#ffc37a)}
   .rp-sum dt{font-size:9pt;color:#555}.rp-sum dd{margin:0;font-weight:700}
   .rp-src{font-size:9.5pt;overflow-wrap:anywhere}
 }
+/* V3: planning modes and focus lists */
+.jfocus{background:#fff;border-radius:22px;padding:18px 20px;margin:0 0 18px;box-shadow:0 1px 0 var(--line,#e2e9f1)}
+.jmode{font-weight:700;color:var(--navy,#0d2550);margin:0 0 8px}
+.jwarn{background:#fff4e0;color:#7a4a00;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:15px}
+.jfgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.jfcol h3{font-size:16px;margin:0 0 6px}.jfcol h3 small{font-weight:600;color:var(--mute,#566679);margin-left:4px}
+.jfcol ul{list-style:none;margin:0;padding:0}.jfcol li{margin:6px 0;font-size:14.5px;line-height:1.35}.jfcol li span{display:block;font-size:12.5px;color:var(--mute,#566679)}
+@media(max-width:900px){.jfgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.jfgrid{grid-template-columns:minmax(0,1fr)}}

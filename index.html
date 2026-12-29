@@ -233,17 +233,21 @@
             <select id="ecCountry"><option value="au">Australia</option><option value="ca">Canada</option><option value="nz">New Zealand</option><option value="uk">United Kingdom</option></select></label>
           <label for="ecLevel"><span class="bn">স্টাডি লেভেল</span><span class="en">Study level</span>
             <select id="ecLevel"><option value="dip">Diploma / VET</option><option value="bach" selected>Bachelor</option><option value="mast">Master's</option></select></label>
-          <label for="ecAcad"><span class="bn">সর্বশেষ রেজাল্ট (%)</span><span class="en">Latest result (%)</span>
-            <input id="ecAcad" type="number" inputmode="decimal" min="0" max="100" value="68"></label>
-          <label for="ecEng"><span class="bn">IELTS ওভারঅল</span><span class="en">IELTS overall</span>
-            <input id="ecEng" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="6.0"></label>
-          <label for="ecLow"><span class="bn">সবচেয়ে কম ব্যান্ড</span><span class="en">Lowest band</span>
-            <input id="ecLow" type="number" inputmode="decimal" min="0" max="9" step="0.5" value="5.5"></label>
+          <label for="ecScale"><span class="bn">রেজাল্টের ধরন</span><span class="en">How your result is graded</span>
+            <select id="ecScale"><option value="">বেছে নাও / Choose</option><option value="pct">Percentage (%)</option><option value="gpa5">SSC/HSC GPA (out of 5)</option><option value="cgpa4">CGPA (out of 4)</option><option value="cgpa5">CGPA (out of 5)</option><option value="other">A/O Level, diploma, other</option></select></label>
+          <label for="ecAcad"><span class="bn">সর্বশেষ রেজাল্ট</span><span class="en">Latest result</span>
+            <input id="ecAcad" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-ecAcad"><small class="ferr" id="er-ecAcad" role="alert"></small></label>
+          <label for="ecTest"><span class="bn">ইংরেজি টেস্ট</span><span class="en">English test</span>
+            <select id="ecTest"><option value="">বেছে নাও / Choose</option><option value="ielts">IELTS Academic</option><option value="pte">PTE Academic</option><option value="booked">Booked, not taken yet</option><option value="waiting">Taken, waiting for result</option><option value="none">Not taken yet</option></select></label>
+          <label for="ecEng"><span class="bn" id="ecEngBn">ওভারঅল স্কোর</span><span class="en" id="ecEngEn">Overall score</span>
+            <input id="ecEng" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-ecEng"><small class="ferr" id="er-ecEng" role="alert"></small></label>
+          <label for="ecLow"><span class="bn">সবচেয়ে কম অংশের স্কোর</span><span class="en">Lowest section score</span>
+            <input id="ecLow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-ecLow"><small class="ferr" id="er-ecLow" role="alert"></small></label>
           <label for="ecGap"><span class="bn">স্টাডি গ্যাপ (বছর)</span><span class="en">Study gap (years)</span>
-            <input id="ecGap" type="number" inputmode="numeric" min="0" max="20" value="2"></label>
+            <input id="ecGap" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="er-ecGap"><small class="ferr" id="er-ecGap" role="alert"></small></label>
         </div>
         <div class="result" id="ecOut" aria-live="polite"></div>
-        <p class="tiny"><span class="bn">নমুনা নিয়ম — কোনো নির্দিষ্ট কোর্সের অফিশিয়াল রিকোয়ারমেন্ট নয়। এটা ভর্তি বা ভিসার সম্ভাবনা বলে না।</span><span class="en">Sample rules, not any course's official requirements. This is not an admission or visa probability.</span></p>
+        <p class="tiny"><span class="bn">নমুনা নিয়ম, কোনো নির্দিষ্ট কোর্সের অফিশিয়াল শর্ত নয়। এটা ভর্তি বা ভিসার সম্ভাবনা বলে না। আসল শর্ত দেখতে <a href="courses.html">কোর্স ফাইন্ডার</a> দেখো।</span><span class="en">Sample rules, not any course's official requirements. This is not an admission or visa probability. For real requirements, see the <a href="courses.html">Course Finder</a>.</span></p>
       </form>
 
       <form class="panel" id="budget" novalidate>
@@ -255,7 +259,7 @@
           <div><small><span class="bn">প্রথম বছরের আনুমানিক খরচ</span><span class="en">Estimated first-year cost</span></small><b id="bSum">0</b></div>
           <div><small><span class="bn">টাকায়</span><span class="en">In taka</span></small><b id="bBdt">0</b></div>
         </div>
-        <label for="bRate" class="inline"><span class="bn">রেট: ১ ইউনিট = ৳</span><span class="en">Rate: 1 unit = ৳</span><input id="bRate" type="number" inputmode="decimal" min="1" step="0.5"></label>
+        <label for="bRate" class="inline"><span class="bn">রেট: ১ ইউনিট = ৳</span><span class="en">Rate: 1 unit = ৳</span><input id="bRate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-bRate"></label><small class="ferr" id="er-bRate" role="alert"></small><div class="bscen" id="bScen" aria-live="polite"></div>
         <p class="tiny"><span class="bn">ভিসা ফি আর জীবনযাত্রার শুরুর অঙ্ক সরকারি সূত্র থেকে (২১ ডিসেম্বর ২০২৬; যুক্তরাজ্যে লন্ডনের ৯ মাস, কানাডায় বায়োমেট্রিকসহ)। টিউশন, স্বাস্থ্য বিমা, টিকিট আর অন্যান্য আনুমানিক; নিজের অফার লেটার আর টিকিটের দাম বসাও। এটা ভিসার আর্থিক শর্তের হিসাব নয়। রেট নিজে আপডেট করো।</span><span class="en">Starting visa fees and living costs come from official sources (21 December 2026; UK uses 9 months in London, Canada includes biometrics). Tuition, health cover, flights and other are estimates; enter your own offer letter and fare. This is not a visa financial-requirement calculation. Update the exchange rate yourself.</span></p>
       </form>
     </div>
@@ -369,6 +373,7 @@
   <span class="av"><img src="assets/shuvo-3d.webp" alt="" width="1375" height="1144"></span>
 </a>
 
+<script src="validate.js"></script>
 <script src="data.js"></script>
 <script src="info.js"></script>
 <script src="app.js"></script>
@@ -377,6 +382,5 @@
 <script src="videos.js"></script>
 <script src="globe-dots.js"></script>
 <script src="globe.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

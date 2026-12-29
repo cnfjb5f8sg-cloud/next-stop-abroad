@@ -489,3 +489,11 @@ html[data-l=bn] blockquote{font-family:"Anek Bangla",sans-serif}
 }
 .fcontact a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .fcontact a:hover{color:var(--acc)}
+/* V3: inline field errors and money scenarios */
+.ferr{display:block;min-height:0;margin-top:4px;color:#b3261e;font-size:13.5px;font-weight:500;line-height:1.4}
+.ferr:empty{display:none}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#b3261e!important;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+.ecrows{list-style:none;padding:0!important}.ecrows li{margin:6px 0}.ecrows b{color:var(--ink)}
+.bshort{display:block;font-size:13px;opacity:.85;font-family:inherit}
+.bscen{font-size:13.5px;color:var(--mute);margin:4px 0 8px}.bscen span{white-space:nowrap}

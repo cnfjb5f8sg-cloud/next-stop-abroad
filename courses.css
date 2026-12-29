@@ -15,7 +15,7 @@
 .achips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .chip2.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .chip2.clr{border-style:dashed}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:16px}
 .ccard{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:24px;background:var(--card);box-shadow:0 1px 0 var(--line),0 18px 40px -30px rgba(10,30,60,.5);min-width:0}
 .chead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--mute)}
 .chead .flagbar{width:28px;height:18px;border-radius:4px;overflow:hidden;flex-direction:column}

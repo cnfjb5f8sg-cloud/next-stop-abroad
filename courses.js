@@ -9,7 +9,7 @@ const L = () => root.dataset.l === 'en' ? 1 : 0;
 const BN = '০১২৩৪৫৬৭৮৯', bd = s => String(s).replace(/\d/g, d => BN[d]);
 const nf = (n, dp = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const money = (n, cur) => { const dp = Math.round(n * 100) % 100 ? 2 : 0, s = `${cur} ${nf(n, dp)}`; return t([bd(s), s]); };
-const bdt = n => { const s = nf(Math.round(n)); return t([`৳${bd(s)}`, `BDT ${s}`]); };
+const bdt = n => { if (window.NSV) { const f = NSV.bdt(Math.round(n)); return t([f.bn, f.en]); } const s = nf(Math.round(n)); return t([`৳${bd(s)}`, `BDT ${s}`]); };
 const link = s => `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`;
 const go = id => $(id).scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
 const ORDER = ['au', 'ca', 'nz', 'uk'];
@@ -22,7 +22,6 @@ const PER = { year: ['প্রতি বছর', 'a year'], session: ['প্�
 const CONFIRM = ['অফিশিয়াল পেজে নিশ্চিত করো', 'Confirm on the official page'];
 const ASOF = D.asof;
 const LIVE = D.courses.filter(c => c.status === 'published');
-const PEND = D.courses.filter(c => c.status !== 'published');
 const C = id => LIVE.find(c => c.id === id);
 const fmtDate = iso => { const d = new Date(iso + 'T00:00:00'); return t([`${bd(d.getDate())} ${MON[d.getMonth()][0]} ${bd(d.getFullYear())}`, `${d.getDate()} ${MON[d.getMonth()][1]} ${d.getFullYear()}`]); };
 const feeText = c => c.fee ? `${money(c.fee.amt, c.fee.cur)} ${t(PER[c.fee.per])} <small>(${esc(c.fee.yr)})</small>` : `<span class="nv">${t(CONFIRM)}</span>`;
@@ -49,7 +48,7 @@ const BUD = { AUD: [30000, 40000, 50000, 60000], CAD: [15000, 20000, 25000, 3000
 const opt = (v, label, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label[L()])}</option>`;
 const IELTS = ['5.0', '5.5', '6.0', '6.5', '7.0', '7.5', '8.0', '8.5', '9.0'];
 const SORTS = () => {
-  const s = [['rel', ['দেশ অনুযায়ী', 'By country']], ['soon', ['সবচেয়ে কাছের ইনটেক', 'Soonest intake']], ['short', ['কম সময়ের কোর্স আগে', 'Shortest course first']], ['name', ['নাম (A–Z)', 'Name (A–Z)']]];
+  const s = [['rel', F.q ? ['সবচেয়ে মিল আগে', 'Best match first'] : ['দেশ অনুযায়ী', 'By country']], ['soon', ['সবচেয়ে কাছের ইনটেক', 'Soonest intake']], ['short', ['কম সময়ের কোর্স আগে', 'Shortest course first']], ['name', ['নাম (A–Z)', 'Name (A–Z)']]];
   if (F.c !== 'all') s.splice(1, 0, ['fee', ['কম টিউশন আগে (এই দেশের মুদ্রায়)', 'Lowest tuition first (this country’s currency)']]);
   return s;
 };
@@ -89,14 +88,18 @@ function writeUrl() {
 const subjMatch = (c, s) => (D.subjectAlias[s] || [s]).some(k => c.subj.includes(k));
 const nowM = new Date().getMonth() + 1;
 const soonest = c => Math.min(...c.months.map(m => (m - nowM + 12) % 12 || 12));
+// Relevance search (course-search.js): whole words, abbreviations (IT, CS, MBA), Bangla words and small typos.
+let SC = new Map();
+const SCORE = c => SC.get(c.id) || 0;
 function filtered() {
   const q = F.q.trim().toLowerCase();
+  SC = new Map(q && window.NSSearch ? NSSearch.search(LIVE, F.q, { subjects: D.subjects }).map(x => [x.course.id, x.score]) : []);
   let list = LIVE.filter(c => (F.c === 'all' || c.c === F.c) && (F.l === 'all' || c.lvl === F.l) && (F.s === 'all' || subjMatch(c, F.s)) && (F.m === 'all' || c.months.includes(+F.m))
     && (F.e === 'any' || !c.eng || c.eng.ielts <= +F.e)
-    && (!q || [c.name, c.inst, c.short, c.city[0], c.city[1], c.code && (Array.isArray(c.code) ? c.code[1] : c.code), ...c.subj.map(k => D.subjects[k][1] + ' ' + D.subjects[k][0])].join(' ').toLowerCase().includes(q)));
+    && (!q || SCORE(c) > 0));
   let hidden = 0;
   if (F.b !== 'any') { const n = list.length; list = list.filter(c => c.perYear != null && c.perYear <= +F.b); hidden = list.length; hidden = n - hidden; }
-  const by = { rel: (a, b) => ORDER.indexOf(a.c) - ORDER.indexOf(b.c) || a.name.localeCompare(b.name), name: (a, b) => a.name.localeCompare(b.name), short: (a, b) => a.years - b.years, soon: (a, b) => soonest(a) - soonest(b), fee: (a, b) => (a.perYear ?? Infinity) - (b.perYear ?? Infinity) };
+  const by = { rel: (a, b) => (q ? SCORE(b) - SCORE(a) : 0) || ORDER.indexOf(a.c) - ORDER.indexOf(b.c) || a.name.localeCompare(b.name), name: (a, b) => a.name.localeCompare(b.name), short: (a, b) => a.years - b.years, soon: (a, b) => soonest(a) - soonest(b), fee: (a, b) => (a.perYear ?? Infinity) - (b.perYear ?? Infinity) };
   return { list: list.sort(by[F.o] || by.rel), hidden };
 }
 function chips() {
@@ -153,10 +156,22 @@ function renderFind() {
   const wa = `https://wa.me/${D.whatsapp}?text=` + encodeURIComponent(`Hi Next Stop Abroad, can you help me find ${F.s !== 'all' ? D.subjects[F.s][1].toLowerCase() : ''} courses?`.replace('  ', ' '));
   $('#cGrid').innerHTML = `<div class="empty cempty">${noneForSubject
     ? t([`${D.subjects[F.s][0]} বিষয়ে এখনো কোনো কোর্স যাচাই শেষ হয়নি। আমরা অফিশিয়াল পেজ নিজে না পড়ে কোনো কোর্স দেখাই না।`, `No ${D.subjects[F.s][1].toLowerCase()} course has finished verification yet. We never list a course before reading its official page.`])
+    : F.q ? searchEmpty()
     : t(['এই ফিল্টারে কোনো কোর্স মেলেনি। একটা-দুটো ফিল্টার সরিয়ে দেখো।', 'No course matches these filters. Try removing one or two.'])}
     <div class="row"><button type="button" class="btn ghost sm" data-x2="clear">${t(['সব ফিল্টার মুছো', 'Clear all filters'])}</button><a class="btn solid sm" href="${wa}" target="_blank" rel="noopener">${t(['WhatsApp-এ জিজ্ঞেস করো', 'Ask on WhatsApp'])}</a></div></div>`;
 }
+// Empty search: say so honestly, suggest spellings and the subject list. Never fill the gap with unrelated courses.
+function searchEmpty() {
+  const sug = window.NSSearch ? NSSearch.suggest(F.q) : [];
+  const subs = Object.keys(D.subjects).filter(k => LIVE.some(c => subjMatch(c, k))).map(k => `<button type="button" class="chip2" data-sub="${k}">${t(D.subjects[k])}</button>`).join('');
+  return t([`"${esc(F.q)}" দিয়ে কোনো যাচাই করা কোর্স পাওয়া যায়নি।`, `No verified course matches "${esc(F.q)}".`])
+    + (sug.length ? ` ${t(['তুমি কি খুঁজছ:', 'Did you mean:'])} ${sug.map(w => `<button type="button" class="chip2" data-q="${esc(w)}">${esc(w)}</button>`).join(' ')}` : '')
+    + `<p class="tiny">${t(['এই বিষয়গুলোতে যাচাই করা কোর্স আছে:', 'Subjects with verified courses:'])}</p><div class="row">${subs}</div>`;
+}
 $('#cGrid').addEventListener('click', e => {
+  const sq = e.target.closest('[data-q]'), ss = e.target.closest('[data-sub]');
+  if (sq) { F.q = sq.dataset.q; $('#fQ').value = F.q; fillSelects(); renderFind(); return; }
+  if (ss) { F.q = ''; F.s = ss.dataset.sub; $('#fQ').value = ''; fillSelects(); renderFind(); return; }
   if (e.target.closest('[data-x2]')) { Object.assign(F, { q: '', c: 'all', l: 'all', s: 'all', m: 'all', e: 'any', b: 'any' }); $('#fQ').value = ''; fillSelects(); renderFind(); return; }
   const b = e.target.closest('[data-act]'), a = e.target.closest('[data-id]'); if (!b || !a) return;
   act(b.dataset.act, a.dataset.id, b);
@@ -249,7 +264,9 @@ function fillMatch() {
   $('#mC').innerHTML = opt('all', ['যেকোনো দেশ', 'Any country'], d) + ORDER.map(k => opt(k, CN[k], d)).join('');
   $('#mLegend').innerHTML = Object.keys(CAT).map(k => `<div><dt><span class="mbadge ${k}">${t(CAT[k])}</span></dt><dd>${t(CATX[k])}</dd></div>`).join('');
 }
-const rateFor = cur => { const r = +store.get('nsa-rate-' + cur); return r > 0 ? r : (K.cur === cur && +$('#kRate').value > 0 ? +$('#kRate').value : 0); };
+// A rate is used only if it passes the same check as the cost form; otherwise 0 = "no rate" (never a ৳0 result).
+const okRate = (v, cur) => { const r = window.NSV ? NSV.rate(v, cur) : { ok: +v > 0, value: +v }; return r.ok ? r.value : 0; };
+const rateFor = cur => okRate(store.get('nsa-rate-' + cur), cur) || (K.cur === cur ? okRate($('#kRate').value, cur) : 0);
 function evaluate(c, u) {
   const why = []; let fail = 0, uUnk = 0, cUnk = 0;
   if (!u.lvl) { uUnk++; why.push(['info', ['তোমার সর্বোচ্চ পড়াশোনা জানা নেই', 'Your highest study is not given']]); }
@@ -367,15 +384,32 @@ $('#kForm').addEventListener('input', e => {
 });
 $('#kForm').addEventListener('submit', e => e.preventDefault());
 function saveRate() {
-  const r = +$('#kRate').value, at = $('#kRateAt').value;
+  const r = okRate($('#kRate').value, K.cur), at = $('#kRateAt').value;
   if ($('#kRateSave').checked && r > 0) { store.set('nsa-rate-' + K.cur, String(r)); if (at) store.set('nsa-rate-' + K.cur + '-at', at); else store.del('nsa-rate-' + K.cur + '-at'); }
   else { store.del('nsa-rate-' + K.cur); store.del('nsa-rate-' + K.cur + '-at'); }
 }
+// Inline errors for the cost form (validate.js). A wrong number is named, never silently turned into 0.
+const kErr = (id, r) => { const i = $('#' + id); let e = $('#er-' + id); if (!e) { e = document.createElement('small'); e.className = 'ferr'; e.id = 'er-' + id; e.setAttribute('role', 'alert'); i.setAttribute('aria-describedby', e.id); i.after(e); } e.innerHTML = r && !r.ok ? t(r.err) : ''; i.setAttribute('aria-invalid', r && !r.ok ? 'true' : 'false'); return r; };
+function costErrors(cur) {
+  const V = window.NSV, bad = [];
+  const amt = (id, nm) => { const r = kErr(id, V.amount($('#' + id).value, nm, { optional: true, max: 10000000 })); if (!r.ok) bad.push(id); return r; };
+  amt('kTui', ['টিউশন', 'Tuition']); amt('kLive', ['থাকা-খাওয়ার খরচ', 'Living cost']); amt('kOne', ['এই খরচ', 'This cost']); amt('kDep', ['ডিপোজিট', 'The deposit']); amt('kSch', ['স্কলারশিপ', 'The scholarship']);
+  const y = $('#kYrs').value.trim(), yn = V.num(y);
+  kErr('kYrs', y === '' || (yn >= 0.5 && yn <= 6) ? null : { ok: false, err: ['কোর্সের দৈর্ঘ্য ০.৫ থেকে ৬ বছরের মধ্যে লেখো।', 'Enter a course length between 0.5 and 6 years.'] }); if (y !== '' && !(yn >= 0.5 && yn <= 6)) bad.push('kYrs');
+  const tui = V.num($('#kTui').value) || 0, sch = V.num($('#kSch').value) || 0;
+  if (!bad.includes('kSch') && sch > tui && tui > 0) { kErr('kSch', { ok: false, err: ['বছরের স্কলারশিপ বছরের টিউশনের চেয়ে বেশি হতে পারে না।', 'A yearly scholarship cannot be more than the yearly tuition.'] }); bad.push('kSch'); }
+  const rv = $('#kRate').value.trim();
+  const rr = rv === '' ? { ok: true, value: 0 } : V.rate(rv, cur);
+  kErr('kRate', rv === '' ? null : rr); if (!rr.ok) bad.push('kRate');
+  return { bad, rate: rr.ok ? rr.value : 0 };
+}
 function renderCost() {
   const k = $('#kC').value, fu = D.funds[k], cur = CUR[k];
+  const chk = costErrors(cur);
+  if (chk.bad.length) { $('#kOut').innerHTML = `<div class="mempty">${t(['লাল চিহ্নিত ঘরগুলো ঠিক করো। ভুল সংখ্যায় হিসাব দেখানো হয় না।', 'Fix the highlighted boxes. No estimate is shown from invalid numbers.'])}</div>`; return; }
   const tui = Math.max(0, +$('#kTui').value || 0), yrs = Math.min(6, Math.max(0.5, +$('#kYrs').value || 1));
   const live = +$('#kLive').value || 0, one = Math.max(0, +$('#kOne').value || 0), dep = Math.max(0, +$('#kDep').value || 0), sch = Math.max(0, +$('#kSch').value || 0);
-  const rate = +$('#kRate').value || 0, at = $('#kRateAt').value;
+  const rate = chk.rate, at = $('#kRateAt').value;
   const c = C($('#kCourse').value);
   if (!tui) { $('#kOut').innerHTML = `<div class="mempty">${t(['একটা কোর্স বাছো, অথবা বছরে টিউশন লেখো।', 'Pick a course, or enter the tuition a year.'])}</div>`; return; }
   // funds to show: first year (or the whole course if shorter)
@@ -446,14 +480,13 @@ function renderVerify() {
     [['প্রতিটা তথ্য মিলাই', 'Check every field'], ['ফি আন্তর্জাতিক শিক্ষার্থীর কিনা, কোন বছরের, আর প্রতি সেশন না প্রতি বছর।', 'Is the fee for international students, for which year, and per session or per year?']],
     [['অস্পষ্ট হলে খালি রাখি', 'Leave unclear values empty'], ['দেশীয় ফি বা পুরোনো বছরের ফি দেখালে "অফিশিয়াল পেজে নিশ্চিত করো" লেখা থাকে।', 'If a page shows a domestic or old fee, we show "confirm on the official page" instead.']],
     [['তারিখ আর লিংক দিই', 'Add the date and link'], ['প্রতিটা কোর্সে যাচাইয়ের তারিখ আর সূত্রের লিংক থাকে।', 'Every course shows the date it was checked and the source link.']],
-    [['প্রশ্ন থাকলে প্রকাশ করি না', 'Hold back anything doubtful'], ['মূল তথ্য নিশ্চিত না হলে কোর্সটা পর্যালোচনার তালিকায় থাকে, শিক্ষার্থীদের দেখানো হয় না।', 'If key details are unclear, the course stays in the review queue and is not shown to students.']]
+    [['প্রশ্ন থাকলে প্রকাশ করি না', 'Hold back anything doubtful'], ['মূল তথ্য নিশ্চিত না হলে নিশ্চিত হওয়া পর্যন্ত কোর্সটা প্রকাশ করি না।', 'If key details are unclear, the course is not published until they are confirmed.']]
   ];
   $('#vSteps').innerHTML = S.map((s, i) => `<li><i>${t([bd(i + 1), String(i + 1)])}</i><b>${t(s[0])}</b><span>${t(s[1])}</span></li>`).join('');
   const cs = new Set(LIVE.map(c => c.c)).size;
-  $('#vFacts').innerHTML = [[['প্রকাশিত কোর্স', 'Published courses'], [bd(LIVE.length), String(LIVE.length)]], [['পর্যালোচনায় আছে', 'In review'], [bd(PEND.length), String(PEND.length)]], [['দেশ', 'Countries'], [bd(cs), String(cs)]], [['শেষ যাচাই', 'Last checked'], ASOF]].map(f => `<div class="fact"><small>${t(f[0])}</small><b>${t(f[1])}</b></div>`).join('');
+  $('#vFacts').innerHTML = [[['প্রকাশিত কোর্স', 'Published courses'], [bd(LIVE.length), String(LIVE.length)]], [['দেশ', 'Countries'], [bd(cs), String(cs)]], [['শেষ যাচাই', 'Last checked'], ASOF]].map(f => `<div class="fact"><small>${t(f[0])}</small><b>${t(f[1])}</b></div>`).join('');
   const wa = `https://wa.me/${D.whatsapp}?text=` + encodeURIComponent('Hi Next Stop Abroad, I think a value on the Course Finder page needs updating: ');
-  $('#vPend').innerHTML = `<h3 class="h3">${t(['পর্যালোচনার তালিকা (শিক্ষার্থীদের দেখানো হয় না)', 'Review queue (not shown to students)'])}</h3><ul class="vpend">${PEND.map(p => `<li><div><b>${esc(p.inst)}</b>${p.name && !/could not/i.test(p.name) ? ` · ${esc(p.name)}` : ''}</div><span>${t(p.reason)}</span></li>`).join('')}</ul>
-    <p><a class="chip2" href="${wa}" target="_blank" rel="noopener">${t(['কোনো তথ্য ভুল মনে হলে জানাও', 'Report a value that looks wrong'])}</a></p>`;
+  $('#vPend').innerHTML = `<p><a class="chip2" href="${wa}" target="_blank" rel="noopener">${t(['কোনো তথ্য ভুল মনে হলে জানাও', 'Report a value that looks wrong'])}</a></p>`;
 }
 
 function renderAll() { renderFind(); renderMatch(); renderCmp(); renderUnis(); renderCost(); renderShort(); renderVerify(); if (dlg.open) openCourse(dCur.id, null, true); }
