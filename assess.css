@@ -1,0 +1,41 @@
+/* Profile assessment wizard */
+.asave{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
+.asteps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;list-style:none;margin:0 0 10px;padding:0}
+.asteps li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;text-align:center;color:var(--mute);line-height:1.2}
+.asteps button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line,#e2e9f1);background:#fff;color:var(--navy,#0d2550);font:700 14px Manrope,sans-serif;cursor:pointer}
+.asteps button:disabled{opacity:.5;cursor:not-allowed}
+.asteps .cur button{background:var(--navy,#0d2550);color:#fff;border-color:var(--navy,#0d2550)}.asteps .cur{color:var(--navy,#0d2550);font-weight:700}
+.asteps .done button{background:#e3f4f1;color:#0b6f68;border-color:#bfe6df}
+.aprog{height:6px;border-radius:6px;background:var(--line,#e2e9f1);overflow:hidden;margin-bottom:16px}.aprog i{display:block;height:100%;width:0;background:#d23e12;transition:width .3s}
+.apanel{background:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 1px 0 var(--line,#e2e9f1),0 18px 40px -30px rgba(10,30,60,.5)}
+.apanel h2{font-size:clamp(21px,2.4vw,27px);margin:0 0 8px;outline:none}
+.anote{background:#f4f7fb;border-radius:12px;padding:10px 14px;color:var(--mute);font-size:15px}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin-top:14px}
+.af{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15.5px;border:0;padding:0;margin:0;min-width:0}
+.af.wide{grid-column:1/-1}.af legend{font-weight:600;padding:0;margin-bottom:6px}.af small{font-weight:400;color:var(--mute)}
+.af input[type=text],.af input[type=date],.af select{font:inherit;font-weight:400;font-size:16px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line,#e2e9f1);background:#fff;min-height:46px;width:100%}
+.achips{display:flex;flex-wrap:wrap;gap:8px}.achip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line,#e2e9f1);cursor:pointer;font-weight:500}
+.achip:has(input:checked){border-color:var(--navy,#0d2550);background:#eef3fb}
+.aradio{display:flex;flex-wrap:wrap;gap:8px 16px}.aradio label{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:500}
+.aradio input,.achip input{width:18px;height:18px;margin:0;accent-color:#0d2550}
+.arates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}.arates label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.anav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.atools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 14px}
+.awarn{background:#fff4e0;color:#7a4a00;border-radius:12px;padding:10px 14px}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}
+.acard{border:1px solid var(--line,#e2e9f1);border-radius:18px;padding:16px}.acard h3{margin:0 0 8px;font-size:19px}
+.acard dl{margin:0}.acard dl>div{padding:8px 0;border-top:1px solid #eef2f7}.acard dt{font-size:13px;color:var(--mute);font-weight:600}
+.acard dd{margin:4px 0 0}.acard dd small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:4px}.acost b{color:var(--ink)}
+.ab{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.ab.strong{background:#e3f4f1;color:#0b6f68}.ab.moderate{background:#fff4e0;color:#8a5200}.ab.weak{background:#fdeceb;color:#a3261b}.ab.info{background:#eef2f7;color:#3d4c63}.ab.review{background:#efe9fb;color:#5a3d99}
+.asec{margin-top:20px}.asec h3{font-size:18px;margin:0 0 8px}.asec li{margin:6px 0}
+.ahow{margin-top:18px;background:#f4f7fb;border-radius:14px;padding:12px 16px}.ahow summary{cursor:pointer;font-weight:700}.ahow li{margin:6px 0;font-size:14.5px}
+.adisc{margin-top:16px}
+.print-only{display:none}
+@media(max-width:620px){.agrid{grid-template-columns:minmax(0,1fr)}.asteps span{display:none}.apanel{padding:18px 14px}}
+@media print{
+  .nav,.foot,.bnav,.gtop,.asteps,.aprog,.no-print,.skip,.nsc{display:none!important}
+  .print-only{display:block}.band{padding:0!important;background:#fff!important}.apanel{box-shadow:none;padding:0}
+  .acard{break-inside:avoid}.ahow{display:block}.ahow[open] summary,.ahow summary{list-style:none}
+  body{padding:0!important}
+}

@@ -36,6 +36,18 @@ const undo = [];
     $('#goResume').hidden = false;
   } catch (e) { store.del(KEY); }
 })();
+// Reuse the free profile check's answers (only if the student saved them on this device) to fill the setup.
+(() => {
+  if (store.get(KEY)) return;
+  let a; try { const d = JSON.parse(store.get('nsa-profile') || 'null'); a = d && d.v === 1 ? d.p : null; } catch (e) { a = null; }
+  if (!a) return;
+  const dest = (a.dest || []).find(c => ['au', 'ca', 'nz', 'uk'].includes(c));
+  const qual = { hsc: 'hsc', alevel: 'hsc', diploma: 'dip', bachelor: 'ug', master: 'pg' }[a.qual] || '';
+  const eng = ['ielts', 'pte', 'toefl'].includes(a.engTest) ? 'have' : ['booked', 'waiting'].includes(a.engTest) ? 'booked' : a.engTest === 'exempt' ? 'exempt' : a.engTest === 'none' ? (a.engPrep === 'preparing' ? 'preparing' : 'not') : '';
+  const fin = { none: 'not', partial: 'partial', ready: 'ready' }[a.finDocs] || '';
+  prof = Object.assign(prof, { dest: dest || '', level: ['dip', 'ug', 'pg'].includes(a.level) ? a.level : '', intake: /^\d{4}-\d{2}$/.test(a.intake || '') ? a.intake : '', qual, eng, fin, stage: a.stage || '' });
+  prof._fromProfile = true;
+})();
 function persist() { if (saveOn) store.set(KEY, JSON.stringify({ v: 1, saved: new Date().toISOString(), profile: prof, statuses: ST, dates: DATES, built })); }
 const dirRows = () => (P.dir || []).filter(d => d.c === prof.dest);
 function dirRow() {

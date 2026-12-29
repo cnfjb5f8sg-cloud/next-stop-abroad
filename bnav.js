@@ -15,7 +15,7 @@
   const ITEMS = [
     ['home', 'index.html', ['হোম', 'Home'], p => p === 'index.html' || p === ''],
     ['explore', 'courses.html', ['কোর্স', 'Explore'], p => p === 'courses.html' || p === 'pr.html' || p === 'guides.html'],
-    ['assess', 'index.html#check', ['প্রোফাইল চেক', 'Assess'], () => false],
+    ['assess', 'assess.html', ['প্রোফাইল চেক', 'Assess'], p => p === 'assess.html'],
     ['plan', 'journey.html', ['আমার প্ল্যান', 'My plan'], p => ['journey.html', 'planner.html', 'readiness.html', 'english.html'].includes(p)],
     ['more', null, ['আরও', 'More'], () => false]
   ];
@@ -61,7 +61,4 @@
     });
     new MutationObserver(() => more.setAttribute('aria-expanded', burger.getAttribute('aria-expanded') || 'false')).observe(burger, { attributes: true, attributeFilter: ['aria-expanded'] });
   }
-  // "Assess" on the home page: scroll to the checker without reloading
-  const assess = nav.querySelector('a[href="index.html#check"]');
-  if (page === 'index.html' || page === '') assess.setAttribute('href', '#check');
 })();
