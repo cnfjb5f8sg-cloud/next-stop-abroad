@@ -318,7 +318,7 @@ function renderCmp() {
     [['যাচাইয়ের তারিখ', 'Checked'], c => fmtDate(c.checked)], [['সূত্র', 'Source'], c => link(c.src[0])]
   ];
   $('#cmpBox').innerHTML = `<div class="row cmpbar"><button type="button" class="btn solid sm" id="cmpPrint">${t(['প্রিন্ট / PDF সেভ', 'Print / save as PDF'])}</button><button type="button" class="btn ghost sm" id="cmpClear">${t(['তুলনা খালি করো', 'Clear comparison'])}</button></div>
-    <div class="scroll"><table class="cmp ccmp"><caption class="pcap">${t(['Next Stop Abroad · কোর্স তুলনা', 'Next Stop Abroad · Course comparison'])} · ${t(ASOF)}</caption><thead><tr><th scope="col"></th>${cs.map(c => `<th scope="col">${esc(c.name)}<br><button type="button" class="chip2 rm" data-rm="${c.id}" aria-label="${L() ? 'Remove ' : 'সরাও '}${esc(c.name)}">×</button></th>`).join('')}</tr></thead>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways)"><table class="cmp ccmp"><caption class="pcap">${t(['Next Stop Abroad · কোর্স তুলনা', 'Next Stop Abroad · Course comparison'])} · ${t(ASOF)}</caption><thead><tr><th scope="col"></th>${cs.map(c => `<th scope="col">${esc(c.name)}<br><button type="button" class="chip2 rm" data-rm="${c.id}" aria-label="${L() ? 'Remove ' : 'সরাও '}${esc(c.name)}">×</button></th>`).join('')}</tr></thead>
     <tbody>${R.map(r => `<tr><th scope="row">${t(r[0])}</th>${cs.map(c => `<td>${r[1](c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="tiny">${t(['ফি প্রতি বছর বাড়তে পারে। ভিন্ন মুদ্রা একসাথে যোগ বা তুলনা করা হয়নি।', 'Fees may rise each year. Different currencies are not added or ranked.'])}</p>`;
 }
