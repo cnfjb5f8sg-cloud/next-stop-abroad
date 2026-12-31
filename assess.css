@@ -39,3 +39,7 @@
   .acard{break-inside:avoid}.ahow{display:block}.ahow[open] summary,.ahow summary{list-style:none}
   body{padding:0!important}
 }
+.aorder{margin:0;padding-left:22px}.aorder li{margin:6px 0;font-weight:600}
+.apaths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.apath{border:1px solid var(--line,#e2e9f1);border-left:4px solid #d23e12;border-radius:14px;padding:14px 16px;background:#fff}
+.apath h4{margin:0 0 6px;font-size:16px;color:var(--navy,#0d2550)}.apath p{margin:0 0 8px;font-size:14.5px;line-height:1.55}

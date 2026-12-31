@@ -191,6 +191,29 @@
     R.actions.push(['journey.html', B('তারিখসহ রোডম্যাপ বানাও', 'Build your roadmap with dates')]);
     if (R.flags.length) R.actions.push(['consult.html', B('তোমার পরিস্থিতি নিয়ে ব্যক্তিগত পরামর্শ নাও', 'Get individual advice about your situation')]);
 
+    /* countries to look at first: more "strong" and fewer "needs work" ratings first. Not a chance of admission. */
+    const score = x => ['academic', 'english', 'budget'].reduce((a, k) => a + ({ strong: 2, moderate: 1, info: 0, review: 0, weak: -2 }[x[k] && x[k].level] || 0), 0) + (x.courses.length ? 1 : 0);
+    R.order = R.countries.slice().sort((a, b) => score(b) - score(a)).map(x => x.c);
+    R.topPick = R.countries.length > 1 && score(R.countries.find(x => x.c === R.order[0])) > score(R.countries.find(x => x.c === R.order[1])) ? R.order[0] : null;
+
+    /* pathways: the usual routes when a direct place may not fit (general guidance; each course sets its own rules) */
+    const P = [], eng = R.countries.map(x => x.english && x.english.level);
+    const engShort = eng.includes('weak') || eng.includes('moderate');
+    if (p.level === 'ug' && (rank != null && rank < NEED.ug || ['weak', 'moderate'].includes(A.level))) {
+      P.push({ k: 'foundation', t: B('Foundation প্রোগ্রাম → ব্যাচেলর', 'Foundation programme → Bachelor’s'), d: B('সাধারণত ৮–১২ মাসের প্রস্তুতিমূলক কোর্স। ভালোভাবে শেষ করলে নির্দিষ্ট বিশ্ববিদ্যালয়ের ব্যাচেলরের প্রথম বর্ষে ঢোকা যায়। অস্ট্রেলিয়া, নিউজিল্যান্ড আর যুক্তরাজ্যে বেশি দেখা যায়।', 'Usually an 8 to 12 month preparation course. Finishing it well leads into year 1 of a bachelor’s at a named university. Common in Australia, New Zealand and the UK.') });
+      P.push({ k: 'diploma', t: B('ডিপ্লোমা যা ব্যাচেলরে নিয়ে যায়', 'Diploma leading to a Bachelor’s'), d: B('অনেক পাথওয়ে কলেজের ডিপ্লোমা ব্যাচেলরের প্রথম বর্ষের সমান ধরা হয়; পাস করলে সরাসরি দ্বিতীয় বর্ষে যাওয়া যায় (যুক্তরাজ্যে একে International Year One বলে)। কানাডায় কলেজের ডিপ্লোমা থেকে বিশ্ববিদ্যালয়ে ক্রেডিট ট্রান্সফার করা যায়।', 'Many pathway colleges teach a diploma that counts as year 1 of a bachelor’s; passing it leads straight into year 2 (the UK calls this International Year One). In Canada, college diplomas can transfer credit to a university.'), href: 'courses.html?l=dip' });
+    }
+    if (p.level === 'pg' && rank != null && rank < NEED.pg) P.push({ k: 'ug-first', t: B('আগে ব্যাচেলর', 'A bachelor’s first'), d: B('মাস্টার্সে সাধারণত আগে ব্যাচেলর লাগে। ব্যাচেলর বা ডিপ্লোমা-থেকে-ব্যাচেলর পথ দেখো।', 'A master’s usually needs a bachelor’s first. Look at a bachelor’s or a diploma-to-bachelor’s route.'), href: 'courses.html?l=ug' });
+    if (p.level === 'pg' && rank != null && rank >= NEED.pg && ['weak', 'moderate', 'review'].includes(A.level)) {
+      P.push({ k: 'premasters', t: B('Pre-Masters → মাস্টার্স (যুক্তরাজ্য)', 'Pre-Masters → Master’s (UK)'), d: B('এক বা দুই টার্মের প্রস্তুতি কোর্স, রেজাল্ট বা ইংরেজি একটু কম থাকলে নির্দিষ্ট মাস্টার্সে ঢোকার পথ।', 'A one or two term preparation course: a route into a named master’s when results or English are a little short.') });
+      P.push({ k: 'gradcert', t: B('Graduate Certificate / Diploma → মাস্টার্স (অস্ট্রেলিয়া, নিউজিল্যান্ড)', 'Graduate Certificate or Diploma → Master’s (Australia, New Zealand)'), d: B('ছোট পোস্টগ্র্যাজুয়েট কোর্স; ভালো ফল করলে অনেক সময় একই বিশ্ববিদ্যালয়ের মাস্টার্সে ক্রেডিটসহ যাওয়া যায়।', 'A short postgraduate course; good results often move you into the same university’s master’s with credit.') });
+      P.push({ k: 'pgcert', t: B('Postgraduate Certificate (কানাডার কলেজ)', 'Postgraduate certificate (Canadian college)'), d: B('কানাডার কলেজে ব্যাচেলরের পরে ১–২ বছরের প্র্যাক্টিক্যাল প্রোগ্রাম। সব প্রোগ্রাম কাজের পারমিটের যোগ্য নয়, তাই আলাদা করে যাচাই করো।', 'A 1 to 2 year practical programme at a Canadian college after a bachelor’s. Not every programme qualifies for a work permit, so check each one.') });
+    }
+    if (engShort || p.engTest === 'none' || p.engTest === 'booked') P.push({ k: 'english', t: B('ইংরেজি কোর্সসহ অফার', 'An offer packaged with English'), d: B('ইংরেজি স্কোর একটু কম হলে কোর্সের আগে প্রতিষ্ঠানের ইংরেজি কোর্স করা যায়: অস্ট্রেলিয়ায় packaged ELICOS, যুক্তরাজ্যে pre-sessional English। কোন কোর্স এটা মানে আর কত সপ্তাহ লাগে, তা প্রতিষ্ঠান ঠিক করে।', 'If your English is a little short, you can take the institution’s English course first: packaged ELICOS in Australia, pre-sessional English in the UK. Each institution decides which courses accept this and for how many weeks.'), href: 'english.html' });
+    const gapYrs = okNum(p.gapYears, v => V.wholeNumber(v, 0, 40, B('', '')));
+    if (gapYrs != null && gapYrs > 0) P.push({ k: 'gap', t: B('স্টাডি গ্যাপ থাকলে', 'With a study gap'), d: B('গ্যাপ নিজে বাধা নয়। কী করেছ (কাজ, প্রশিক্ষণ, পরিবার) তার প্রমাণসহ ব্যাখ্যা রাখো। মাস্টার্সে প্রাসঙ্গিক কাজের অভিজ্ঞতা অনেক সময় সাহায্য করে।', 'A gap is not a bar in itself. Keep an explanation with evidence of what you did (work, training, family). For a master’s, relevant work experience often helps.') });
+    R.pathways = P;
+
     /* course matches across the chosen countries */
     const seen = new Set();
     for (const card of R.countries) for (const id of card.courses) if (!seen.has(id)) { seen.add(id); R.courses.push(id); }

@@ -228,42 +228,41 @@
     <p class="kick dark"><span class="bn">কনসালটেশনের আগেই নিজে দেখে নাও</span><span class="en">See for yourself before a consultation</span></p>
     <h2><span class="bn">তোমার প্রোফাইল আর বাজেট</span><span class="en">Your profile and your budget</span></h2>
     <div class="tgrid">
-      <form class="panel" id="check" novalidate>
-        <h3><span class="bn">যোগ্যতা যাচাই</span><span class="en">Eligibility check</span></h3>
-        <div class="fgrid">
-          <label for="ecCountry"><span class="bn">দেশ</span><span class="en">Country</span>
-            <select id="ecCountry"><option value="au">Australia</option><option value="ca">Canada</option><option value="nz">New Zealand</option><option value="uk">United Kingdom</option></select></label>
-          <label for="ecLevel"><span class="bn">স্টাডি লেভেল</span><span class="en">Study level</span>
-            <select id="ecLevel"><option value="dip">Diploma / VET</option><option value="bach" selected>Bachelor</option><option value="mast">Master's</option></select></label>
-          <label for="ecScale"><span class="bn">রেজাল্টের ধরন</span><span class="en">How your result is graded</span>
-            <select id="ecScale"><option value="">বেছে নাও / Choose</option><option value="pct">Percentage (%)</option><option value="gpa5">SSC/HSC GPA (out of 5)</option><option value="cgpa4">CGPA (out of 4)</option><option value="cgpa5">CGPA (out of 5)</option><option value="other">A/O Level, diploma, other</option></select></label>
-          <label for="ecAcad"><span class="bn">সর্বশেষ রেজাল্ট</span><span class="en">Latest result</span>
-            <input id="ecAcad" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-ecAcad"><small class="ferr" id="er-ecAcad" role="alert"></small></label>
-          <label for="ecTest"><span class="bn">ইংরেজি টেস্ট</span><span class="en">English test</span>
-            <select id="ecTest"><option value="">বেছে নাও / Choose</option><option value="ielts">IELTS Academic</option><option value="pte">PTE Academic</option><option value="booked">Booked, not taken yet</option><option value="waiting">Taken, waiting for result</option><option value="none">Not taken yet</option></select></label>
-          <label for="ecEng"><span class="bn" id="ecEngBn">ওভারঅল স্কোর</span><span class="en" id="ecEngEn">Overall score</span>
-            <input id="ecEng" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-ecEng"><small class="ferr" id="er-ecEng" role="alert"></small></label>
-          <label for="ecLow"><span class="bn">সবচেয়ে কম অংশের স্কোর</span><span class="en">Lowest section score</span>
-            <input id="ecLow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-ecLow"><small class="ferr" id="er-ecLow" role="alert"></small></label>
-          <label for="ecGap"><span class="bn">স্টাডি গ্যাপ (বছর)</span><span class="en">Study gap (years)</span>
-            <input id="ecGap" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="er-ecGap"><small class="ferr" id="er-ecGap" role="alert"></small></label>
-        </div>
-        <div class="result" id="ecOut" aria-live="polite"></div>
-        <p class="tiny"><a href="assess.html"><span class="bn">চার দেশ মিলিয়ে পুরো প্রোফাইল চেক (৭ ধাপ) →</span><span class="en">Full 7-step profile check across four countries →</span></a></p>
-        <p class="tiny"><span class="bn">নমুনা নিয়ম, কোনো নির্দিষ্ট কোর্সের অফিশিয়াল শর্ত নয়। এটা ভর্তি বা ভিসার সম্ভাবনা বলে না। আসল শর্ত দেখতে <a href="courses.html">কোর্স ফাইন্ডার</a> দেখো।</span><span class="en">Sample rules, not any course's official requirements. This is not an admission or visa probability. For real requirements, see the <a href="courses.html">Course Finder</a>.</span></p>
-      </form>
+      <section class="panel pstart" id="check" aria-labelledby="psTitle">
+        <h3 id="psTitle"><span class="bn">প্রোফাইল চেক</span><span class="en">Profile check</span></h3>
+        <p class="psub"><span class="bn">কোন দেশে তোমার সুযোগ কেমন, কারণসহ দেখো। ফ্রি, ৫ মিনিট, অ্যাকাউন্ট লাগে না।</span><span class="en">See how each country fits you, with reasons. Free, 5 minutes, no account needed.</span></p>
+        <fieldset class="pschips"><legend><span class="bn">কোন দেশে পড়তে চাও?</span><span class="en">Where do you want to study?</span></legend>
+          <label><input type="checkbox" name="psDest" value="au"><span><span class="bn">অস্ট্রেলিয়া</span><span class="en">Australia</span></span></label>
+          <label><input type="checkbox" name="psDest" value="ca"><span><span class="bn">কানাডা</span><span class="en">Canada</span></span></label>
+          <label><input type="checkbox" name="psDest" value="nz"><span><span class="bn">নিউজিল্যান্ড</span><span class="en">New Zealand</span></span></label>
+          <label><input type="checkbox" name="psDest" value="uk"><span><span class="bn">যুক্তরাজ্য</span><span class="en">United Kingdom</span></span></label>
+        </fieldset>
+        <label for="psLevel" class="pslevel"><span class="bn">কোন লেভেলে?</span><span class="en">Which level?</span>
+          <select id="psLevel"><option value="">বেছে নাও / Choose</option><option value="dip">Diploma</option><option value="ug">Bachelor's</option><option value="pg">Master's</option></select></label>
+        <a class="btn solid psgo" id="psGo" href="assess.html"><span class="bn">চার দেশ মিলিয়ে দেখো</span><span class="en">Compare the countries</span> <span aria-hidden="true">→</span></a>
+        <ul class="psget">
+          <li><span class="bn">তোমার রেজাল্ট আর ইংরেজি স্কোর কোন দেশে কেমন মেলে</span><span class="en">How your results and English score fit each country</span></li>
+          <li><span class="bn">যাচাই করা কোর্সের তালিকা আর ইনটেক মাস</span><span class="en">Verified courses and intake months</span></li>
+          <li><span class="bn">প্রথম বছরের খরচ টাকায়, বাজেটে ঘাটতি থাকলে কত</span><span class="en">First-year cost in taka, and any budget gap</span></li>
+          <li><span class="bn">এরপর কী করবে, আর অভিভাবকদের জন্য সহজ সারাংশ</span><span class="en">What to do next, plus a simple summary for parents</span></li>
+        </ul>
+        <p class="tiny"><span class="bn">ভর্তি বা ভিসার সম্ভাবনা বলা হয় না; প্রতিটা ফলের কারণ দেখানো হয়।</span><span class="en">No admission or visa chances are claimed; every result shows its reason.</span></p>
+      </section>
 
       <form class="panel" id="budget" novalidate>
-        <h3><span class="bn">বাজেট ক্যালকুলেটর</span><span class="en">Budget calculator</span></h3>
-        <label for="bCountry" class="inline"><span class="bn">দেশ</span><span class="en">Country</span>
-          <select id="bCountry"><option value="au">Australia · AUD</option><option value="ca">Canada · CAD</option><option value="nz">New Zealand · NZD</option><option value="uk">United Kingdom · GBP</option></select></label>
-        <div id="bRows" class="brows"></div>
-        <div class="btotal">
-          <div><small><span class="bn">প্রথম বছরের আনুমানিক খরচ</span><span class="en">Estimated first-year cost</span></small><b id="bSum">0</b></div>
-          <div><small><span class="bn">টাকায়</span><span class="en">In taka</span></small><b id="bBdt">0</b></div>
+        <h3><span class="bn">প্রথম বছরের খরচ পরিকল্পনা</span><span class="en">First-year cost planner</span></h3>
+        <div class="bsel">
+          <label for="bCountry"><span class="bn">দেশ</span><span class="en">Country</span><select id="bCountry"><option value="au">Australia · AUD</option><option value="ca">Canada · CAD</option><option value="nz">New Zealand · NZD</option><option value="uk">United Kingdom · GBP</option></select></label>
+          <label for="bLevel"><span class="bn">লেভেল</span><span class="en">Level</span><select id="bLevel"><option value="dip">Diploma</option><option value="ug" selected>Bachelor's</option><option value="pg">Master's</option></select></label>
+          <label for="bCity" id="bCityL" hidden><span class="bn">শহর</span><span class="en">City</span><select id="bCity"><option value="london">London</option><option value="other">Outside London</option></select></label>
         </div>
-        <label for="bRate" class="inline"><span class="bn">রেট: ১ ইউনিট = ৳</span><span class="en">Rate: 1 unit = ৳</span><input id="bRate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-bRate"></label><small class="ferr" id="er-bRate" role="alert"></small><div class="bscen" id="bScen" aria-live="polite"></div>
-        <p class="tiny"><span class="bn">ভিসা ফি আর জীবনযাত্রার শুরুর অঙ্ক সরকারি সূত্র থেকে (২১ ডিসেম্বর ২০২৬; যুক্তরাজ্যে লন্ডনের ৯ মাস, কানাডায় বায়োমেট্রিকসহ)। টিউশন, স্বাস্থ্য বিমা, টিকিট আর অন্যান্য আনুমানিক; নিজের অফার লেটার আর টিকিটের দাম বসাও। এটা ভিসার আর্থিক শর্তের হিসাব নয়। রেট নিজে আপডেট করো।</span><span class="en">Starting visa fees and living costs come from official sources (21 December 2026; UK uses 9 months in London, Canada includes biometrics). Tuition, health cover, flights and other are estimates; enter your own offer letter and fare. This is not a visa financial-requirement calculation. Update the exchange rate yourself.</span></p>
+        <div id="bRows" class="brows2"></div>
+        <div class="brate">
+          <label for="bRate"><span class="bn">১ <b id="bCur">AUD</b> = কত টাকা (আজকের রেট)</span><span class="en">1 <b id="bCur2">AUD</b> in taka (today’s rate)</span><input id="bRate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er-bRate"></label><small class="ferr" id="er-bRate" role="alert"></small>
+          <label for="bHave"><span class="bn">পরিবারের হাতে প্রথম বছরের জন্য কত টাকা আছে (লাখে, ঐচ্ছিক)</span><span class="en">Money available for the first year (in lakh taka, optional)</span><input id="bHave" type="text" inputmode="decimal" autocomplete="off" placeholder="৩৫" aria-describedby="er-bHave"></label><small class="ferr" id="er-bHave" role="alert"></small>
+        </div>
+        <div class="bout" id="bOut" aria-live="polite"></div>
+        <p class="tiny"><span class="bn">✓ চিহ্নিত অঙ্ক সরকারি পেজ থেকে (২১ ডিসেম্বর ২০২৬)। টিউশন, বিমা, বিমান আর অন্যান্য তুমি বদলাতে পারো; নিজের অফার লেটার আর টিকিটের দাম বসাও। এটা ভিসার আর্থিক শর্তের হিসাব নয়। নির্দিষ্ট কোর্সের হিসাবের জন্য <a href="courses.html#cost">কোর্স ফাইন্ডারের খরচ ক্যালকুলেটর</a> দেখো।</span><span class="en">✓ figures come from official pages (21 December 2026). You can change tuition, insurance, flights and other costs; use your own offer letter and fare. This is not a visa financial-requirement calculation. For a specific course, use the <a href="courses.html#cost">Course Finder cost calculator</a>.</span></p>
       </form>
     </div>
 
@@ -378,6 +377,7 @@
 </a>
 
 <script src="validate.js"></script>
+<script src="courses-data.js"></script>
 <script src="data.js"></script>
 <script src="info.js"></script>
 <script src="app.js"></script>
