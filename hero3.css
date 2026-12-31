@@ -77,3 +77,10 @@ html[data-l=en] .hx h1{font-size:clamp(32px,2.9vw,46px)}
   .hx-globe{top:auto;bottom:34%;right:5%;width:90%;opacity:.9}
   .hx-word{bottom:6px;font-size:13.5vw}
 }
+/* Book a consultation: the one main action in the hero */
+.bpill.hot{position:relative;background:var(--acc);color:#fff;font-size:18px;padding:10px 10px 10px 28px;gap:16px;box-shadow:0 18px 36px -14px rgba(210,62,18,.75)}
+.bpill.hot .ic{width:46px;height:46px;background:#fff;color:var(--acc)}
+.bpill.hot:hover{background:#b8350f}
+.bpill.hot::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid var(--acc);opacity:0;animation:hotRing 2.6s ease-out infinite;pointer-events:none}
+@keyframes hotRing{0%{opacity:.55;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.bpill.hot::after{animation:none;opacity:0}}
