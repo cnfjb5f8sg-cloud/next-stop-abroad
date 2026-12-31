@@ -21,8 +21,8 @@
     { title: ['তোমার তথ্য', 'Your details'], fields: [
       { k: 'ssc', type: 'text', mode: 'decimal', label: ['SSC GPA (৫-এর মধ্যে)', 'SSC GPA (out of 5)'], ph: '4.50' },
       { k: 'hsc', type: 'text', mode: 'decimal', label: ['HSC GPA (৫-এর মধ্যে)', 'HSC GPA (out of 5)'], ph: '4.25' },
-      { k: 'bach', type: 'radio', label: ['ব্যাচেলর', 'Bachelor’s'], opts: [O('no', 'করিনি', 'Not started'), O('studying', 'চলছে', 'In progress'), O('done', 'শেষ', 'Finished')] },
-      { k: 'cgpa', type: 'text', mode: 'decimal', label: ['ব্যাচেলরের CGPA (৪-এর মধ্যে)', 'Bachelor’s CGPA (out of 4)'], show: p => ['studying', 'done'].includes(p.bach) },
+      { k: 'bach', type: 'radio', label: ['সর্বোচ্চ পড়াশোনা', 'Highest study'], opts: [O('no', 'HSC পর্যন্ত', 'Up to HSC'), O('studying', 'ব্যাচেলর চলছে', 'Bachelor’s in progress'), O('done', 'ব্যাচেলর শেষ', 'Bachelor’s finished'), O('master', 'মাস্টার্স শেষ', 'Master’s finished')] },
+      { k: 'cgpa', type: 'text', mode: 'decimal', label: ['সর্বশেষ ডিগ্রির CGPA (৪-এর মধ্যে)', 'CGPA of your latest degree (out of 4)'], show: p => ['studying', 'done', 'master'].includes(p.bach) },
       { k: 'gapYears', type: 'text', mode: 'numeric', label: ['স্টাডি গ্যাপ (বছর)', 'Study gap (years)'], ph: '0', opt: true },
       { k: 'engOverall', type: 'text', mode: 'decimal', label: ['IELTS ওভারঅল (দাওনি হলে ফাঁকা রাখো)', 'IELTS overall (leave blank if not taken)'], opt: true },
       { k: 'engLowest', type: 'text', mode: 'decimal', label: ['IELTS সবচেয়ে কম ব্যান্ড', 'IELTS lowest band'], opt: true },
@@ -36,8 +36,8 @@
     const e = {};
     if (blankIs(P.ssc)) e.ssc = ['SSC GPA লেখো।', 'Enter your SSC GPA.']; else { const r = V.academic('gpa5', P.ssc); if (!r.ok) e.ssc = r.err; }
     if (blankIs(P.hsc)) e.hsc = ['HSC GPA লেখো।', 'Enter your HSC GPA.']; else { const r = V.academic('gpa5', P.hsc); if (!r.ok) e.hsc = r.err; }
-    if (!P.bach) e.bach = ['ব্যাচেলরের অবস্থা বেছে নাও।', 'Choose your bachelor’s status.'];
-    if (['studying', 'done'].includes(P.bach)) { if (blankIs(P.cgpa)) e.cgpa = ['CGPA লেখো।', 'Enter your CGPA.']; else { const r = V.academic('cgpa4', P.cgpa); if (!r.ok) e.cgpa = r.err; } }
+    if (!P.bach) e.bach = ['সর্বোচ্চ পড়াশোনা বেছে নাও।', 'Choose your highest study.'];
+    if (['studying', 'done', 'master'].includes(P.bach)) { if (blankIs(P.cgpa)) e.cgpa = ['CGPA লেখো।', 'Enter your CGPA.']; else { const r = V.academic('cgpa4', P.cgpa); if (!r.ok) e.cgpa = r.err; } }
     if (!blankIs(P.gapYears)) { const r = V.wholeNumber(P.gapYears, 0, 40, ['স্টাডি গ্যাপ', 'Study gap']); if (!r.ok) e.gapYears = r.err; }
     if (!blankIs(P.engOverall)) { const r = V.ielts({ overall: P.engOverall, lowest: P.engLowest }); if (!r.ok) e[/lowest/i.test(r.err[1]) ? 'engLowest' : 'engOverall'] = r.err; }
     if (!P.budget) e.budget = ['বাজেটের পরিসর বেছে নাও (না জানলে "এখনো জানি না")।', 'Choose a budget range (or "not sure yet").'];
@@ -45,9 +45,9 @@
   }
   // Turn the short answers into the engine's profile (no GPA is converted into anything).
   function toEngine(a) {
-    const done = a.bach === 'done';
+    const done = a.bach === 'done' || a.bach === 'master';
     return Object.assign({}, a, {
-      dest: [], level: done ? 'pg' : 'ug', qual: done ? 'bachelor' : 'hsc',
+      dest: [], level: done ? 'pg' : 'ug', qual: a.bach === 'master' ? 'master' : done ? 'bachelor' : 'hsc',
       scale: done ? 'cgpa4' : 'gpa5', result: done ? a.cgpa : a.hsc,
       engTest: blankIs(a.engOverall) ? 'none' : 'ielts', rates: SAMPLE_RATE, subject: ''
     });
@@ -119,7 +119,13 @@
     const order = R.order && R.order.length > 1 ? `<section class="asec apick"><h3>${t(['আগে কোন দেশ দেখবে', 'Countries to look at first'])}</h3><ol class="aorder">${R.order.map((c, i) => `<li>${t(CN[c])}${i === 0 && R.topPick ? ` <span class="ab strong">${t(['তোমার উত্তরে সবচেয়ে ভালো মিল', 'Best match for your answers'])}</span>` : ''}</li>`).join('')}</ol><p class="tiny">${t(['নিচের রেটিংগুলো গুনে সাজানো; এটা ভর্তি বা ভিসার সম্ভাবনা নয়।', 'Ordered by the ratings below; this is not a chance of admission or a visa.'])}</p></section>` : '';
     const paths = R.pathways && R.pathways.length ? `<section class="asec"><h3>${R.academic && R.academic.level === 'review' ? t(['সরাসরি ভর্তি না হলে যে পথগুলো আছে', 'Routes if direct entry does not work out']) : t(['তোমার জন্য সম্ভাব্য পথ', 'Possible routes for you'])}</h3><div class="apaths">${R.pathways.map(x => `<article class="apath"><h4>${t(x.t)}</h4><p>${t(x.d)}</p>${x.href ? `<a href="${x.href}">${t(['দেখো', 'Look'])} →</a>` : ''}</article>`).join('')}</div><p class="tiny">${t(['এগুলো সাধারণ পথ। কোন প্রতিষ্ঠান কোন পথ দেয় আর শর্ত কী, তা প্রতিটা কোর্সের অফিশিয়াল পেজে মিলিয়ে নিতে হয়।', 'These are general routes. Which institution offers which route, and on what terms, must be checked on each course’s official page.'])} <a href="consult.html">${t(['তোমার জন্য সঠিক পথ বেছে নিতে কনসালটেশন বুক করো', 'Book a consultation to choose the right route'])}</a></p></section>` : '';
     const rateNote = `<p class="tiny">${t([`টাকার হিসাব নমুনা রেটে: ১ AUD = ৳${V.bn(SAMPLE_RATE.AUD)}, ১ CAD = ৳${V.bn(SAMPLE_RATE.CAD)}, ১ NZD = ৳${V.bn(SAMPLE_RATE.NZD)}, ১ GBP = ৳${V.bn(SAMPLE_RATE.GBP)}। আজকের রেটে আলাদা হতে পারে; নিজের রেটে হিসাব করতে <a href="index.html#budget">খরচ পরিকল্পনা</a> দেখো।`, `Taka figures use sample rates: 1 AUD = BDT ${SAMPLE_RATE.AUD}, 1 CAD = BDT ${SAMPLE_RATE.CAD}, 1 NZD = BDT ${SAMPLE_RATE.NZD}, 1 GBP = BDT ${SAMPLE_RATE.GBP}. Today’s rate may differ; use the <a href="index.html#budget">cost planner</a> with your own rate.`])}</p>`;
-    return top + order + `<div class="acards">${cards}</div>` + rateNote + paths + flags + acts + crs + how() + foot();
+    const phd = P.bach === 'master' ? `<section class="asec"><h3>${t(['তোমার জন্য পরের ধাপ: পিএইচডি', 'Your next level: a PhD'])}</h3><div class="apaths">
+      <article class="apath"><h4>${t(['সুপারভাইজার খোঁজো', 'Find a supervisor'])}</h4><p>${t(['পিএইচডিতে সাধারণত আগে একজন সুপারভাইজারের সম্মতি লাগে। তোমার বিষয়ে যিনি গবেষণা করেন, তাঁর প্রোফাইল পড়ে সংক্ষিপ্ত ইমেইল করো।', 'A PhD usually needs a supervisor to agree first. Read the profiles of researchers in your field and send a short email.'])}</p></article>
+      <article class="apath"><h4>${t(['রিসার্চ প্রপোজাল', 'Research proposal'])}</h4><p>${t(['কী গবেষণা করবে, কেন জরুরি আর কীভাবে করবে, তা ২–৪ পাতায় লেখো। মাস্টার্সের থিসিস বা প্রকাশনা থাকলে সেটা সবচেয়ে বড় শক্তি।', 'Write 2 to 4 pages on what you will research, why it matters and how. A master’s thesis or publications are your strongest evidence.'])}</p></article>
+      <article class="apath"><h4>${t(['রিসার্চ স্কলারশিপ', 'Research scholarships'])}</h4><p>${t(['অনেক বিশ্ববিদ্যালয় পিএইচডির টিউশন আর জীবনযাত্রার খরচের জন্য স্কলারশিপ দেয়; শেষ তারিখ সাধারণত ভর্তির অনেক আগে। প্রতিটা বিশ্ববিদ্যালয়ের পেজে দেখো।', 'Many universities fund PhD tuition and living costs through scholarships, usually with deadlines well before the start. Check each university’s page.'])}</p></article>
+      <article class="apath"><h4>${t(['ইংরেজি আর সময়', 'English and timing'])}</h4><p>${t(['পিএইচডিতে IELTS-এর শর্ত সাধারণত মাস্টার্সের সমান বা বেশি। সুপারভাইজার আর স্কলারশিপের জন্য ৯–১২ মাস আগে শুরু করো।', 'PhD English requirements are usually the same as or higher than a master’s. Start 9 to 12 months ahead for supervisor and scholarship time.'])}</p></article>
+      </div><p class="tiny">${t(['এটা সাধারণ নির্দেশনা; প্রতিটা বিশ্ববিদ্যালয়ের নিয়ম আলাদা।', 'This is general guidance; every university’s rules differ.'])} <a href="consult.html">${t(['পিএইচডি পরিকল্পনা নিয়ে কনসালটেশন বুক করো', 'Book a consultation about a PhD plan'])}</a></p></section>` : '';
+    return top + order + `<div class="acards">${cards}</div>` + rateNote + phd + (P.bach === 'master' ? '' : paths) + flags + acts + crs + how() + foot();
   }
   function parentView(R) {
     const rows = R.countries.filter(x => x.cost).map(x => { const months = x.c === 'uk' ? 9 : 12, liv = x.cost.living ? (x.cost.living.base ?? x.cost.living.amt) : 0; return `<tr><th scope="row">${t(CN[x.c])}</th><td>${bdt(x.cost.bdt)}</td><td>${bdt(V.toBdt(x.cost.tuition, x.cost.rate))}</td><td>${bdt(V.toBdt(liv / months, x.cost.rate))}</td></tr>`; }).join('');
