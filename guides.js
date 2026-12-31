@@ -4,7 +4,7 @@
   const t = p => `<span class="bn">${p[0]}</span><span class="en">${p[1]}</span>`;
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const setLang = l => { root.dataset.l = l; root.lang = l === 'bn' ? 'bn' : 'en'; store.set('nsa-lang', l); };
-  setLang(store.get('nsa-lang') || 'bn');
+  setLang(store.get('nsa-lang') || 'en');
   $('#lang')?.addEventListener('click', () => setLang(root.dataset.l === 'bn' ? 'en' : 'bn'));
   const links = $('#links'), burger = $('#burger');
   burger?.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });

@@ -2,8 +2,8 @@
 (() => {
   const root = document.documentElement;
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  const setLang = l => { root.dataset.l = l; root.lang = l === 'en' ? 'en' : 'bn'; store.set('nsa-lang', l); };
-  setLang(store.get('nsa-lang') === 'en' ? 'en' : 'bn');
+  const setLang = l => { root.dataset.l = l; root.lang = l === 'bn' ? 'bn' : 'en'; store.set('nsa-lang', l); };
+  setLang(store.get('nsa-lang') === 'bn' ? 'bn' : 'en');
   const lang = document.getElementById('lang');
   if (lang) lang.addEventListener('click', () => setLang(root.dataset.l === 'bn' ? 'en' : 'bn'));
   const links = document.getElementById('links'), burger = document.getElementById('burger');

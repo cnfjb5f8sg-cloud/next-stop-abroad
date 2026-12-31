@@ -59,7 +59,7 @@ const PLAN = () => E.plan({ data: D, profile: prof, statuses: ST, dates: DATES, 
 
 /* ---------- language and nav ---------- */
 const setLang = l => { root.dataset.l = l; root.lang = l === 'bn' ? 'bn' : 'en'; store.set('nsa-lang', l); };
-setLang(store.get('nsa-lang') || 'bn');
+setLang(store.get('nsa-lang') || 'en');
 $('#lang').addEventListener('click', () => { setLang(root.dataset.l === 'bn' ? 'en' : 'bn'); renderSetup(); renderAll(); });
 const links = $('#links'), burger = $('#burger');
 burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });

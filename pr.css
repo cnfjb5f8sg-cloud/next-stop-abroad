@@ -35,7 +35,7 @@
 .path h3{font-size:16px;margin:0 0 12px}
 .pnodes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px}
 .pnode{min-height:52px;padding:8px 16px;border-radius:16px;border:2px solid var(--deep);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start;display:flex;flex-direction:column;justify-content:center}
-.pnode b{font-family:"Manrope",sans-serif;font-weight:500;font-size:14px}
+.pnode b{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:14px}
 .pnode small{font-size:12.5px;color:var(--mute);font-weight:600}
 .pnode.opt{border-style:dashed;border-color:var(--mute)}
 .pnode.perm{border-color:#1f9d57}
@@ -47,7 +47,7 @@
 .cform fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cform legend{font-family:var(--fd);font-weight:600;margin-bottom:6px}
 .cout{position:sticky;top:calc(var(--nav) + 72px)}
-.ctotal{font-family:"Manrope",sans-serif;font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1}
+.ctotal{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1}
 .cmin{margin:6px 0 14px;font-weight:700}
 .cmin.ok2{color:light-dark(#14663a,#8be0ad)}
 .cbreak{list-style:none;margin:0;padding:0;display:grid}
@@ -112,7 +112,7 @@
 .vm-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
 .vflag{width:46px;height:32px;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .vflag i{flex:1}
-.vm-code{margin:0;font-family:"Manrope",sans-serif;font-weight:500;color:var(--accInk);font-size:14px}
+.vm-code{margin:0;font-family:"Inter Tight",sans-serif;font-weight:500;color:var(--accInk);font-size:14px}
 .vm-head h2{font-size:clamp(22px,2.6vw,30px);margin:2px 0 6px}
 .vm-tags{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .vm-x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer;line-height:1}

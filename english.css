@@ -4,17 +4,17 @@
   --bg:#fff;--soft:#f4f7fb;--card:#fff;--ink:#0b1a2b;--mute:#566679;--line:#e2e9f1;
   --navy:#0d2550;--deep:#0d2550;--acc:#d23e12;--accInk:#b8350f;--accSoft:#fdf1ec;
   --red:#d23e12;--redSoft:#fdf1ec;--teal:#0f8f87;--tealSoft:#e6f6f4;--blue:#2a5bd7;--blueSoft:#eaf0fd;
-  --nav:72px;--fd:"Manrope","Anek Bangla",sans-serif;
+  --nav:72px;--fd:"Inter Tight","Hind Siliguri",sans-serif;
   background:#fff;color:var(--ink)
 }
 .eh-page h1,.eh-page h2,.eh-page h3,.eh-page h4,.eh-page h5{font-family:var(--fd);color:var(--navy);letter-spacing:-.015em}
-html[data-l=bn] .eh-page h1,html[data-l=bn] .eh-page h2,html[data-l=bn] .eh-page h3,html[data-l=bn] .eh-page h4,html[data-l=bn] .eh-page h5{font-family:"Anek Bangla","Manrope",sans-serif;letter-spacing:0;line-height:1.25}
+html[data-l=bn] .eh-page h1,html[data-l=bn] .eh-page h2,html[data-l=bn] .eh-page h3,html[data-l=bn] .eh-page h4,html[data-l=bn] .eh-page h5{font-family:"Hind Siliguri","Inter Tight",sans-serif;letter-spacing:0;line-height:1.25}
 .eh-page h2{font-size:clamp(26px,3.2vw,38px);font-weight:800}
 .eh-page .wrap{max-width:1180px}
 .eh-page .band{padding-block:clamp(48px,6vw,84px)}
 .eh-page main{padding-top:var(--nav)}
 .eh-page .nav{background:#fff;box-shadow:0 1px 0 var(--line);color:var(--ink)}
-.eh-page .brand{font-family:"Manrope",sans-serif;font-weight:800;color:var(--navy)}
+.eh-page .brand{font-family:"Inter Tight",sans-serif;font-weight:800;color:var(--navy)}
 .eh-page .lang{border:1px solid var(--line);color:var(--mute)}
 .eh-page .btn{border-radius:12px}
 .eh-page .btn.solid{background:var(--acc);box-shadow:none}
@@ -62,7 +62,7 @@ html[data-l=bn] .ehero h1{line-height:1.2}
 .excard:hover{transform:translateY(-2px);box-shadow:0 20px 40px -28px rgba(13,37,80,.5)}
 .excard.red:hover{border-color:var(--red)}.excard.teal:hover{border-color:var(--teal)}.excard.blue:hover{border-color:var(--blue)}
 .exhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.exhead b{font:800 clamp(22px,2.4vw,28px)/1.1 "Manrope",sans-serif;color:var(--navy)}
+.exhead b{font:800 clamp(22px,2.4vw,28px)/1.1 "Inter Tight",sans-serif;color:var(--navy)}
 .go{font-weight:800;font-size:14.5px;white-space:nowrap}
 .red .go{color:var(--red)}.teal .go{color:var(--teal)}.blue .go{color:var(--blue)}
 .extag{color:var(--mute);font-size:15px}
@@ -139,7 +139,7 @@ html[data-l=bn] .ehero h1{line-height:1.2}
 .acc h4{margin:0;font-size:inherit}
 .accb{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "s c";gap:2px 14px;width:100%;border:0;background:none;padding:14px 18px;font:inherit;color:var(--ink);text-align:start;cursor:pointer;min-height:56px}
 .accb:hover{background:var(--soft)}
-.an{grid-area:n;font:800 16px/1.35 "Manrope",sans-serif;color:var(--navy)}
+.an{grid-area:n;font:800 16px/1.35 "Inter Tight",sans-serif;color:var(--navy)}
 .as{grid-area:s;font-size:14px;color:var(--mute);font-weight:500;line-height:1.45}
 .accb .chev{grid-area:c;align-self:center;color:var(--mute);transition:transform .2s}
 .accb[aria-expanded=true] .chev{transform:rotate(180deg)}
@@ -155,7 +155,7 @@ html[data-l=bn] .ehero h1{line-height:1.2}
 .cd ul.good li::marker{content:"✓  ";color:#14663a}
 .figbox{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;overflow-x:auto}
 .fig{display:block;width:100%;max-width:560px;height:auto;margin:auto}
-.fig text{font-family:Manrope,"Hind Siliguri",sans-serif;fill:#3b4b5f}
+.fig text{font-family:"Inter Tight","Hind Siliguri",sans-serif;fill:#3b4b5f}
 .fig .ax{font-size:11px;font-weight:600}.fig .ax.big{font-size:13px}.fig .ax.sm{font-size:9.5px}.fig .ax.w{fill:#fff}
 .fig .vl{font-size:12px;font-weight:800;fill:var(--navy)}
 .fig .ttl{font-size:12.5px;font-weight:800;fill:var(--navy)}
@@ -192,14 +192,14 @@ html[data-l=bn] .lbl{text-transform:none;letter-spacing:0}
 .scgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bnds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .bnd{border-radius:10px;padding:8px 6px;text-align:center;background:var(--soft)}
-.bnd b{display:block;font:800 20px/1 "Manrope",sans-serif;color:var(--navy)}
+.bnd b{display:block;font:800 20px/1 "Inter Tight",sans-serif;color:var(--navy)}
 .bnd span{font-size:12px;color:var(--mute);line-height:1.25;display:block;margin-top:4px}
 .bnd.b9,.bnd.b8{background:#e7f6ec}.bnd.b7,.bnd.b6{background:#eaf0fd}.bnd.b5,.bnd.b4{background:#fff6e0}
 .avg{background:var(--soft);border-radius:14px;padding:14px;margin:10px 0}
 .avgrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .avgrow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:52px}
 .avgrow small{display:block;font-size:11px;color:var(--mute);font-weight:700}
-.avgrow b{font:800 18px "Manrope",sans-serif;color:var(--navy)}
+.avgrow b{font:800 18px "Inter Tight",sans-serif;color:var(--navy)}
 .avgrow i{font-style:normal;color:var(--mute);font-weight:700}
 .avgrow .fin{background:var(--navy);border-color:var(--navy)}.avgrow .fin b,.avgrow .fin small{color:#fff}
 .avg p{margin:10px 0 0;font-size:14.5px}
@@ -235,7 +235,7 @@ html[data-l=bn] .lbl{text-transform:none;letter-spacing:0}
 /* roadmap */
 .rmap{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:none}
 .rmap li{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px}
-.rn{position:absolute;top:12px;right:12px;font:800 13px "Manrope",sans-serif;color:var(--mute)}
+.rn{position:absolute;top:12px;right:12px;font:800 13px "Inter Tight",sans-serif;color:var(--mute)}
 .ri{width:40px;height:40px;border-radius:12px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;margin-bottom:10px}
 .ri .ic{width:22px;height:22px}
 .rmap b{display:block;color:var(--navy);font-size:15.5px;line-height:1.3}
@@ -254,7 +254,7 @@ html[data-l=bn] .lbl{text-transform:none;letter-spacing:0}
 .qa{border:1px solid var(--line);border-radius:14px;background:#fff}
 .qa summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";font:800 20px "Manrope",sans-serif;color:var(--acc)}
+.qa summary::after{content:"+";font:800 20px "Inter Tight",sans-serif;color:var(--acc)}
 .qa[open] summary::after{content:"−"}
 .qa>div{padding:0 18px 14px}
 .qa p{margin:0}

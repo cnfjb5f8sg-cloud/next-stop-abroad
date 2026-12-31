@@ -10,7 +10,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 
 /* ---------- language ---------- */
 const setLang = l => { root.dataset.l = l; root.lang = l === 'bn' ? 'bn' : 'en'; store.set('nsa-lang', l); };
-setLang(store.get('nsa-lang') || 'bn');
+setLang(store.get('nsa-lang') || 'en');
 $('#lang').addEventListener('click', () => setLang(root.dataset.l === 'bn' ? 'en' : 'bn'));
 
 /* ---------- nav ---------- */

@@ -5,12 +5,12 @@
   --bg:#ffffff;--soft:#f4f7fb;--card:#ffffff;--ink:#0b1a2b;--mute:#566679;--line:#e2e9f1;
   --navy:#0d2550;--deep:#0d2550;--acc:#d23e12;--accInk:#b8350f;--accSoft:#fdf1ec;
   --sky1:#f6f9fd;--sky2:#f6f9fd;--sky3:#ffffff;
-  --ff:"Manrope","Hind Siliguri",system-ui,sans-serif;
-  --fd:"Manrope","Anek Bangla",sans-serif;
+  --ff:"Inter Tight","Hind Siliguri",system-ui,sans-serif;
+  --fd:"Inter Tight","Hind Siliguri",sans-serif;
 }
 body{background:#fff;color:var(--ink)}
 h1,h2,h3,h4{font-family:var(--fd);color:var(--navy);letter-spacing:-.015em}
-html[data-l=bn] h1,html[data-l=bn] h2,html[data-l=bn] h3,html[data-l=bn] h4{font-family:"Anek Bangla","Manrope",sans-serif;letter-spacing:0}
+html[data-l=bn] h1,html[data-l=bn] h2,html[data-l=bn] h3,html[data-l=bn] h4{font-family:"Hind Siliguri","Inter Tight",sans-serif;letter-spacing:0}
 h2{font-size:clamp(26px,3.2vw,40px);font-weight:800}
 .kick,.kick.dark{color:var(--accInk)}
 .sub{color:var(--mute)}
@@ -18,7 +18,7 @@ h2{font-size:clamp(26px,3.2vw,40px);font-weight:800}
 
 /* header */
 .nav,.nav.solid{background:#fff;box-shadow:0 1px 0 var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink)}
-.brand{font-family:"Manrope",sans-serif;font-weight:800;color:var(--navy)}
+.brand{font-family:"Inter Tight",sans-serif;font-weight:800;color:var(--navy)}
 .brand svg path:last-child{fill:var(--acc)}
 .links a{color:var(--mute);opacity:1}
 .links a:hover{color:var(--navy)}
@@ -36,8 +36,8 @@ h2{font-size:clamp(26px,3.2vw,40px);font-weight:800}
 /* hero: white page, character on a soft panel */
 .phero{background:#fff}
 .phero::before{display:none}
-.phero h1{font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.06;color:var(--navy)}
-html[data-l=bn] .phero h1{font-family:"Anek Bangla","Manrope",sans-serif;font-weight:800;line-height:1.14}
+.phero h1{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.06;color:var(--navy)}
+html[data-l=bn] .phero h1{font-family:"Hind Siliguri","Inter Tight",sans-serif;font-weight:800;line-height:1.14}
 .phero h1 em{color:var(--acc)}
 .phero .sub{color:var(--mute);opacity:1}
 .phero-art{background:var(--soft);border-radius:32px;overflow:visible}
@@ -105,7 +105,7 @@ details.guide{background:#fff;border:1px solid var(--line);border-radius:20px;ma
 details.guide>summary{list-style:none;cursor:pointer;padding:18px 22px;display:grid;gap:4px}
 details.guide>summary::-webkit-details-marker{display:none}
 details.guide>summary h2{font-size:clamp(20px,2.2vw,24px);margin:0}
-details.guide>summary::after{content:"+";position:absolute;right:22px;font:800 22px Manrope,sans-serif;color:var(--acc)}
+details.guide>summary::after{content:"+";position:absolute;right:22px;font:800 22px "Inter Tight",sans-serif;color:var(--acc)}
 details.guide{position:relative}
 details.guide[open]>summary::after{content:"−"}
 .gph{justify-self:start;font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:999px;padding:2px 10px}

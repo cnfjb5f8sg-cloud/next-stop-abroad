@@ -1,0 +1,98 @@
+/* Look D: navy, one orange, white space. Loaded after every other stylesheet.
+   Remove this file's <link> to go back to the previous look. */
+:root{
+  --navy:#0B1F3A;
+  --deep:#0B1F3A;
+  --bg:light-dark(#ffffff,#0A1628);
+  --soft:light-dark(#F5F7FA,#0F1F36);
+  --card:light-dark(#ffffff,#12243F);
+  --ink:light-dark(#0B1F3A,#EEF3FA);
+  --mute:light-dark(#4B5C72,#A9B6C8);
+  --line:light-dark(#E3E9F1,#22344F);
+  --acc:#C93D0E;
+  --accInk:light-dark(#C93D0E,#FF8A5C);
+  --plane:#FF7A45;
+  --ff:"Inter","Hind Siliguri",system-ui,sans-serif;
+  --fd:"Inter Tight","Inter","Hind Siliguri",sans-serif;
+}
+body{font-family:var(--ff)}
+html[data-l=bn] body{font-family:"Hind Siliguri","Inter",sans-serif}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:700;letter-spacing:-.02em}
+html[data-l=bn] h1,html[data-l=bn] h2,html[data-l=bn] h3,html[data-l=bn] h4{font-family:"Hind Siliguri","Inter",sans-serif;font-weight:700;letter-spacing:0;line-height:1.25}
+h2 em,h1 em{font-style:normal;color:var(--accInk);background:none;-webkit-text-fill-color:currentColor}
+
+/* buttons: squared corners, no glow */
+.btn{border-radius:10px;font-weight:600;box-shadow:none}
+.btn.solid{background:var(--acc);color:#fff;box-shadow:none}
+.btn.solid:hover{background:#A9330B;transform:none}
+.btn.line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.line:hover{border-color:var(--ink)}
+.btn.ghost{border-radius:10px}
+
+/* header: navy bar, white logo */
+.nav,.nav.solid,.nav.ondark{background:var(--navy);color:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{font-family:"Inter Tight","Inter",sans-serif;font-weight:800;font-size:18px;letter-spacing:-.02em;gap:10px}
+.brand svg{width:32px;height:32px;flex:none}
+.nav .brand{color:#fff}
+.brand svg path:last-child{fill:currentColor}
+.nav .links .nl,.nav .ddb,.nav .links>a{opacity:1;color:#DCE3EE;background:none}
+.nav .links .nl:hover,.nav .ddb:hover,.nav .dd.open .ddb{color:#fff;background:rgba(255,255,255,.08)}
+.nav .links a[aria-current=page]{color:var(--plane)}
+.lang{border-radius:10px;border-color:rgba(255,255,255,.4);color:#fff}
+.nav .btn.solid{background:var(--plane);color:var(--navy)}
+.nav .btn.solid:hover{background:#FF9466}
+@media(max-width:1020px){.nav .links .nl,.nav .ddb,.nav .links>a{color:var(--ink)}.nav .links .nl:hover,.nav .ddb:hover{background:none;color:var(--ink)}}
+
+/* glass and blur effects off */
+.pcal,.psub,.prchain span,.rbar,.tfi,.chip,.hero-ui{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important}
+
+/* homepage hero */
+.hd{padding:calc(var(--nav) + clamp(20px,3vw,40px)) max(5vw,16px) 0;background:var(--bg);color:var(--ink)}
+.hd-in{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hd-copy{padding-bottom:clamp(28px,4vw,56px)}
+.hd-eye{display:inline-block;margin:0 0 22px;font-size:14px;font-weight:600;color:#3A5577;background:light-dark(#EEF3F9,#16294A);padding:6px 12px;border-radius:999px}
+html[data-l=bn] .hd-eye{color:light-dark(#3A5577,#C5D3E6)}
+.hd h1{font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.03em;margin:0 0 20px;max-width:13em}
+html[data-l=bn] .hd h1{font-size:clamp(34px,4.4vw,58px);line-height:1.22}
+.hd-lead{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--mute);max-width:32em;margin:0 0 28px}
+.hd-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hd-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
+.hd-stats li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mute);line-height:1.35}
+.hd-stats b{display:block;font-family:"Inter Tight","Inter",sans-serif;font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.hd-who{position:relative;align-self:end;display:flex;justify-content:center}
+.hd-who::before{content:"";position:absolute;bottom:0;left:50%;width:min(88%,480px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:light-dark(#EEF3F9,#13284A)}
+.hd-who img{position:relative;width:auto;max-width:100%;max-height:min(560px,62vh);height:auto}
+.hd-steps{list-style:none;margin:0 calc(-1 * max(5vw,16px));padding:0 max(5vw,16px);background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hd-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hd-steps li{max-width:none}
+.hd-steps a{display:flex;flex-direction:column;gap:2px;padding:20px 16px;text-decoration:none;color:var(--mute);font-size:14px;line-height:1.45;min-height:44px}
+.hd-steps a:hover b{color:var(--accInk)}
+.hd-steps b{color:var(--ink);font-size:15px;font-weight:700}
+.hd-steps li+li a{border-left:1px solid var(--line)}
+@media(max-width:860px){
+  .hd-in{grid-template-columns:1fr}
+  .hd-who{order:-1;max-width:300px;margin-inline:auto}
+  .hd-eye{border-radius:10px;font-size:13px}
+  .hd-copy{padding-bottom:28px}
+  .hd-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hd-steps li:nth-child(3) a{border-left:0}
+  .hd-steps li:nth-child(n+3) a{border-top:1px solid var(--line)}
+}
+@media(max-width:480px){.hd-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.hd-stats li{padding:10px;font-size:12.5px}.hd-stats b{font-size:22px}}
+
+/* video band: plain navy, no clouds */
+.vids{background:var(--navy)}
+.vids .cloud,.vids .plane{display:none}
+
+/* footer logo keeps its colours */
+.foot .brand svg{color:var(--navy)}
+.vhead h2 em{color:var(--plane)}
+.vcard:focus-visible{outline-color:var(--plane)}
+.vdots button[aria-current="true"]{background:var(--plane)}
+.vall a{background:#fff;color:var(--navy);border-radius:10px;box-shadow:none;font-weight:700;font-size:16px}
+.vall a svg rect{fill:var(--navy)}.vall a svg path{fill:#fff}
+.eh-page .nav{background:var(--navy);color:#fff;box-shadow:none}
+.eh-page .brand{color:#fff}
+.eh-page .lang{border-color:rgba(255,255,255,.4);color:#fff}
+.nav .lang:hover,.eh-page .nav .lang:hover{color:#fff;border-color:#fff}
+.nav .links .nl[aria-current=page],.nav .dd.cur .ddb{color:var(--plane)}

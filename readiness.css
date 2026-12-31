@@ -7,7 +7,7 @@
 .rfloat span{display:grid;grid-template-columns:32px auto auto;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;background:var(--card);box-shadow:0 18px 40px -22px rgba(10,30,60,.55);animation:floaty 7s ease-in-out infinite}
 .rfloat span:nth-child(2){margin-left:26px;animation-delay:-2.3s}.rfloat span:nth-child(3){margin-left:8px;animation-delay:-4.6s}
 .rfloat b{font-weight:800;font-size:14px}
-.rfloat em{font-style:normal;font-family:"Manrope",sans-serif;font-weight:600;color:var(--accInk)}
+.rfloat em{font-style:normal;font-family:"Inter Tight",sans-serif;font-weight:600;color:var(--accInk)}
 .rfloat .ic{width:32px;height:32px;border-radius:10px;background:var(--soft)}
 .rfloat .ic.p{background:light-dark(#e6efff,#132a4f)}.rfloat .ic.a{background:light-dark(#fff1e0,#33220c)}.rfloat .ic.f{background:light-dark(#e2f5e9,#10301e)}
 @media(prefers-reduced-motion:reduce){.rfloat span{animation:none}}
@@ -17,7 +17,7 @@
 /* questionnaire */
 .qsteps{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .qstep{width:100%;min-height:48px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:start}
-.qstep i{font-style:normal;font-family:"Manrope",sans-serif;font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none}
+.qstep i{font-style:normal;font-family:"Inter Tight",sans-serif;font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none}
 .qstep.on{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
 .qstep.on i{background:var(--deep);color:#fff}
 .qform{display:grid;gap:18px}
@@ -69,7 +69,7 @@
 .rexp.static{cursor:default;grid-template-columns:auto minmax(0,1fr) auto}
 .rexp .chev{width:20px;height:20px;transition:transform .2s;color:var(--mute)}
 .rexp[aria-expanded=true] .chev{transform:rotate(180deg)}
-.rid{font-family:"Manrope",sans-serif;font-size:11.5px;font-weight:600;color:var(--mute);min-width:30px}
+.rid{font-family:"Inter Tight",sans-serif;font-size:11.5px;font-weight:600;color:var(--mute);min-width:30px}
 .rname{font-weight:700;font-size:15px;line-height:1.35}
 .rparty,.radd{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink);vertical-align:middle}
 .radd{background:light-dark(#f3ecff,#2a1d47);color:light-dark(#5b33b0,#c9b2ff)}
@@ -100,7 +100,7 @@
 .rmeter{display:grid;justify-items:center;gap:6px;text-align:center}
 .rmeter.none b{font-size:17px;line-height:1.35;padding:16px;border-radius:18px;background:var(--soft)}
 .rring{--p:0;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1f9d55 calc(var(--p)*1%),var(--soft) 0)}
-.rring b{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-family:"Manrope",sans-serif;font-size:24px;font-weight:600}
+.rring b{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-family:"Inter Tight",sans-serif;font-size:24px;font-weight:600}
 .rmeter small{font-size:12.5px;color:var(--mute);font-weight:700}
 .rsent{line-height:1.6}
 .rsent.big{font-size:clamp(17px,1.8vw,20px);font-weight:600;margin:0 0 8px}
@@ -123,9 +123,9 @@
 .rlists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 .rl{padding:4px 16px;border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--line)}
 .rl summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer}
-.rl summary b{margin-left:auto;font-family:"Manrope",sans-serif;font-size:13px}
+.rl summary b{margin-left:auto;font-family:"Inter Tight",sans-serif;font-size:13px}
 .rl ul{margin:0 0 12px;padding-left:18px;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
-.rl b{font-family:"Manrope",sans-serif;font-size:11px;color:var(--mute);font-weight:600}
+.rl b{font-family:"Inter Tight",sans-serif;font-size:11px;color:var(--mute);font-weight:600}
 .rflag{display:block;color:light-dark(#8a4b00,#ffc37a);font-weight:700}
 .rtl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line);display:grid;gap:12px}
 .rtl li{position:relative;line-height:1.5;font-size:14.5px}
