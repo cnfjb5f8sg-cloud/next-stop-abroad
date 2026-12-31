@@ -166,14 +166,8 @@ cgrid.addEventListener('click', e => { const b = e.target.closest('.cc'); if (b)
 cdetail.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; setCountry(b.dataset.go); curTab = 'sb'; renderGuide(); $('#guide').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); });
 showCareer('dev');
 
-/* ---------- profile check quick start: hands the first answers to assess.html ---------- */
 const fieldErr = (id, r) => { const e = $('#er-' + id), i = $('#' + id); if (e) e.innerHTML = r && !r.ok ? t(r.err) : ''; if (i) i.setAttribute('aria-invalid', r && !r.ok ? 'true' : 'false'); return r; };
-function psLink() {
-  const dest = [...document.querySelectorAll('input[name="psDest"]:checked')].map(i => i.value), lv = $('#psLevel').value;
-  const u = new URLSearchParams(); if (dest.length) u.set('dest', dest.join(',')); if (lv) u.set('level', lv);
-  $('#psGo').href = 'assess.html' + (u.toString() ? '?' + u : '');
-}
-$('#check').addEventListener('change', psLink); psLink();
+
 
 /* ---------- first-year cost planner ---------- */
 // Official: living cost (visa figure) and visa fee from the sources in the country guide. Others are editable estimates.

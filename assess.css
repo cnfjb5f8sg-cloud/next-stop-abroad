@@ -43,3 +43,6 @@
 .apaths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .apath{border:1px solid var(--line,#e2e9f1);border-left:4px solid #d23e12;border-radius:14px;padding:14px 16px;background:#fff}
 .apath h4{margin:0 0 6px;font-size:16px;color:var(--navy,#0d2550)}.apath p{margin:0 0 8px;font-size:14.5px;line-height:1.55}
+.aradio label{flex-direction:row!important;align-items:center!important;gap:8px!important;min-height:44px;padding:6px 14px;border:1.5px solid var(--line,#e2e9f1);border-radius:999px;background:#fff;cursor:pointer}
+.aradio label:has(input:checked){border-color:var(--navy,#0d2550);background:#eef3fb}
+.aradio input[type=radio]{appearance:auto;-webkit-appearance:radio;width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;flex:none}

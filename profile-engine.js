@@ -111,7 +111,7 @@
     else if (p.scale !== 'pct') A = { level: 'review', why: B('GPA/CGPA শতাংশে বদলানো হয় না; প্রতিটা প্রতিষ্ঠান নিজের নিয়মে দেখে। ব্যক্তিগতভাবে যাচাই দরকার।', 'GPA/CGPA is not converted to a percentage; each institution assesses it its own way. It needs a personal review.') };
     else if (acad == null) A = { level: 'info', why: B('রেজাল্টটা ঠিক নেই, আগে ঠিক করো।', 'Your result is not valid; fix it first.') };
     else if (acad.value >= SAMPLE_MIN[p.level]) A = { level: 'strong', why: B(`রেজাল্ট ${V.bn(acad.value)}% নমুনা ন্যূনতম ${V.bn(SAMPLE_MIN[p.level])}%-এর সমান বা বেশি।`, `Your ${acad.value}% meets the sample minimum of ${SAMPLE_MIN[p.level]}%.`) };
-    else if (acad.value >= SAMPLE_MIN[p.level] - 10) A = { level: 'moderate', why: B('রেজাল্ট নমুনা ন্যূনতমের একটু নিচে; Foundation বা Diploma পথ থাকতে পারে।', 'Your result is a little below the sample minimum; a Foundation or Diploma route may suit.') };
+    else if (acad.value >= SAMPLE_MIN[p.level] - 10) A = { level: 'moderate', why: p.level === 'pg' ? B('রেজাল্ট নমুনা ন্যূনতমের একটু নিচে; Pre-Masters বা Graduate Certificate পথ থাকতে পারে।', 'Your result is a little below the sample minimum; a Pre-Masters or Graduate Certificate route may suit.') : B('রেজাল্ট নমুনা ন্যূনতমের একটু নিচে; Foundation বা Diploma পথ থাকতে পারে।', 'Your result is a little below the sample minimum; a Foundation or Diploma route may suit.') };
     else A = { level: 'weak', why: B('রেজাল্ট নমুনা ন্যূনতমের অনেক নিচে; নিচের লেভেল থেকে শুরু করা ভালো হতে পারে।', 'Your result is well below the sample minimum; starting one level lower may suit.') };
     R.academic = A;
 
