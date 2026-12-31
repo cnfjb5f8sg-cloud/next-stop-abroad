@@ -46,3 +46,9 @@
 .aradio label{flex-direction:row!important;align-items:center!important;gap:8px!important;min-height:44px;padding:6px 14px;border:1.5px solid var(--line,#e2e9f1);border-radius:999px;background:#fff;cursor:pointer}
 .aradio label:has(input:checked){border-color:var(--navy,#0d2550);background:#eef3fb}
 .aradio input[type=radio]{appearance:auto;-webkit-appearance:radio;width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;flex:none}
+.aradio input[type=radio]{appearance:auto;-webkit-appearance:radio;width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;flex:none}
+/* save-on-device row: a normal small checkbox and a text button */
+.asave .ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:10px;cursor:pointer;font-size:15px;font-weight:600;min-height:44px}
+.asave .ck input{appearance:auto!important;-webkit-appearance:checkbox!important;width:20px!important;height:20px!important;min-height:0!important;margin:0;padding:0;border:0;accent-color:var(--navy);flex:none}
+.asave .linkbtn{background:none;border:0;padding:0 4px;min-height:44px;color:var(--accInk);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.band.gtop{padding-bottom:12px}

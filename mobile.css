@@ -1,0 +1,49 @@
+/* Phone layout (640px and below). Desktop is not affected. */
+@media(max-width:640px){
+  .band{padding-block:44px}
+  h2{font-size:clamp(26px,7.2vw,32px)}
+  .sub{font-size:16px}
+
+  /* hero: drop the cut-off background word */
+  .hx-word{display:none}
+
+  /* rows that slide sideways instead of stacking one card per screen */
+  .start .g3,.phases,.cgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:2px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .start .g3::-webkit-scrollbar,.phases::-webkit-scrollbar,.cgrid::-webkit-scrollbar{display:none}
+  .start .scard{flex:0 0 82%;scroll-snap-align:start;padding:20px}
+  .phases>.ph{flex:0 0 74%;scroll-snap-align:start}
+  .cgrid>.cc{flex:0 0 42%;scroll-snap-align:start}
+  .swipe-hint{display:flex;align-items:center;gap:6px;margin:-4px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+
+  /* planning tools: two small cards per row */
+  .kit .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kit .tcard{padding:14px;border-radius:14px}
+  .kit .tcard i{width:36px;height:36px;border-radius:10px}
+  .kit .tcard i svg{width:20px;height:20px}
+  .kit .tcard h3{font-size:16px;margin:10px 0 2px}
+  .kit .tcard p{font-size:13px;line-height:1.4}
+
+  /* services: two short cards per row */
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sgrid .sv{padding:12px;border-radius:12px}
+  .sgrid .sv b{font-size:14.5px}
+  .sgrid .sv span{font-size:12.5px;line-height:1.4}
+}
+@media(min-width:641px){.swipe-hint{display:none}}
+@media(max-width:640px){
+  /* country guide: shorter picture, two fact cards per row, tighter level list */
+  .gland{aspect-ratio:16/7;border-radius:16px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fact{padding:12px;border-radius:12px}
+  .fact small,.fact span{font-size:12px}
+  .fact b{font-size:14px;line-height:1.35}
+  .ladder{gap:4px}
+  .rung{grid-template-columns:28px minmax(0,1fr);gap:8px}
+  .rung .lv{font-size:12px}
+  .rung .bar{min-height:36px;padding:6px 12px;border-radius:10px;font-size:14px}
+  /* about: the three numbers side by side */
+  .about .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .about .stats>div{padding:12px 10px}
+  .about .stats b{font-size:22px}
+  .about .stats span{font-size:12px;line-height:1.3}
+}
