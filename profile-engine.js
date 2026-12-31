@@ -123,20 +123,27 @@
       const list = matching(p, courses, c, null, subjects);
       const card = { c, courses: list.map(x => x.id), academic: A };
       // English
-      const withEng = list.filter(x => x.eng);
+      // Specialist courses (nursing, teaching, social work) set their own higher English rules. Unless the student
+      // chose that subject, they are not used to rate general English readiness.
+      const SPECIALIST = ['nurse', 'teach', 'sw'];
+      const general = x => !x.subj.some(k => SPECIALIST.includes(k)) || (p.subject && SPECIALIST.includes(p.subject));
+      const withEng = list.filter(x => x.eng && general(x));
+      const specialOnly = !withEng.length && list.some(x => x.eng && !general(x));
+      const names = cs => cs.map(x => `${x.name} (${x.short || x.inst}): IELTS ${x.eng.ielts.toFixed(1)}`).join('; ');
       if (!p.engTest || ['none', 'booked', 'waiting'].includes(p.engTest)) card.english = { level: 'info', why: B('এখনো রেজাল্ট নেই; রেজাল্ট এলে দেখো।', 'No result yet; check again when you have one.') };
       else if (p.engTest === 'exempt') card.english = { level: 'review', why: B('ছাড় পাওয়া যাবে কিনা প্রতিটা প্রতিষ্ঠান নিজে নিশ্চিত করে।', 'Each institution confirms whether an exemption applies.') };
       else if (!isIelts) card.english = { level: 'info', why: B('PTE/TOEFL-এর শর্ত কোর্সভেদে আলাদা; কোর্সের পেজে মিলিয়ে নাও।', 'PTE/TOEFL requirements differ by course; compare on the course page.') };
       else if (!iel || !iel.ok) card.english = { level: 'info', why: B('IELTS স্কোর ঠিক নেই, আগে ঠিক করো।', 'Your IELTS score is not valid; fix it first.') };
+      else if (specialOnly) card.english = { level: 'info', why: B(`আমাদের যাচাই করা তালিকায় এই লেভেলে এখানে শুধু বিশেষায়িত কোর্স আছে (${names(list.filter(x => x.eng))}), যার ইংরেজির শর্ত বেশি। অন্য কোর্সের শর্ত আলাদা; কোর্সের পেজে দেখো।`, `Our verified list only has specialist courses at this level here (${names(list.filter(x => x.eng))}), which ask for more. Other courses differ; check the course page.`) };
       else if (!withEng.length) card.english = { level: 'info', why: B('এই দেশে তোমার লেভেলে প্রকাশিত শর্তসহ যাচাই করা কোর্স এখনো নেই।', 'No verified course at your level here has a published English requirement yet.') };
       else {
         const { overall, lowest } = iel.value;
         const meets = withEng.filter(x => overall >= x.eng.ielts && (lowest == null || lowest >= x.eng.band));
         const minReq = Math.min(...withEng.map(x => x.eng.ielts));
-        if (meets.length && lowest != null) card.english = { level: 'strong', why: B(`${V.bn(withEng.length)}টা যাচাই করা কোর্সের ${V.bn(meets.length)}টার শর্ত পূরণ হয়।`, `Meets the requirement of ${meets.length} of ${withEng.length} verified course${withEng.length === 1 ? '' : 's'}.`) };
+        if (meets.length && lowest != null) card.english = { level: 'strong', why: B(`${V.bn(withEng.length)}টা যাচাই করা কোর্সের ${V.bn(meets.length)}টার শর্ত পূরণ হয়: ${names(meets)}।`, `Meets the requirement of ${meets.length} of ${withEng.length} verified course${withEng.length === 1 ? '' : 's'}: ${names(meets)}.`) };
         else if (meets.length) card.english = { level: 'info', why: B('ওভারঅল ঠিক আছে; সবচেয়ে কম অংশের স্কোর দিলে পুরোটা দেখা যাবে।', 'The overall is enough; add your lowest section score for a full check.') };
-        else if (overall >= minReq - 0.5) card.english = { level: 'moderate', why: B(`সবচেয়ে কম শর্ত IELTS ${V.bn(minReq.toFixed(1))}; তুমি কাছাকাছি আছ।`, `The lowest requirement is IELTS ${minReq.toFixed(1)}; you are close.`) };
-        else card.english = { level: 'weak', why: B(`সবচেয়ে কম শর্ত IELTS ${V.bn(minReq.toFixed(1))}; স্কোর বাড়ানো দরকার।`, `The lowest requirement is IELTS ${minReq.toFixed(1)}; the score needs to rise.`) };
+        else if (overall >= minReq - 0.5) card.english = { level: 'moderate', why: B(`আমাদের যাচাই করা কোর্সগুলোর (${names(withEng)}) চেয়ে একটু কম; তুমি কাছাকাছি আছ।`, `A little below our verified courses (${names(withEng)}); you are close.`) };
+        else card.english = { level: 'weak', why: B(`আমাদের যাচাই করা কোর্সগুলোর (${names(withEng)}) শর্তের চেয়ে কম। অন্য কোর্সের শর্ত আলাদা হতে পারে।`, `Below our verified courses (${names(withEng)}). Other courses may differ.`) };
       }
       // Budget
       const cur = CUR[c], rate = okNum((p.rates || {})[cur], v => V.rate(v, cur));

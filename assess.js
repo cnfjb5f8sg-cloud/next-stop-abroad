@@ -31,6 +31,8 @@
   ];
   // Sample exchange rates for the taka estimate (the same sample rates as the homepage planner). Shown as sample.
   const SAMPLE_RATE = { AUD: 80, CAD: 88, NZD: 72, GBP: 160 };
+  // Main intakes per country, as in the homepage country table (each course sets its own start dates).
+  const INTAKE = { au: ['ফেব্রুয়ারি ও জুলাই', 'February and July'], ca: ['সেপ্টেম্বর, জানুয়ারি ও মে', 'September, January and May'], nz: ['ফেব্রুয়ারি ও জুলাই', 'February and July'], uk: ['সেপ্টেম্বর ও জানুয়ারি', 'September and January'] };
   const blankIs = v => v == null || String(v).trim() === '';
   function vstep() {
     const e = {};
@@ -111,7 +113,7 @@
       <div><dt>${t(['একাডেমিক', 'Academic fit'])}</dt><dd>${badge(x.academic)}<small>${t(x.academic.why)}</small></dd></div>
       <div><dt>${t(['ইংরেজি', 'English readiness'])}</dt><dd>${badge(x.english)}<small>${t(x.english.why)}</small></dd></div>
       <div><dt>${t(['বাজেট', 'Budget fit'])}</dt><dd>${badge(x.budget)}<small>${t(x.budget.why)}</small>${x.cost ? `<small class="acost">${t(['প্রথম বছর আনুমানিক', 'First year, estimate'])}: <b>${money(x.cost.local, x.cost.cur)}</b> ≈ <b>${bdt(x.cost.bdt)}</b>${x.cost.gap ? ` · ${t(['ঘাটতি অন্তত', 'gap at least'])} <b>${bdt(x.cost.gap)}</b>` : ''}</small>` : ''}</dd></div>
-      <div><dt>${t(['ইনটেক', 'Intakes'])}</dt><dd>${x.intakes.length ? x.intakes.map(m => t(MON[m - 1])).join(', ') + (x.intakeMatch === false ? ` <small>${t(['তোমার বাছাই করা মাসে যাচাই করা কোর্স শুরু হয় না', 'no verified course starts in your chosen month'])}</small>` : '') : `<small>${t(['যাচাই করা কোর্স নেই', 'no verified course'])}</small>`}</dd></div>
+      <div><dt>${t(['সাধারণ ইনটেক', 'Main intakes'])}</dt><dd>${t(INTAKE[x.c])}${x.intakes.length ? `<small>${t(['আমাদের যাচাই করা কোর্সগুলোর ক্লাস শুরু:', 'Our verified courses start in:'])} ${x.intakes.map(m => t(MON[m - 1])).join(', ')}</small>` : ''}</dd></div>
       <div><dt>${t(['যাচাই করা কোর্স', 'Verified courses'])}</dt><dd>${x.courses.length ? `<b>${t([V.bn(x.courses.length), String(x.courses.length)])}</b>` : `<small>${t(['তোমার লেভেল/বিষয়ে এখনো নেই', 'none yet for your level/subject'])}</small>`}</dd></div></dl></article>`).join('');
     const flags = R.flags.length ? `<section class="asec"><h3>${t(['ব্যক্তিগতভাবে দেখে নেওয়া ভালো', 'Worth an individual review'])}</h3><ul>${R.flags.map(f => `<li>${t(f)}</li>`).join('')}</ul><p class="tiny">${t(['এগুলো কোনো রেটিং কমায়নি। প্রতিটা পরিস্থিতি আলাদা, তাই আলাদা করে দেখা দরকার।', 'None of these lowered any rating. Each situation is different and needs its own look.'])}</p></section>` : '';
     const acts = `<section class="asec"><h3>${t(['এরপর কী করবে', 'What to do next'])}</h3><ol class="aacts">${R.actions.map(a => `<li><a href="${a[0] === '#step4' ? '#' : a[0]}"${a[0] === '#step4' ? ' data-go="1"' : ''}>${t(a[1])}</a></li>`).join('')}</ol></section>`;
